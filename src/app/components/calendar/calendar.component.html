@@ -1,0 +1,22 @@
+<app-header></app-header>
+
+<div class="fullPage">
+  <div class="breadcrumbs">
+    <div class="container">
+      <span class="backtooldPage"><a style="cursor: pointer;">Back</a></span>
+      <ul>
+        <li><a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+        <li>
+         Calendar
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section_full">
+    <div class="container">
+        <full-calendar [options]="calendarOptions"></full-calendar>
+    </div>
+  </div>
+
+  <app-landing-footer></app-landing-footer>

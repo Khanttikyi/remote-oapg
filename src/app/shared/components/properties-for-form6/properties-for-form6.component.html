@@ -1,0 +1,44 @@
+<div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel">Select Properties</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+</div>
+<div class="modal-body assignProperty_list">
+
+    <div class="accordion assignProperty_modal" id="accordionExample">
+        <ng-container>
+            <div class="d-block w-100 text-end" *ngIf="properties && properties.length">
+                <div class="checkbox mb-2">
+                    <input type="checkbox" [id]="'selectall'" [(ngModel)]="selectAll" (change)="selectAllItems()">
+                    <label [for]="'selectall'">Select all</label>
+                </div>
+            </div>
+
+            <ng-container *ngIf="properties && properties.length; else noProperties;">
+                <div class="property_detailList_box" *ngFor="let property of properties; let i= index;">
+                    <div class="property_detailList">
+                        <input type="checkbox" [(ngModel)]="property.checked" value="{{property.id}}" [id]="'property_'+i" (change)="checkIfAllSelected()"/>
+                        <label [for]="'property_'+i">
+                            <span class="pImgLeft"><img [src]="MEDIA_URL+PROPERTY_GALLERY_PATH+property.property_media[0]?.filename"
+                                    onerror="src='./assets/images/no-image.svg'" alt="logo"></span>
+                            <strong class="pTitle">{{property.name}}</strong>
+                            <span class="pType">{{property.property_type.name}}</span>
+                            <span class="pAddress">{{property.address}}</span>
+                        </label>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-template #noProperties>
+                <div class="col-md-12 pt-0 ps-4 pb-4 pe-4">
+                    <div class="nodataFount mt-0">
+                        No Result Found
+                    </div>
+                </div>
+            </ng-template>
+        </ng-container>
+    </div>
+
+
+</div>
+<div class="modal-footer">
+    <button [disabled]="!properties.length" type="button" class="btn btn-primary" (click)="done()">Done</button>
+</div>

@@ -1,0 +1,224 @@
+<div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel">Filters</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="dismiss()"></button>
+</div>
+<div class="modal-body">
+
+    <h6 class="d-block w-100 mb-3"><strong>Search by</strong></h6>
+    <div class="row twocols">
+        <div class="col">
+            <div class="radio mb-2">
+                <input type="radio" name="filter" id="residentialp" value="1" [(ngModel)]="property_category"
+                    (change)="onPropertyCategoryChange($event)" />
+                <label for="residentialp">Residential</label>
+            </div>
+        </div>
+        <div class="col">
+            <div class="radio mb-2">
+                <input type="radio" name="filter" id="commercialp" value="2" [(ngModel)]="property_category"
+                    (change)="onPropertyCategoryChange($event)" />
+                <label for="commercialp">Commercial</label>
+            </div>
+        </div>
+    </div>
+
+
+    <h6 class="d-block w-100 mt-3 mb-3"><strong>Property type</strong></h6>
+
+    <div class="row twocols" *ngIf="propertyMasterData && propertyMasterData.propertyTypeMaster">
+        <div class="col" *ngFor="let type of propertyMasterData.propertyTypeMaster; let i=index;">
+            <div class="checkbox mb-2">
+                <input type="checkbox" name="filter" [id]="'type_'+ i" [value]="type.id"
+                    (change)="changeType($event, type.id)" />
+                <label [for]="'type_'+ i">{{type.name}}</label>
+            </div>
+        </div>
+    </div>
+
+    <h6 class="d-block w-100 mb-3 mt-3"><strong>Price</strong></h6>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group mb-4">
+                <label class="form-label">Min</label>
+                <select class="form-select form-control" [(ngModel)]="selected_min_price"
+                    (change)="onMinPriceChange($event)">
+                    <option [value]="min.id" *ngFor="let min of min_price;">{{min.id != '' ? '$':''}}{{min.id == '' ?
+                        min.name:(min.name | currency:'AUD':'':'1.0-0')}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group mb-4">
+                <label class="form-label">Max</label>
+                <select class="form-select form-control" [(ngModel)]="selected_max_price">
+                    <option [value]="max.id" *ngFor="let max of max_price;">{{max.id != '' ?
+                        '$':''}}{{max.id==''?max.name : (convertToNumber(max.name) | currency:'AUD':'':'1.0-0')}}
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <ng-container *ngIf="property_category == 1">
+        <h6 class="d-block w-100 mb-3 mt-0"><strong>Bedrooms</strong></h6>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group mb-4">
+                    <label class="form-label">Min</label>
+                    <select class="form-select form-control" (change)="onMinBedroomChange($event)"
+                        [(ngModel)]="selected_min_bedroom">
+                        <option [value]="min.id" *ngFor="let min of min_bedroom;">{{min.name}}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group mb-4">
+                    <label class="form-label">Max</label>
+                    <select class="form-select form-control" [(ngModel)]="selected_max_bedroom">
+                        <option [value]="max.id" *ngFor="let max of max_bedroom;">{{max.name}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <ng-container *ngIf="property_category == 1">
+        <h6 class="d-block w-100 mb-2 mt-0"><strong>Bathrooms</strong></h6>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group mb-4">
+                    <select class="form-select form-control" [(ngModel)]="selected_bathroom">
+                        <option value="">Any</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+    <h6 class="d-block w-100 mb-2 mt-0"><strong>Car spaces</strong></h6>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group mb-4">
+                <select class="form-select form-control" [(ngModel)]="selected_car_space">
+                    <option value="">Any</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="property_category == 1">
+        <h6 class="d-block w-100 mb-3 mt-0"><strong>Outdoor features</strong></h6>
+        <div class="row twocols"
+            *ngIf="propertyMasterData && propertyMasterData.outdoor_feature && propertyMasterData.outdoor_feature.featureAttr">
+            <div class="col" *ngFor="let outdoor of propertyMasterData.outdoor_feature.featureAttr; let i=index">
+                <div class="checkbox mb-2">
+                    <input type="checkbox" name="filter" [id]="'outdoor_'+i" [value]="outdoor.id"
+                        (change)="changeOutdoor($event, outdoor.id)" />
+                    <label [for]="'outdoor_'+i">{{outdoor.name}}</label>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="readmore_link mt-0" id="readmore" style="display: inline-block;">Show more</div>
+    <div style="display: none;" class="readmore_link mt-0 less" id="readless">Show less</div> -->
+    </ng-container>
+
+    <ng-container *ngIf="property_category == 1">
+        <h6 class="d-block w-100 mb-3 mt-4"><strong>Indoor features</strong></h6>
+        <div class="row twocols"
+            *ngIf="propertyMasterData && propertyMasterData.indoor_feature && propertyMasterData.indoor_feature.featureAttr">
+            <div class="col" *ngFor="let indoor of propertyMasterData.indoor_feature.featureAttr; let i=index;">
+                <div class="checkbox mb-2">
+                    <input type="checkbox" name="filter" [id]="'indoor_'+i" [value]="indoor.id"
+                        (change)="changeIndoor($event, indoor.id)" />
+                    <label [for]="'indoor_'+i">{{indoor.name}}</label>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="readmore_link mt-0" id="readmore" style="display: inline-block;">Show more</div>
+    <div style="display: none;" class="readmore_link mt-0 less" id="readless">Show less</div> -->
+    </ng-container>
+
+    <ng-container *ngIf="property_category == 1">
+        <h6 class="d-block w-100 mb-3 mt-4"><strong>Climate control & energy</strong></h6>
+        <div class="row twocols"
+            *ngIf="propertyMasterData && propertyMasterData.climate_control_energy && propertyMasterData.climate_control_energy.featureAttr">
+            <div class="col" *ngFor="let climate of propertyMasterData.climate_control_energy.featureAttr; let i=index">
+                <div class="checkbox mb-2">
+                    <input type="checkbox" name="filter" [id]="'climate_'+i" [value]="climate.id"
+                        (change)="changeClimate($event, climate.id)" />
+                    <label [for]="'climate_'+i">{{climate.name}}</label>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="readmore_link mt-0" id="readmore" style="display: inline-block;">Show more</div>
+    <div style="display: none;" class="readmore_link mt-0 less" id="readless">Show less</div> -->
+    </ng-container>
+
+    <ng-container *ngIf="property_category == 2">
+        <h6 class="d-block w-100 mb-3 mt-4"><strong>Tenure type</strong></h6>
+        <div class="row" *ngIf="propertyMasterData && propertyMasterData.propertyTenureMaster">
+            <div class="col-sm-6">
+                <div class="form-group mb-4">
+                    <label class="form-label"></label>
+                    <select class="form-select form-control" [(ngModel)]="selected_tenure">
+                        <option [value]="tenure.id" *ngFor="let tenure of propertyMasterData.propertyTenureMaster">
+                            {{tenure.name}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <ng-container *ngIf="property_category == 2">
+        <h6 class="d-block w-100 mb-3 mt-4"><strong>Nabers enagery rating</strong></h6>
+        <div class="row" *ngIf="propertyMasterData && propertyMasterData.propertyNabersRatingMaster">
+            <div class="col-sm-6">
+                <div class="form-group mb-4">
+                    <label class="form-label"></label>
+                    <select class="form-select form-control" [(ngModel)]="selected_nabers">
+                        <option [value]="nabers.id"
+                            *ngFor="let nabers of propertyMasterData.propertyNabersRatingMaster">{{nabers.ratings}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <h6 class="d-block w-100 mb-3 mt-4"><strong>New or established property</strong></h6>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group mb-4">
+                <label class="form-label"></label>
+                <select class="form-select form-control" [(ngModel)]="selected_new_or_established">
+                    <option value="">Any</option>
+                    <option value="1">New</option>
+                    <option value="2">Existing</option>
+                    <option value="3">Off-Plan</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- <h6 class="d-block w-100 mb-2 mt-4"><strong>Keywords</strong></h6>
+
+    <input type="text" name="Keywords" placeholder="Air con, pool, garage, solar, ensuite..." class="form-control" />
+    <span class="mt-2 mb-4 d-block w-100" style="font-size: 13px; color: #999;">Add specific property features to your search</span> -->
+
+
+
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-default" data-bs-dismiss="modal" (click)="reset()">Clear search</button>
+    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="search()">Search</button>
+</div>

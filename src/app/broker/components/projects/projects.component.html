@@ -1,0 +1,114 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active" >Home</a></li>
+                <li>Projects</li>
+            </ul>
+        </div>
+    </div>
+    <div class="section_full">
+        <div class="container">
+
+            <h1 class="page-title text-center">Projects</h1>
+            <div class="propertyTypeby mb-5">
+                <div class="radio_p">
+                  <input type="radio" name="selectProject" id="residential" value="1" [(ngModel)]="project_category" (change)="onCategoryChange($event)"/>
+                  <label for="residential">RESIDENTIAL</label>
+                </div>
+        
+                <div class="radio_p">
+                  <input type="radio" name="selectProject" id="commercial" value="2" [(ngModel)]="project_category" (change)="onCategoryChange($event)" />
+                  <label for="commercial">COMMERCIAL</label>
+                </div>
+              </div>
+            <div class="filtersSec" *ngIf="totalItems > 0 || (totalItems == 0 && fromFilter == 1)">
+                <div class="searchfilter">
+                    <span class="searchfilterbtn" (click)="searchByText()"><img src="../assets/images/search.svg" alt="search" /></span>
+                    <input type="text" class="form-control" placeholder="Search"  [(ngModel)]="search"
+                    (keyup.enter)="searchByText()"/>
+                </div>
+                <div class="filterClick" (click)="showFilter = !showFilter"><img src="../assets/images/filter.svg" alt="filter" /></div>
+                <div class="filtersSec_left" [ngClass]="showFilter ? 'd-block' : 'd-none'">
+                    <span class="closeFilter" (click)="showFilter = !showFilter"></span>
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <select class="form-control form-select" id="type" [(ngModel)]="type" (change)="onTypeChange($event)">
+                            <option *ngFor="let type of typeMaster" [value]="type.id">{{type.name}}</option>
+                          </select>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row" *ngIf="totalItems > 0 || (totalItems == 0 && fromFilter == 1)">
+                <ng-container *ngIf="projects && projects.length; else noData;">
+                <div class="col-xl-4 col-md-6" *ngFor="let project of projects; let i=index;">
+                    <div class="property_item projectList mt-4">
+                        <div class="property_itemGallery">
+                            <div class="showStatus">{{project.project_status}}</div>
+                            <a href="javascript:void(0);" (click)="viewProject(project.project_id)">
+                                <span class="maskimg"></span>
+                                <img [src]="MEDIA_URL+BANNER_PATH+project.project_banner"
+                                onerror="src='./assets/images/no-image.svg'" alt="image" />
+                            </a>
+                        </div>
+                        <div class="property_itemContent">
+                            <div class="p_itemTop">
+                                <a href="javascript:void(0);" class="propertyLink" (click)="viewProject(project.project_id)"></a>
+                                <div class="projectlogo_withtext">
+                                    <div class="prLogo">
+                                        <a href="javascript:void(0);" (click)="viewProject(project.project_id)"><img [src]="MEDIA_URL+LOGO_PATH+project.project_logo"
+                                            onerror="src='./assets/images/no-image.svg'" alt="logo" /></a>
+                                    </div>
+                                    <div class="prLInfo">
+                                        <h4 role="button" class="pTitle" (click)="viewProject(project.project_id)">{{project.project_name}}</h4>
+                                        <div class="flexjustify d-flex align-items-center justify-content-between">
+                                            <h6 class="pType">{{project.project_type}}</h6>
+                                        </div>
+                                        <div class="pAddress mt-2">{{project.project_suburb}}</div>
+                                        <div class="pEntity mt-2">{{project.project_entity}}</div>
+                                    </div>
+                                </div>
+                                <div class="projectDescc mt-3">{{project.project_description}}</div>
+                            </div>
+                            <div class="p_itemBottom mt-4">
+                                <div class="propertiesInfo">
+                                  <!-- <h4>Properties</h4>
+                                  <ul>
+                                    <li><strong>5</strong><label>Pending</label></li>
+                                    <li><strong>5</strong><label>In Progress</label></li>
+                                    <li><strong>5</strong><label>Finance Applied</label></li>
+                                    <li><strong>5</strong><label>Sold</label></li>
+                                  </ul> -->
+                                </div>
+                              </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-template #noData>
+                <div class="col-md-12">
+                  <div class="nodataFount">
+                    No Result Found
+                  </div>
+                </div>
+              </ng-template>
+            </div>
+
+
+
+            <div class="pagination_box" *ngIf="totalItems > 0">
+                <ngb-pagination [pageSize]="6" [collectionSize]="totalItems" [(page)]="page" [directionLinks]="true"
+                  (pageChange)="loadPage($event)">
+                  <ng-template ngbPaginationPrevious>Prev</ng-template>
+                  <ng-template ngbPaginationNext>Next</ng-template>
+                </ngb-pagination>
+              </div>
+        </div>
+    </div>
+
+
+</div>
+<app-landing-footer></app-landing-footer>

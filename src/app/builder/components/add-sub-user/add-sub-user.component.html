@@ -1,0 +1,56 @@
+<!-- <div class="modal fade" id="inviteNew" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+    data-bs-backdrop="static"> -->
+    <!-- <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content"> -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Sub User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="dismiss()"></button>
+            </div>
+            <div class="modal-body">
+
+                <form [formGroup]="inviteSubUserForm">
+                    <div class="form-group mb-4">
+                        <label class="form-label">First Name <span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter first name" formControlName="first_name">
+                        <div class="invalid-feedback"
+                        *ngIf="(f['first_name'].hasError('required') ||  f['first_name'].hasError('whitespace'))&& ( f['first_name'].touched || submitted)">
+                        Please enter first name &nbsp;
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="f['first_name'].hasError('maxlength') && ( f['first_name'].touched || submitted)">
+                        First name should not be greater than 20 &nbsp;
+                      </div>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label class="form-label">Last Name <span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter last name" formControlName="last_name">
+                        <div class="invalid-feedback"
+                        *ngIf="(f['last_name'].hasError('required') ||  f['last_name'].hasError('whitespace'))&& ( f['last_name'].touched || submitted)">
+                        Please enter last name &nbsp;
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="f['last_name'].hasError('maxlength') && ( f['last_name'].touched || submitted)">
+                        Last name should not be greater than 20 &nbsp;
+                      </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="form-label">Email <span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="Email address" formControlName="email">
+                        <div class="invalid-feedback"
+                        *ngIf="f['email'].hasError('required') && ( f['email'].touched || submitted)">
+                        Please enter email &nbsp;
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="f['email'].hasError('pattern') && ( f['email'].touched || submitted)">
+                        Please enter valid email &nbsp;
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-3" (click)="inviteSubUser()">Invite</button>
+                </form>
+
+            </div>
+
+        <!-- </div>
+    </div> -->
+<!-- </div> -->

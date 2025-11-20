@@ -1,0 +1,35 @@
+<div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel">Write a review</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="dismiss()"></button>
+</div>
+<div class="modal-body">
+
+    <form>
+        <div class="form-group mb-5 mt-4">
+            <div class="giveReviewRatingStar">
+                <ul>
+                    <li><input (change)="ratingChange($event)" type="checkbox" id="rate_1" value="1"
+                            [checked]="ratings >= 1"><label for="rate_1"></label></li>
+                    <li><input (change)="ratingChange($event)" type="checkbox" id="rate_2" value="2"
+                            [checked]="ratings >= 2"><label for="rate_2"></label></li>
+                    <li><input (change)="ratingChange($event)" type="checkbox" id="rate_3" value="3"
+                            [checked]="ratings >= 3"><label for="rate_3"></label></li>
+                    <li><input (change)="ratingChange($event)" type="checkbox" id="rate_4" value="4"
+                            [checked]="ratings >= 4"><label for="rate_4"></label></li>
+                    <li><input (change)="ratingChange($event)" type="checkbox" id="rate_5" value="5"
+                            [checked]="ratings == 5"><label for="rate_5"></label></li>
+                </ul>
+            </div>
+            <div class="invalid-feedback" *ngIf="(ratings == 0 && submitted)">
+                Please choose rating &nbsp;
+            </div>
+        </div>
+        <div class="form-group mb-3">
+            <textarea placeholder="write your review" class="form-control" style="min-height: 300px;"
+                [(ngModel)]="review" [ngModelOptions]="{standalone: true}"></textarea>
+        </div>
+        <div class="form-group">
+            <button type="button" class="btn btn-primary w-100 d-block" (click)="submit()">Submit</button>
+        </div>
+    </form>
+</div>

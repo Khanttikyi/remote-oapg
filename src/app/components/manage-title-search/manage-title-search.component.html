@@ -1,0 +1,57 @@
+<app-header></app-header>
+<div class="fullPage">
+  <div class="breadcrumbs">
+    <div class="container">
+      <span class="backtooldPage"><a style="cursor: pointer;" (click)="commonSrvc.back()">Back</a></span>
+      <ul>
+        <li><a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+        <li>Manage Title Search</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section_full greyBg footerGap setMinHeight strongnormal">
+    <div class="container">
+      <h1 class="page-title text-center">Title Search</h1>
+      <div class="white_full_section">
+        <h3>Title Search</h3>
+        <div class="form-group mb-5">
+          <div class="project-logo-banner" appFileUploadTrigger [fileUploadComponentRef]="documentUploadComponent">
+            <div class="attachmentfile mb-2">
+              <input class="form-control" placeholder="Choose File" style="cursor: pointer;"  />
+            </div>
+            <app-file-upload #documentUploadComponent [config]="documentConfig"
+              (fileChange)="setSelectedDocument($event)">
+            </app-file-upload>
+          </div>
+          <ng-container *ngIf="selectedDocumentNames && selectedDocumentNames.length;">
+            <div class="uploadeddoc_list" *ngFor="let doc of selectedDocumentNames; let i = index;">
+              <label>{{doc.filename}}</label>
+              <span class="closeDoc" (click)="closeSelectedDocument(i)"></span>
+            </div>
+          </ng-container>
+          <div class="invalid-feedback" *ngIf="(selectedDocumentNames && !selectedDocumentNames.length &&submitted)">
+            Please choose document &nbsp;
+          </div>
+        </div>
+
+        <!-- <h3>Disclosure Document(s)</h3>
+    <div class="form-group mb-0">                        
+    <div class="attachmentfile mb-2">
+        <input type="file" class="form-control"/>
+    </div>
+    <div class="uploadeddoc_list"><label>House/building plans.doc</label><span class="closeDoc"></span></div>
+    <div class="uploadeddoc_list"><label>Collateral.doc</label><span class="closeDoc"></span></div>
+    <div class="uploadeddoc_list"><label>Design.pdf</label><span class="closeDoc"></span></div>
+    <div class="uploadeddoc_list"><label>Drawings.pdf</label><span class="closeDoc"></span></div>
+    <div class="uploadeddoc_list"><label>Estate plans.pdf</label><span class="closeDoc"></span></div>
+    </div> -->
+      </div>
+      <div class="d-block mt-5 text-end">
+        <button type="reset" class="btn btn-default" (click)="clearDocs()">Clear</button>
+        <button class="btn btn-primary" (click)="saveDoc()">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+<app-landing-footer></app-landing-footer>

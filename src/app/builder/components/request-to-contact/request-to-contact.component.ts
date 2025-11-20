@@ -1,0 +1,129 @@
+import { Component, OnInit } from '@angular/core';
+import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { catchError, forkJoin, of } from 'rxjs';
+import { CommonService, UtilService } from 'src/app/shared/services';
+import { NotificationService } from 'src/app/shared/services/notification.service';
+import { noWhiteSpace } from 'src/app/utility/must-match.validator';
+import { environment } from 'src/environments/environment';
+import { LawyerService } from '../../services/lawyer.service';
+
+@Component({
+  selector: 'app-request-to-contact',
+  templateUrl: './request-to-contact.component.html',
+  styleUrls: ['./request-to-contact.component.scss'],
+})
+export class RequestToContactComponent implements OnInit {
+  public MEDIA_URL = environment.MEDIA_BUCKET;
+  public USER_IMAGE_PATH = environment.USER_IMAGE_PATH;
+  public LOGO_PATH = environment.PROJECT_LOGO_PATH;
+  public BANNER_PATH = environment.PROJECT_BANNER_PATH;
+  public PROPERTY_GALLERY_PATH = environment.PROPERTY_GALLERY_PATH;
+  MOBILE_REGEX = new RegExp(
+    /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im
+  );
+  EMAIL_REGEX = new RegExp(
+    /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,20}))$/
+  );
+  user_id: any;
+  user: any;
+  loginUser: any;
+  requestForm: FormGroup;
+  submitted: boolean = false;
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+    private commonSrvc: CommonService,
+    private fb: FormBuilder,
+    private lawyerSrvc: LawyerService,
+    private util: UtilService,
+    private notificationService: NotificationService
+  ) {
+    this.user_id = this.route.snapshot.paramMap.get('userId');
+    this.loginUser = this.commonSrvc.getFromLocal('currentUser');
+    this.requestForm = this.fb.group({
+      request_to: [],
+      request_by: [],
+      first_name: [
+        '',
+        [Validators.required, Validators.maxLength(20), noWhiteSpace],
+      ],
+      last_name: [
+        '',
+        [Validators.required, Validators.maxLength(20), noWhiteSpace],
+      ],
+      email: ['', [Validators.required, Validators.pattern(this.EMAIL_REGEX)]],
+      mobile: [
+        '',
+        [Validators.required, Validators.pattern(this.MOBILE_REGEX)],
+      ],
+      contacted_by: ['email', [Validators.required]],
+      lawyer_email: [''],
+      lawyer_company_name: [''],
+    });
+  }
+
+  get f(): { [key: string]: AbstractControl } {
+    return this.requestForm.controls;
+  }
+
+  ngOnInit(): void {
+    forkJoin([
+      this.commonSrvc.getUserDetailsByUserId(this.user_id),
+      this.commonSrvc.getNotificationCount(),
+    ]).pipe(
+      catchError(error => this.commonSrvc.handleError(error))
+    ).subscribe(([userRes, notificationRes]) => {
+      if (userRes.status === 200) {
+        this.user = userRes.data;
+        this.patchUserDetails();
+      }
+      if (notificationRes.status === 200) {
+        this.notificationService.setNotificationCount(notificationRes.data);
+      }
+    });
+  }
+
+  patchUserDetails(): void {
+    this.requestForm.patchValue({
+      first_name: this.loginUser.first_name,
+      last_name: this.loginUser.last_name,
+      email: this.loginUser.email,
+      mobile: this.loginUser.mobile_no,
+      contacted_by: this.f['contacted_by'].value,
+    });
+    this.f['email'].disable();
+  }
+
+  resetForm(): void {
+    this.requestForm.reset({
+      email: this.f['email'].value,
+      contacted_by: this.f['contacted_by'].value,
+    });
+  }
+
+  submitRequest(): void {
+    this.submitted = true;
+    if (this.requestForm.invalid) {
+      return;
+    }
+    this.setRequestFormValues();
+    this.lawyerSrvc.contactRequestToLawyer(this.requestForm.getRawValue()).subscribe({
+      next: res => {
+        if (res.status === 200) {
+          this.router.navigate(['/builder/lawyers']);
+        }
+      },
+      error: err => {
+        console.error(err);
+      },
+    });
+  }
+
+  private setRequestFormValues(): void {
+    this.f['request_to'].setValue(this.user_id);
+    this.f['request_by'].setValue(this.loginUser.id);
+    this.f['lawyer_email'].setValue(this.user.email);
+    this.f['lawyer_company_name'].setValue(this.user.company_name);
+  }
+}

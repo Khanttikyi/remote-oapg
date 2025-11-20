@@ -1,0 +1,385 @@
+<app-header></app-header>
+<div class="fullPage">
+  <div class="breadcrumbs">
+    <div class="container">
+      <ul>
+        <li><a href="javascript:void(0);" (click)="navigateByRole()">Home</a></li>
+        <li><a [routerLink]="['/my-profile/'+user.role_id]" routerLinkActive="router-link-active">My Profile</a></li>
+        <li>Profile</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section_full">
+    <div class="container">
+      <div class="setProfileBox w-100">
+        <h1 class="page-title text-center">Profile</h1>
+
+        <form [formGroup]="profileForm" [ngClass]="(user.role_id == 1 && user.first_name && user.first_name != '') ? 'rightblankcase':''">
+
+          <div class="profileImageUpdate mt-lg-5 mt-0 mb-lg-0 mb-5">
+            <div class="imageProfile"><img [src]="(selectedImageSrc | safeUrlPipe)"
+                onerror="src='./assets/images/no-image.svg'" alt="user"></div>
+            <div class="chooseProfileimg mt-1">
+              <input name="" id="chooseimage" >
+              <app-file-upload #profileUploadComponent [config]="profileImageConfig"
+                (fileChange)="setSelectedImage($event)"></app-file-upload>
+              <label appFileUploadTrigger [fileUploadComponentRef]="profileUploadComponent"><img
+                  src="../assets/images/camera.svg"> Choose Image</label>
+            </div>
+          </div>
+
+          <div class="required-line w-100 mb-4 colorRed mt-5">* These fields are required</div>
+
+          <div class="row">
+            <div class="col-lg-6" [ngClass]="(user.role_id == 1 && user.first_name && user.first_name != '') ? 'offset-lg-3':''">
+
+
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <label class="form-label">First name<span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" placeholder="First name" formControlName="first_name" />
+                    <div class="invalid-feedback"
+                      *ngIf="(f['first_name'].hasError('required') ||  f['first_name'].hasError('whitespace'))&& ( f['first_name'].touched || submitted)">
+                      Please enter first name &nbsp;
+                    </div>
+                    <div class="invalid-feedback"
+                      *ngIf="f['first_name'].hasError('maxlength') && ( f['first_name'].touched || submitted)">
+                      First name should not be greater than 20 &nbsp;
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <label class="form-label">Last name<span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" placeholder="Last name" formControlName="last_name" />
+                    <div class="invalid-feedback"
+                      *ngIf="(f['last_name'].hasError('required') || f['last_name'].hasError('whitespace')) && ( f['last_name'].touched || submitted)">
+                      Please enter last name &nbsp;
+                    </div>
+                    <div class="invalid-feedback"
+                      *ngIf="f['last_name'].hasError('maxlength') && ( f['last_name'].touched || submitted)">
+                      Last name should not be greater than 20 &nbsp;
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group mb-3"
+                *ngIf="user.role_id == 1 && (user.first_name == '' || user.first_name == null)">
+                <label class="form-label">ABN <span class="error">*</span></label>
+                <div [ngClass]="{'abnVerified': user && user.abn_no && user.abn_no != ''}">
+                  <input type="text" class="form-control" placeholder="ABN Number" formControlName="abn_no" />
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['abn_no'].hasError('required') && ( f['abn_no'].touched || submitted)">
+                  Please enter abn &nbsp;
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['abn_no'].hasError('pattern') && ( f['abn_no'].touched || submitted)">
+                  Please enter valid ABN &nbsp;
+                </div>
+              </div>
+
+              <div class="form-group mb-3" *ngIf="user.role_id == 2 || user.role_id == 4 || user.role_id == 5">
+                <label class="form-label">Experience(years)<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" placeholder="Experience" formControlName="experience" />
+                <div class="invalid-feedback"
+                  *ngIf="f['experience'].hasError('required') && ( f['experience'].touched || submitted)">
+                  Please enter experience &nbsp;
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['experience'].hasError('pattern') && ( f['experience'].touched || submitted)">
+                  Experience allow only numbers upto 2 digits &nbsp;
+                </div>
+              </div>
+              <div class="form-group mb-3"
+                *ngIf="user.role_id == 1 && (user.first_name == '' || user.first_name == null)">
+                <label class="form-label">Business name<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" placeholder="Business name" formControlName="company_name" />
+                <div class="warningText businesscreates mt-2 mb-4"><strong>Note:</strong> You will need to add your
+                  entity before a
+                  contract can take place your entity details will comprise the contract details. No Bank details are
+                  required at this stage. Your lawyer will take care of that during settlement and call you to confirm
+                  details. OAPG will not ask Sellers for bank details unless called first.</div>
+                <div class="invalid-feedback"
+                  *ngIf="(f['company_name'].hasError('required') || f['company_name'].hasError('whitespace')) && ( f['company_name'].touched || submitted)">
+                  Please enter business name &nbsp;
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['company_name'].hasError('maxlength') && ( f['company_name'].touched || submitted)">
+                  Business name should not be greater than 50 &nbsp;
+                </div>
+              </div>
+              <div class="form-group mb-3" *ngIf="user.role_id == 2 || user.role_id == 4 || user.role_id == 5">
+                <label class="form-label">Company name<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" placeholder="Company name" formControlName="company_name" />
+                <div class="invalid-feedback"
+                  *ngIf="(f['company_name'].hasError('required') || f['company_name'].hasError('whitespace')) && ( f['company_name'].touched || submitted)">
+                  Please enter company name &nbsp;
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['company_name'].hasError('maxlength') && ( f['company_name'].touched || submitted)">
+                  Company name should not be greater than 50 &nbsp;
+                </div>
+              </div>
+              <div class="form-group mb-3">
+                <label class="form-label">Email address</label>
+                <input type="text" class="form-control" placeholder="Email address" formControlName="email" />
+                <div class="invalid-feedback"
+                  *ngIf="f['email'].hasError('required') && ( f['email'].touched || submitted)">
+                  Please enter email &nbsp;
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['email'].hasError('pattern') && ( f['email'].touched || submitted)">
+                  Please enter valid email &nbsp;
+                </div>
+              </div>
+              <div class="form-group mb-3">
+                <label class="form-label">Mobile number<span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" placeholder="Mobile number" formControlName="mobile_no" />
+                <div class="invalid-feedback"
+                  *ngIf="f['mobile_no'].hasError('required') && ( f['mobile_no'].touched || submitted)">
+                  Please enter mobile number &nbsp;
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['mobile_no'].hasError('pattern') && ( f['mobile_no'].touched || submitted)">
+                  Please enter valid mobile number &nbsp;
+                </div>
+              </div>
+              <div class="form-group mb-3" *ngIf="user.role_id == 3">
+                <label class="form-label mb-2">Are you an australian citizen?<span class="text-danger">*</span></label>
+                <div class="radio">
+                  <input type="radio" id="yescitizen" value="1" formControlName="is_australian_citizen" />
+                  <label for="yescitizen">Yes</label>
+                </div>
+                <div class="radio">
+                  <input type="radio" id="nocitizen" value="0" formControlName="is_australian_citizen" />
+                  <label for="nocitizen">No</label>
+                </div>
+                <div class="invalid-feedback"
+                *ngIf="f['is_australian_citizen'].hasError('required') && ( f['is_australian_citizen'].touched || submitted)">
+                Please select citizenship &nbsp;
+              </div>
+              </div>
+
+              <div class="row" *ngIf="user.role_id == 2 && (user.first_name == '' || user.first_name == null)">
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <label class="form-label">Licence number<span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" placeholder="Licence number" formControlName="licence_no" />
+                    <div class="invalid-feedback"
+                      *ngIf="(f['licence_no'].hasError('required') ||  f['licence_no'].hasError('whitespace'))&& ( f['licence_no'].touched || submitted)">
+                      Please enter licence number &nbsp;
+                    </div>
+                    <div class="invalid-feedback"
+                      *ngIf="f['licence_no'].hasError('maxlength') && ( f['licence_no'].touched || submitted)">
+                      Licence number should not be greater than 20 &nbsp;
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <label class="form-label">Upload certificate<span class="text-danger">*</span></label>
+                    <div class="project-logo-banner" appFileUploadTrigger
+                      [fileUploadComponentRef]="certificateUploadComponent">
+                      <div class="attachmentfile">
+                        <input role="button" class="form-control" formControlName="licence_certificate"
+                          placeholder="Select certificate"  />
+                      </div>
+                      <app-file-upload #certificateUploadComponent [config]="certificateConfig"
+                        (fileChange)="setSelectedCertificate($event)">
+                      </app-file-upload>
+                    </div>
+                    <div class="invalid-feedback"
+                      *ngIf="(f['licence_certificate'].hasError('required') || f['licence_certificate'].hasError('whitespace'))&& ( f['licence_certificate'].touched || submitted)">
+                      Please select certificate &nbsp;
+                    </div>
+                    <div *ngIf="selectedCertificateSrc" class="choosedFile">
+                      <img [src]="(selectedCertificateSrc | safeUrlPipe)" onerror="src='./assets/images/no-image.svg'"
+                        alt="logo" />
+                      <span class="closeThiss" (click)="closeCertificate()"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group mb-3" *ngIf="user.role_id == 4">
+                <label class="form-label">Website<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" placeholder="https://www.example.com"
+                  formControlName="website" />
+                <div class="invalid-feedback"
+                  *ngIf="(f['website'].hasError('required') || f['website'].hasError('whitespace')) && ( f['website'].touched || submitted)">
+                  Please enter website &nbsp;
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['website'].hasError('pattern') && ( f['website'].touched || submitted)">
+                  Please enter valid website &nbsp;
+                </div>
+              </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+              <div class="form-group mb-3" *ngIf="user.role_id == 2 || user.role_id == 4 || user.role_id == 5">
+                <label class="form-label">Speciality<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" placeholder="Speciality" formControlName="designation" />
+                <div class="invalid-feedback"
+                  *ngIf="(f['designation'].hasError('required') || f['designation'].hasError('whitespace')) && ( f['designation'].touched || submitted)">
+                  Please enter speciality &nbsp;
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['designation'].hasError('maxlength') && ( f['designation'].touched || submitted)">
+                  Speciality should not be greater than 30 &nbsp;
+                </div>
+              </div>
+
+
+              <div class="row" *ngIf="(user.role_id != 5 && (user.role_id == 1 && (!user.first_name || user.first_name == ''))) || user.role_id == 2 || user.role_id == 3 || user.role_id == 4">
+                <div class="col-lg-12">
+                  <div class="form-group mb-3">
+                    <label class="form-label">Search Google Location</label>
+                    <div class="locationfield">
+                      <span><img src="../assets/images/location-icon.svg" alt="icon"></span>
+                      <input ngx-google-places-autocomplete [options]="options"
+                        (onAddressChange)="handleAddressChange($event)" class="form-control"
+                        placeholder="Enter a location" formControlName="address">
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-12">
+
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="form-group mb-3">
+                        <label class="form-label">City <span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="City" formControlName="city">
+                        <div class="invalid-feedback"
+                          *ngIf="(f['city'].hasError('required') || f['city'].hasError('whitespace')) && ( f['city'].touched || submitted)">
+                          Please enter city &nbsp;
+                        </div>
+                        <div class="invalid-feedback"
+                          *ngIf="f['city'].hasError('maxlength') && ( f['city'].touched || submitted)">
+                          City should not be greater than 50 &nbsp;
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="form-group mb-3">
+                        <label class="form-label">State <span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="State" formControlName="state">
+                        <div class="invalid-feedback"
+                          *ngIf="(f['state'].hasError('required') || f['state'].hasError('whitespace')) && ( f['state'].touched || submitted)">
+                          Please enter state &nbsp;
+                        </div>
+                        <div class="invalid-feedback"
+                          *ngIf="f['state'].hasError('maxlength') && ( f['state'].touched || submitted)">
+                          State should not be greater than 50 &nbsp;
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="form-group mb-3">
+                        <label class="form-label">Post Code <span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="Post Code" formControlName="post_code">
+                        <div class="invalid-feedback"
+                          *ngIf="(f['post_code'].hasError('required') || f['post_code'].hasError('whitespace')) && ( f['post_code'].touched || submitted)">
+                          Please enter post code &nbsp;
+                        </div>
+                        <div class="invalid-feedback"
+                          *ngIf="(f['post_code'].hasError('pattern') || f['post_code'].hasError('whitespace')) && ( f['post_code'].touched || submitted)">
+                          Post code allow max 8 and minimum 4 characters and must have atleast 1 number &nbsp;
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="form-group mb-3">
+                        <label class="form-label">Country <span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="Country" formControlName="country">
+                        <div class="invalid-feedback"
+                          *ngIf="(f['country'].hasError('required') || f['country'].hasError('whitespace')) && ( f['country'].touched || submitted)">
+                          Please enter country &nbsp;
+                        </div>
+                        <div class="invalid-feedback"
+                          *ngIf="f['country'].hasError('maxlength') && ( f['country'].touched || submitted)">
+                          Country should not be greater than 50 &nbsp;
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-12">
+                      <div class="form-group mb-3">
+                        <label class="form-label">Address <span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter address" formControlName="address">
+                        <div class="invalid-feedback"
+                          *ngIf="(f['address'].hasError('required') || f['address'].hasError('whitespace')) && ( f['address'].touched || submitted)">
+                          Please enter address &nbsp;
+                        </div>
+                        <div class="invalid-feedback"
+                          *ngIf="f['address'].hasError('maxlength') && ( f['address'].touched || submitted)">
+                          Address should not be greater than 250 &nbsp;
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="form-group mb-4">
+                        <label class="form-label">Latitude<span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="" formControlName="lat" readonly>
+                        <div class="invalid-feedback"
+                          *ngIf="(f['lat'].hasError('required') || f['lat'].hasError('whitespace')) && ( f['lat'].touched || submitted)">
+                          Please enter latitude &nbsp;
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="form-group mb-4">
+                        <label class="form-label">Longitude<span class="colorRed">*</span></label>
+                        <input type="text" class="form-control" placeholder="" formControlName="long" readonly>
+                        <div class="invalid-feedback"
+                          *ngIf="(f['long'].hasError('required') || f['long'].hasError('whitespace')) && ( f['long'].touched || submitted)">
+                          Please enter longitude &nbsp;
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                <div class="required-line w-100 mb-2 colorRed mt-2">* The address will be required for executing all
+                  legal documents/ contracts.</div>
+              </div>
+            </div>
+
+            <div class="col-lg-12">
+
+              <div class="form-group mb-2" *ngIf="user.role_id == 2 || user.role_id == 4 || user.role_id == 5">
+                <label class="form-label">About<span class="text-danger">*</span></label>
+                <textarea class="form-control" placeholder="About" formControlName="about"></textarea>
+                <div class="invalid-feedback"
+                  *ngIf="(f['about'].hasError('required') || f['about'].hasError('whitespace')) && ( f['about'].touched || submitted)">
+                  Please enter about &nbsp;
+                </div>
+                <div class="invalid-feedback"
+                  *ngIf="f['about'].hasError('maxlength') && ( f['about'].touched || submitted)">
+                  About should not be greater than 1000 &nbsp;
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-12">
+              <div class="form-group mt-4 text-end set-profile-buttons">
+                <button class="btn btn-default" (click)="resetForm()">Clear</button>
+                <button class="btn btn-primary" (click)="submit()">Submit</button>
+              </div>
+            </div>
+          </div>
+
+
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
+<app-landing-footer></app-landing-footer>

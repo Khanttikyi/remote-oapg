@@ -1,0 +1,496 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <span class="backtooldPage"><a (click)="commonSrvc.back()" style="cursor: pointer;">Back</a></span>
+            <ul>
+                <li><a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active">Home</a>
+                </li>
+                <li *ngIf="property_name"><a href="javascript:void(0);" (click)="commonSrvc.back()">{{property_name}}</a>
+                </li>
+                <li>Meeting</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section_full">
+        <div class="container">
+            <div class="projectinfo_top mb-4" *ngIf="propertyDetails">
+                <div class="projectinfo_topLeft">
+                    <h4 class="pTitle">{{propertyDetails.name}}</h4>
+
+                    <div class="clearfix"></div>
+                    <div class="flexjustify d-flex align-items-center justify-content-between">
+                        <h6 class="pType">{{propertyDetails.property_type.name}}</h6>
+                    </div>
+                    <div class="pAddress mt-2">{{propertyDetails.address}}</div>
+
+                    <div class="pFeatures mt-4">
+                        <ul>
+                            <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1"><img src="../assets/images/bed.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.bedroom ?
+                                    propertyDetails.property_feature.bedroom : 0}}</span></li>
+                                    <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 2"><img src="../assets/images/bed.svg"
+                                        alt="icon" /><span>{{propertyDetails.property_feature.rooms_cabin ?
+                                        propertyDetails.property_feature.rooms_cabin : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/bathroom.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.toilet ?
+                                    propertyDetails.property_feature.toilet
+                                    : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/car.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.car_space ?
+                                    propertyDetails.property_feature.car_space : 0}}</span></li>
+                            <li><img src="../assets/images/internal-icon.svg"
+                                    alt="icon" /><span>{{propertyDetails.internal_size | currency:'AUD':'':'1.0-0'}}
+                                    {{propertyDetails.property_internal_size_unit.name}}
+                                    <!-- m<sup>²</sup> -->
+                                </span></li>
+                            <li><img src="../assets/images/area.svg"
+                                    alt="icon" /><span>{{propertyDetails.external_size | currency:'AUD':'':'1.0-0'}}
+                                    {{propertyDetails.property_external_size_unit.name}}
+                                    <!-- m<sup>²</sup> -->
+                                </span></li>
+                            <li><span class="neworest">{{propertyDetails.new_or_established == 1 ? 'New' :
+                                    propertyDetails.new_or_established == 2 ? 'Existing' :
+                                    propertyDetails.new_or_established == 3 ?
+                                    'Off-Plan' : ''}}</span></li>
+                        </ul>
+                    </div>
+
+
+                </div>
+                <div class="projectinfo_topRight">
+                    <span class="projectPrice me-2" *ngIf="propertyDetails.price_type == 1">AU$
+                        {{propertyDetails.fixed_price | currency:'AUD':'':'1.0-0'}}</span>
+                    <span class="projectPrice me-2" *ngIf="propertyDetails.price_type == 2">AU$
+                        {{propertyDetails.min_price | currency:'AUD':'':'1.0-0'}} - {{propertyDetails.max_price | currency:'AUD':'':'1.0-0'}}</span>
+                </div>
+            </div>
+            <ng-template #noUser>
+                <div class="col-md-12">
+                    <div class="nodataFount">
+                        No Result Found
+                    </div>
+                </div>
+            </ng-template>
+
+
+
+            <div class="steps_menus tab-panePositionRelative mt-5">
+                <ul ngbNav #nav="ngbNav" class="nav-tabs" [(activeId)]="active" (navChange)="navChange($event)">
+                    <li class="nav-item" [ngbNavItem]="1">
+                        <a ngbNavLink>
+                            Schedule
+                        </a>
+                        <ng-template ngbNavContent>
+                            <div class="propertySteps_content mt-1">
+                                <form [formGroup]="meetingForm">
+                                    <div class="quicksummaryweb MSTeams mb-3">
+                                        <ul>
+                                            <li [ngClass]="{ active: mf['medium'].value == 1}"
+                                                (click)="mf['medium'].setValue(1)">
+                                                <b>MS Teams</b>
+                                            </li>
+                                            <li [ngClass]="{ active: mf['medium'].value == 2}"
+                                                (click)="mf['medium'].setValue(2)">
+                                                <b>Zoom</b>
+                                            </li>
+                                            <li [ngClass]="{ active: mf['medium'].value == 3}"
+                                                (click)="mf['medium'].setValue(3)">
+                                                <b>In Person</b>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-4">
+                                                <div class="form-group mb-3">
+                                                    <label class="form-label">Meeting Title <span
+                                                            class="error">*</span></label>
+                                                    <input type="text" class="form-control" formControlName="title">
+                                                    <div class="invalid-feedback"
+                                                        *ngIf="(mf['title'].hasError('required') ||  mf['title'].hasError('whitespace'))&& ( mf['title'].touched || meeting_submitted)">
+                                                        Please enter title &nbsp;
+                                                    </div>
+                                                    <div class="invalid-feedback"
+                                                        *ngIf="mf['title'].hasError('maxlength') && ( mf['title'].touched || meeting_submitted)">
+                                                        Title should not be greater than 50 &nbsp;
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-3 col-md-2">
+                                                <div class="form-group mb-3">
+                                                    <label class="form-label">Meeting Date <span
+                                                            class="error">*</span></label>
+                                                    <div class="inIconBlog">
+                                                        <input type="date" class="form-control"
+                                                            placeholder="Select Date" formControlName="meeting_date">
+                                                        <div class="invalid-feedback"
+                                                            *ngIf="(mf['meeting_date'].hasError('required')) && ( mf['meeting_date'].touched || meeting_submitted)">
+                                                            Please select meeting date &nbsp;
+                                                        </div>
+                                                        <div class="invalid-feedback"
+                                                            *ngIf="mf['meeting_date'].hasError('pastMeetingDate') && ( mf['meeting_date'].touched || meeting_submitted)">
+                                                            Meeting date cannot be in the past &nbsp;
+                                                        </div>
+                                                        <!-- <span class="inputIcon"><img
+                                                            src="assets/images/date_icons.svg"
+                                                            alt="image" /></span> -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3 col-md-2">
+                                                <div class="form-group mb-3">
+                                                    <label class="form-label">&nbsp;</label>
+                                                    <div class="inIconBlog">
+                                                        <input type="time" class="form-control" placeholder="Start Time"
+                                                            formControlName="start_time">
+                                                        <!-- <span class="inputIcon"><img
+                                                            src="assets/images/time_icons.svg"
+                                                            alt="image" /></span> -->
+                                                        <div class="invalid-feedback"
+                                                            *ngIf="(mf['start_time'].hasError('required')) && ( mf['start_time'].touched || meeting_submitted)">
+                                                            Please select start time &nbsp;
+                                                        </div>
+                                                        <div class="invalid-feedback"
+                                                            *ngIf="mf['start_time'].hasError('invalidStartTime') && ( mf['start_time'].touched || meeting_submitted)">
+                                                            Start time cannot be in the past &nbsp;
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3 col-md-2">
+                                                <div class="form-group mb-3">
+                                                    <label class="form-label">&nbsp;</label>
+                                                    <div class="inIconBlog">
+                                                        <input type="time" class="form-control" placeholder="End Time"
+                                                            formControlName="end_time">
+                                                        <!-- <span class="inputIcon"><img
+                                                            src="assets/images/time_icons.svg"
+                                                            alt="image" /></span> -->
+                                                        <div class="invalid-feedback"
+                                                            *ngIf="(mf['end_time'].hasError('required')) && ( mf['end_time'].touched || meeting_submitted)">
+                                                            Please select end time &nbsp;
+                                                        </div>
+                                                        <div class="invalid-feedback"
+                                                            *ngIf="mf['end_time'].hasError('invalidEndTime') && ( mf['end_time'].touched || meeting_submitted)">
+                                                            End time cannot be in the past &nbsp;
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="form-group mb-3">
+                                                    <label class="form-label">Agenda <span
+                                                            class="error">*</span></label>
+                                                    <textarea class="form-control" formControlName="agenda"></textarea>
+                                                    <div class="invalid-feedback"
+                                                        *ngIf="(mf['agenda'].hasError('required') ||  mf['agenda'].hasError('whitespace'))&& ( mf['agenda'].touched || meeting_submitted)">
+                                                        Please enter agenda &nbsp;
+                                                    </div>
+                                                    <div class="invalid-feedback"
+                                                        *ngIf="mf['agenda'].hasError('maxlength') && ( mf['agenda'].touched || meeting_submitted)">
+                                                        Agenda should not be greater than 500 &nbsp;
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12 mb-3">
+                                                <label class="form-label">Select Participants <span
+                                                    class="error">*</span></label>
+                                              <div class="checkbox rembermethis mt-1" *ngFor="let participant of participants; let i=index;">
+                                                <input type="checkbox" [value]="participant.id" [id]="'participant_'+i" (change)="onCheckboxChange($event, participant.id)">
+                                                <label [for]="'participant_'+i">{{participant.name}} ({{participant.key}}) </label>
+                                              </div>
+                                              <div class="invalid-feedback"
+                                              *ngIf="!selectedParticipantIds.length&& ( meeting_submitted)">
+                                              Please select participant &nbsp;
+                                          </div>
+                                            </div>
+                                          </div>
+
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <div class="form-group mb-3">
+                                                    <label class="form-label">Timezone <span
+                                                            class="error">*</span></label>
+                                                    <select class="form-select form-control"
+                                                        formControlName="timezone_id">
+                                                        <option [value]="timezone.id" [disabled]="!timezone.id"
+                                                            *ngFor="let timezone of timezones">{{timezone.identifier}}
+                                                        </option>
+                                                    </select>
+                                                    <div class="invalid-feedback"
+                                                        *ngIf="(mf['timezone_id'].hasError('required')) && ( mf['timezone_id'].touched || meeting_submitted)">
+                                                        Please select timezone &nbsp;
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <button type="button" class="btn btn-primary"
+                                                (click)="scheduleMeeting()">Save</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </ng-template>
+                    </li>
+                    <li class="nav-item" [ngbNavItem]="2">
+                        <a ngbNavLink>Meetings</a>
+                        <ng-template ngbNavContent>
+                            <div class="propertySteps_content mt-3">
+                                <h4 class="mb-3" id="upcoming_meet">Upcoming Meetings</h4>
+                                <ng-container
+                                *ngIf="upcoming_meetings && upcoming_meetings.length else noUpcoming;">
+                                <div class="pre-meeting-row upcoming-meeting-row" *ngFor="let upcoming of upcoming_meetings;">
+                                    <div class="date-sqare">
+                                      <h6>{{commonSrvc.getTransformedDay(upcoming.meeting_date)}}</h6>
+                                      {{commonSrvc.getTransformedMonth(upcoming.meeting_date)}}
+                                    </div>
+                                    <div class="pre-meeting-content">
+                                        <div class="pre-met-heading-rwo mb-2">
+                                          <div class="pre-met-title">
+                                            <h6>{{upcoming.medium == 1 ? 'MS Teams Meeting' :
+                                                upcoming.medium == 2 ? 'Zoom Meeting' : upcoming.medium == 3
+                                                ? 'In Person Meeting' : ''}}</h6>
+                                            <p class="mb-0"><span class="meet-time-duration">{{commonSrvc.getTransformedStringTime(upcoming.start_time)}} to {{commonSrvc.getTransformedStringTime(upcoming.end_time)}}</span> {{upcoming.timezone.identifier}}</p>
+                                          </div>
+                                          <div class="participant-list-view" *ngIf="upcoming.participants && upcoming.participants.length">
+                                            <h6 class="me-2">Participants:</h6>
+                                            <ul class="participant-list" [title]="getParticipantNames(upcoming.participants)">
+                                              <li *ngFor="let participant of upcoming.participants; let i=index;"><img [src]="MEDIA_URL+USER_IMAGE_PATH+participant.participant_image" onerror="src='./assets/images/no-image.svg'" alt="image"></li>
+                                            </ul>
+                                        </div>
+                                        </div>
+                                        <div class="row">
+                                          <div class="col">
+                                            <p class="mb-2">{{upcoming.meeting_link}}</p>
+                                            <a href="javascript:void(0)" class="copybtn" (click)="copyToClipboard(upcoming.meeting_link)"><img src="assets/images/copyicon.png" alt="image"> Copy URL</a>
+                                          </div>
+                                          <div class="col-auto">
+                                            <a [href]="upcoming.meeting_link" target="_blank" class="btn btn-primary ">Join meeting</a>
+                                          </div>
+                                          
+                                        </div>
+                                    </div>
+                                 </div>
+                            </ng-container>
+                                <ng-template #noUpcoming>
+                                    <div class="nodataFount">
+                                        No upcoming meetings available
+                                    </div>
+                                </ng-template>
+                                <div class="pagination_box mt-1" *ngIf="upcoming_total_items > 0">
+                                    <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true"
+                                        [pageSize]="upcoming_record_per_page" [collectionSize]="upcoming_total_items"
+                                        [(page)]="upcoming_page" [directionLinks]="true"
+                                        (pageChange)="loadPage($event)">
+                                        <ng-template ngbPaginationPrevious>Prev</ng-template>
+                                        <ng-template ngbPaginationNext>Next</ng-template>
+                                    </ngb-pagination>
+                                </div>
+
+                                <h4 class="mb-3 mt-3" id="previous_meet">Previous Meetings</h4>
+                                <ng-container
+                                *ngIf="previous_meetings && previous_meetings.length else noPrevious;">
+                                <div class="pre-meeting-row" *ngFor="let previous of previous_meetings;">
+                                    <div class="date-sqare">
+                                        <h6>{{commonSrvc.getTransformedDay(previous.meeting_date)}}</h6>
+                                        {{commonSrvc.getTransformedMonth(previous.meeting_date)}}
+                                    </div>
+                                    <div class="pre-meeting-content">
+                                        <div class="pre-met-heading-rwo mb-2">
+                                          <div class="pre-met-title">
+                                            <h6>{{previous.medium == 1 ? 'MS Teams Meeting' :
+                                                previous.medium == 2 ? 'Zoom Meeting' : previous.medium == 3
+                                                ? 'In Person Meeting' : ''}}</h6>
+                                            <p class="mb-0"><span class="meet-time-duration">{{commonSrvc.getTransformedStringTime(previous.start_time)}} to {{commonSrvc.getTransformedStringTime(previous.end_time)}}</span> {{previous.timezone.identifier}}</p>
+                                          </div>
+                                          <div class="participant-list-view" *ngIf="previous.participants && previous.participants.length">
+                                              <h6 class="me-2">Participants:</h6>
+                                              <ul class="participant-list" [title]="getParticipantNames(previous.participants)">
+                                                <li *ngFor="let participant of previous.participants; let i=index;"><img [src]="MEDIA_URL+USER_IMAGE_PATH+participant.participant_image" onerror="src='./assets/images/no-image.svg'" alt="image"></li>
+                                              </ul>
+                                          </div>
+                                        </div>
+                                        <!-- <div>
+                                          <p class="mb-2">https://teams.microsoft.com/l/meetup-join/19:meeting_YWYwNjJmYjMtN2QxMi00MzU2LThhYTQtNDg5MmUyYzhmNmE3@thread.v2/0?context=%7B%22Tid%22:%229b9cf2db-9544-416b-9a92-366ce6852d98%22,%22Oid%22:%228e61655a-3313-42d4-8d3d-b2b6e3086709%22%7D</p>
+                                          <a href="javascript:void(0);" class="copybtn"><img src="assets/images/copyicon.png" alt="image"> Copy URL</a>
+                                        </div> -->
+                                    </div>
+                                 </div>
+                            </ng-container>
+                                <ng-template #noPrevious>
+                                    <div class="nodataFount">
+                                        No previous meetings available
+                                    </div>
+                                </ng-template>
+                                <div class="pagination_box mt-1" *ngIf="previous_total_items > 0">
+                                    <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true"
+                                        [pageSize]="previous_record_per_page" [collectionSize]="previous_total_items"
+                                        [(page)]="previous_page" [directionLinks]="true"
+                                        (pageChange)="loadPage($event)">
+                                        <ng-template ngbPaginationPrevious>Prev</ng-template>
+                                        <ng-template ngbPaginationNext>Next</ng-template>
+                                    </ngb-pagination>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </li>
+                    <li class="nav-item" [ngbNavItem]="3">
+                        <a ngbNavLink>Notes</a>
+                        <ng-template ngbNavContent>
+                            <div class="propertySteps_content mt-3">
+                                <form [formGroup]="noteForm">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="form-group mb-3">
+                                                <textarea class="form-control" formControlName="note"
+                                                    placeholder="Write call log here..."></textarea>
+                                                <div class="invalid-feedback"
+                                                    *ngIf="(f['note'].hasError('required') ||  f['note'].hasError('whitespace'))&& ( f['note'].touched || submitted)">
+                                                    Please enter note &nbsp;
+                                                </div>
+                                                <div class="invalid-feedback"
+                                                    *ngIf="f['note'].hasError('maxlength') && ( f['note'].touched || submitted)">
+                                                    Note should not be greater than 1000 &nbsp;
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-12">
+                                            <div class="d-flex flex-wrap justify-content-between align-items-start">
+                                                <div>
+                                                    <div class="filterBox">
+                                                        <div class="form-group mb-3">
+                                                            <div class="checkbox rembermethis">
+                                                                <input type="checkbox" [(ngModel)]="isNextFollowupDate"
+                                                                    [ngModelOptions]="{standalone: true}"
+                                                                    (change)="changeNextFollowup($event)" id="id1">
+                                                                <label for="id1">Next Follow up Date (If Any)
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="filterBox" *ngIf="isNextFollowupDate">
+                                                        <div class="form-group mb-3">
+                                                            <!-- <label class="form-label">&nbsp;</label> -->
+                                                            <div class="inIconBlog">
+                                                                <input type="date" class="form-control"
+                                                                    formControlName="next_follow_up_date"
+                                                                    placeholder="Follow Up Date">
+                                                                <!-- <span class="inputIcon"><img
+                                                                    src="assets/images/date_icons.svg"
+                                                                    alt="image" /></span> -->
+                                                                <div class="invalid-feedback"
+                                                                    *ngIf="(f['next_follow_up_date'].hasError('required')) && ( f['next_follow_up_date'].touched || submitted)">
+                                                                    Please select follow up date &nbsp;
+                                                                </div>
+                                                                <div class="invalid-feedback"
+                                                                    *ngIf="f['next_follow_up_date'].hasError('invalidDate') && ( f['next_follow_up_date'].touched || submitted)">
+                                                                    Date cannot be in the past &nbsp;
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="filterBox" *ngIf="isNextFollowupDate">
+                                                        <div class="form-group mb-3">
+                                                            <!-- <label class="form-label">&nbsp;</label> -->
+                                                            <div class="inIconBlog">
+                                                                <input type="time" class="form-control"
+                                                                    formControlName="follow_up_start_time"
+                                                                    placeholder="Follow Up Time">
+                                                                <!-- <span class="inputIcon"><img
+                                                                    src="assets/images/time_icons.svg"
+                                                                    alt="image" /></span> -->
+                                                                <div class="invalid-feedback"
+                                                                    *ngIf="(f['follow_up_start_time'].hasError('required')) && ( f['follow_up_start_time'].touched || submitted)">
+                                                                    Please select follow up time &nbsp;
+                                                                </div>
+                                                                <div class="invalid-feedback"
+                                                                    *ngIf="f['follow_up_start_time'].hasError('invalidTime') && ( f['follow_up_start_time'].touched || submitted)">
+                                                                    Time cannot be in the past &nbsp;
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- <div class="filterBox">
+                                                        <label class="form-filter-label">Status</label>
+                                                        <select class="form-select form-control" formControlName="level_id">
+                                                            <option [disabled]="!status.id" [value]="status.id"
+                                                                *ngFor="let status of ac_status">
+                                                                {{status.status_name}}</option>
+                                                        </select>
+                                                    </div> -->
+                                                </div>
+
+                                                <div class="filterBox me-0">
+                                                    <div class="form-group">
+                                                        <button type="button" class="btn btn-primary"
+                                                            (click)="addNote()">Save</button>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <div class="row" id="notes">
+                                    <ng-container *ngIf="notes && notes.length else noData;">
+                                        <div class="md-12" *ngFor="let note of notes; let i=index;">
+                                            <div class="notes-row">  
+                                                <div class="d-flex">
+                                                  <p class="note-date mb-2">{{commonSrvc.getTransformedDateTime(note.createdAt)}}</p>
+                                                  <p class="mb-2 ms-auto notes-status" *ngIf="note.account_status"> Account Status: <span class="level-tag ms-2">{{note.account_status}}</span></p>
+                                                </div>                    
+                                                
+                                                <p>{{note.note}}</p>
+                                                <p class="notes-ft-text" *ngIf="note.next_follow_up_date"> <img src="assets/images/mini-calender.png" alt="icon"> <span>Next Follow up Date:</span> {{commonSrvc.getTransformedDate(note.next_follow_up_date)}} {{commonSrvc.getTransformedStringTime(note.follow_up_start_time)}}</p>
+                                              </div>
+                                            <!-- <div class="messageBlog">
+                                                <p><b>{{commonSrvc.getTransformedDateTime(note.createdAt)}}</b>
+                                                </p>
+                                                <p>{{note.note}}</p>
+
+                                                <p *ngIf="note.next_follow_up_date">Next Follow up Date :
+                                                    {{commonSrvc.getTransformedDate(note.next_follow_up_date)}}
+                                                    {{commonSrvc.getTransformedStringTime(note.follow_up_start_time)}}
+                                                </p>
+                                                <p *ngIf="note.account_status">Account Status :
+                                                    {{note.account_status}}</p>
+                                            </div> -->
+                                        </div>
+                                    </ng-container>
+                                    <ng-template #noData>
+                                        <div class="nodataFount">
+                                            No Result Found
+                                        </div>
+                                    </ng-template>
+                                </div>
+                                <div class="pagination_box mt-1" *ngIf="totalItems > 0">
+                                    <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true"
+                                        [pageSize]="record_per_page" [collectionSize]="totalItems" [(page)]="page"
+                                        [directionLinks]="true" (pageChange)="loadPage($event)">
+                                        <ng-template ngbPaginationPrevious>Prev</ng-template>
+                                        <ng-template ngbPaginationNext>Next</ng-template>
+                                    </ngb-pagination>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </li>
+                </ul>
+                <div [ngbNavOutlet]="nav"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-landing-footer></app-landing-footer>

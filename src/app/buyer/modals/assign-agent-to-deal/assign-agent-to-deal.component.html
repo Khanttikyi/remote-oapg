@@ -1,0 +1,107 @@
+<div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel">Assign Agent to this Deal</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+</div>
+<div class="modal-body">
+
+    <div class="steps_menus tab-panePositionRelative mt-0 myagentstab">
+        <ul ngbNav #nav="ngbNav" class="nav-tabs" [(activeId)]="active" (navChange)="navChange($event)">
+            <li class="nav-item" [ngbNavItem]="1">
+                <a ngbNavLink>Agents</a>
+                <ng-template ngbNavContent>
+                    <div class="searchfilter" *ngIf="totalItems > 0 || (totalItems == 0 && fromFilter == 1)">
+                        <span class="searchfilterbtn"><img src="../assets/images/search.svg" alt="search"></span>
+                        <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+                        (keyup.enter)="searchByText()">
+                    </div>
+                    <div class="assignTothisUser_overlay" [ngClass]="!agents.length ? 'border-top-0' : ''"
+                    infiniteScroll [infiniteScrollDistance]="2" [infiniteScrollThrottle]="50" [scrollWindow]="false"
+                    (scrolled)="onScroll()">
+                        <ng-container *ngIf="agents && agents.length; else noAgents">
+                            <div class="assignTothisUser" *ngFor="let agent of agents; let i=index;">
+                                <ng-container *ngIf="agent.first_name && agent.first_name != ''">
+                                <div class="assignLeftp">
+                                    <div class="assigned_user border-0">
+                                        <div class="assigned_user_img">
+                                            <a href="javascript:void(0);"><img
+                                                    [src]="MEDIA_URL+USER_IMAGE_PATH+agent.profile_image"
+                                                    onerror="src='./assets/images/no-image.svg'" alt="image"></a>
+                                        </div>
+                                        <div class="assigned_user_info">
+                                            <strong><a href="javascript:void(0);">{{agent.first_name}}
+                                                    {{agent.last_name}}</a></strong>
+                                            <div class="ratingvalues" *ngIf="agent.is_review_rating_hide">{{agent.rating}} <span>({{agent.review_count}} reviews)</span></div>
+                                            <div class="emailvalue">{{agent.email}}</div>
+                                            <div class="callvalue">{{agent.mobile_no}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignRightp">
+                                    <a href="javascript:void(0);" class="btn btn-primary-line btn-sm"
+                                        (click)="assignAgentToDeal(agent.id)">Assign</a>
+                                </div>
+                            </ng-container>
+                            </div>
+                        </ng-container>
+                        <ng-template #noAgents>
+                            <div class="col-md-12 pt-0 pb-4">
+                                <div class="nodataFount mt-0">
+                                    No Result Found
+                                </div>
+                            </div>
+                        </ng-template>
+                    </div>
+
+                </ng-template>
+            </li>
+            <li class="nav-item" [ngbNavItem]="2">
+                <a ngbNavLink>OAPG Preferred Agents</a>
+                <ng-template ngbNavContent>
+                    <div class="searchfilter" *ngIf="totalItems > 0 || (totalItems == 0 && fromFilter == 1)">
+                        <span class="searchfilterbtn"><img src="../assets/images/search.svg" alt="search"></span>
+                        <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+                        (keyup.enter)="searchByText()">
+                    </div>
+                    <div class="assignTothisUser_overlay" [ngClass]="!agents.length ? 'border-top-0' : ''"
+                        infiniteScroll [infiniteScrollDistance]="2" [infiniteScrollThrottle]="50" [scrollWindow]="false"
+                        (scrolled)="onScroll()">
+                        <ng-container *ngIf="preferedAgents && preferedAgents.length; else noAgents">
+                            <div class="assignTothisUser" *ngFor="let agent of preferedAgents; let i=index;">
+                                <div class="assignLeftp">
+                                    <div class="assigned_user border-0">
+                                        <div class="assigned_user_img">
+                                            <a href="javascript:void(0);"><img
+                                                    [src]="MEDIA_URL+USER_IMAGE_PATH+agent.profile_image"
+                                                    onerror="src='./assets/images/no-image.svg'" alt="image"></a>
+                                        </div>
+                                        <div class="assigned_user_info">
+                                            <strong><a href="javascript:void(0);">{{agent.first_name}}
+                                                    {{agent.last_name}}</a></strong>
+                                            <div *ngIf="agent.is_review_rating_hide" class="ratingvalues">{{agent.rating}} <span>({{agent.review_count}} reviews)</span></div>
+                                            <div class="emailvalue">{{agent.email}}</div>
+                                            <div class="callvalue">{{agent.mobile_no}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="assignRightp">
+                                    <a href="javascript:void(0);" class="btn btn-primary-line btn-sm"
+                                        (click)="assignAgentToDeal(agent.id)">Assign</a>
+                                </div>
+                            </div>
+                        </ng-container>
+                        <ng-template #noAgents>
+                            <div class="col-md-12 pt-0 pb-4">
+                                <div class="nodataFount mt-0">
+                                    No Result Found
+                                </div>
+                            </div>
+                        </ng-template>
+                    </div>
+                </ng-template>
+            </li>
+        </ul>
+        <div [ngbNavOutlet]="nav"></div>
+    </div>
+
+
+</div>

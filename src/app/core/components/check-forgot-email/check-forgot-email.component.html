@@ -1,0 +1,22 @@
+<app-landing-header [headerClass]="'homepage'" *ngIf="deviceType == 'web'"></app-landing-header>
+
+    <div class="container spaceRemove">
+      <div class="fullPage">
+        <div class="userPage">
+          <div class="userPage_left" *ngIf="deviceType == 'web'">
+            <div class="pageLeftImage"><img src="../assets/images/login-bg.jpg" alt="image"/></div>
+          </div>
+          <div class="userPage_right" [ngClass]="deviceType == 'web' ? '' : 'inMobileDevice'">
+            <div class="userBox resendprocess">          
+              <h1 class="page-title mb-2">Check email for reset link</h1>
+              <p class="titlesubtitle mb-4">An email has been sent to <strong>{{email}}</strong>. Follow the instruction in the email to reset your password.<a [routerLink]="['/auth/forgot-password/web']" routerLinkActive="router-link-active" >&nbsp;Change email</a></p>
+
+              <p class="titlesubtitle mb-0">If you didn't get the email. <a href="javascript:void(0);" (click)="resendEmail()">Resend <img src="../assets/images/resendicon.svg" alt="icon"/></a></p>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<app-landing-footer *ngIf="deviceType == 'web'"></app-landing-footer>

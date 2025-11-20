@@ -1,0 +1,35 @@
+<!-- <div class="modal fade assignProperty_modal" id="assignProperty" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content"> -->
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Assign Real Estate Agent</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+        </div>
+        <div class="modal-body assignProperty_list realestateagentsList">
+
+            <div class="property_detailList_box" *ngIf="agents && agents.length; else noAgents">
+
+              <div class="property_detailList" *ngFor="let agent of agents; let i=index;">
+                <input type="radio" name="agent" [id]="'agent_'+i" [value]="agent.agent_id" [(ngModel)]="agentId">
+                <label [for]="'agent_'+i">
+                  <span class="pImgLeft"><img [src]="MEDIA_URL+USER_IMAGE_PATH+agent.profile_image" onerror="src='./assets/images/no-image.svg'" alt="logo"></span>
+                  <strong class="pTitle">{{agent.first_name}} {{agent.last_name}}</strong>
+                  <span class="pType">{{agent.designation}}</span>
+                </label>
+              </div>
+            </div>
+            <ng-template #noAgents>
+                <div class="col-md-12 pt-0 pe-4 pb-4 ps-4">
+                  <div class="nodataFount mt-0">
+                    No Result Found
+                  </div>
+                </div>
+              </ng-template>
+
+        </div>
+        <div class="modal-footer" *ngIf="agents && agents.length">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="assignAgent()">Assign</button>
+        </div>
+      <!-- </div>
+    </div>
+  </div> -->

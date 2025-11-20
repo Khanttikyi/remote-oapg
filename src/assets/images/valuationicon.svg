@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="39.304" height="36.36" viewBox="0 0 39.304 36.36">
+  <g id="valuationicon" transform="translate(0 0)">
+    <path id="Subtraction_7" data-name="Subtraction 7" d="M17.775,36.36A17.776,17.776,0,0,1,0,18.586v-.811a17.778,17.778,0,0,1,35.4-2.312,9.8,9.8,0,0,0-1.075-.1,16.528,16.528,0,0,0-1.141-4.093A16.725,16.725,0,0,0,1.052,17.775v.811A16.736,16.736,0,0,0,24.287,34a16.8,16.8,0,0,0,3.148-1.753,9.851,9.851,0,0,0,.846.684A17.652,17.652,0,0,1,17.775,36.36Z" transform="translate(0 0)" fill="#007d3a"/>
+    <g id="Icon_feather-home" data-name="Icon feather-home" transform="translate(11.047 10.73)">
+      <path id="Path_4585" data-name="Path 4585" d="M4.5,7.669,10.5,3l6,4.669v7.337a1.334,1.334,0,0,1-1.334,1.334H5.834A1.334,1.334,0,0,1,4.5,15.005Z" transform="translate(-4.5 -3)" fill="none" stroke="#007d3a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+      <path id="Path_4586" data-name="Path 4586" d="M13.5,24.67V18h4v6.67" transform="translate(-9.498 -11.33)" fill="none" stroke="#007d3a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    </g>
+    <path id="Icon_awesome-check" data-name="Icon awesome-check" d="M3.759,12.668l-3.6-3.6a.553.553,0,0,1,0-.783l.783-.783a.553.553,0,0,1,.783,0L4.15,9.929l5.19-5.19a.553.553,0,0,1,.783,0l.783.783a.553.553,0,0,1,0,.783L4.542,12.668A.553.553,0,0,1,3.759,12.668Z" transform="translate(28.236 16.63)" fill="#007d3a"/>
+  </g>
+</svg>

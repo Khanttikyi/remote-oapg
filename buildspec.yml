@@ -1,0 +1,23 @@
+version: 0.2
+#test21
+phases:  
+  pre_build:
+    commands:
+      - npm ci
+  build:
+    commands:      
+      - npm run qacicdbuild
+      
+artifacts:
+  files:
+  - "**/*"
+  discard-paths: no
+  base-directory: dist/discovery
+
+  # post_build:
+  #   commands:    
+  #     - aws configure set aws_access_key_id AKIAVC37YUEVOCFQZ37D
+  #     - aws configure set aws_secret_access_key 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
+  #     # - aws configure set region us-east-1 --profile default
+  #     # -aws s3 sync dist/discovery/ s3://oapg-qa-frontend-cicdnew --region us-east-1
+  #     - aws s3 sync dist/discovery s3://oapg-qa-frontend-cicdnew

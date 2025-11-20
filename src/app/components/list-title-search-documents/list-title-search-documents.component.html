@@ -1,0 +1,49 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <span class="backtooldPage"><a (click)="commonSrvc.back()" style="cursor: pointer;">Back</a></span>
+            <ul>
+                <li><a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active">Home</a>
+                </li>
+                <li>Title Search Documents</li>
+            </ul>
+        </div>
+    </div>
+    <div class="section_full">
+        <div class="container">
+
+            <div class="documentsshowall">
+
+                <h1 class="page-title text-center">Title Search Documents</h1>
+
+                <div class="listoAssignedPerson">
+                    <ng-container *ngIf="title_search_documents && title_search_documents.length; else noDocs;">
+                        <h5><strong>Title Search Documents</strong></h5>
+                        <ng-container *ngFor="let title_search of title_search_documents; let i = index;">
+                            <div class="doclists">
+                                <label>{{title_search.filename}}</label>
+                                <a [href]="MEDIA_URL+PROPERTY_DOCUMENT_PATH+PROPERTY_TITLE_SEARCH+title_search.filename"
+                                   target="_blank" (click)="handleFileNotFound($event, title_search.filename)">View</a>
+                            </div>
+                        </ng-container>
+                    </ng-container>
+                    <ng-template #noDocs>
+                        <div class="col-md-12 pt-4">
+                            <div class="nodataFount mt-0">
+                                No Result Found
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

@@ -1,0 +1,83 @@
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">{{is_appraisal ? 'Appraisal' : 'Valuation'}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="dismiss()"></button>
+            </div>
+            <div class="modal-body">
+
+                <form [formGroup]="appraisal_valuation_form">
+                        <div class="form-group mb-4" *ngIf="!is_appraisal">
+                            <label class="form-label">Date of valuation <span class="colorRed">*</span></label>
+                            <input id="datePickerStart" type="date" role="button"
+                                class="form-control" formControlName="valuation_date" [max]="getCurrentDate()" />
+                            <div class="invalid-feedback"
+                                *ngIf="(f['valuation_date'].hasError('required') || f['valuation_date'].hasError('whitespace')) && ( f['valuation_date'].touched || submitted)">
+                                Please select valuation date &nbsp;
+                            </div>
+                        </div>
+                        <div class="form-group mb-4" *ngIf="is_appraisal">
+                            <label class="form-label">Date of appraisal <span class="colorRed">*</span></label>
+                            <input id="datePickerStart" type="date" role="button"
+                                class="form-control" formControlName="appraisal_date" [max]="getCurrentDate()" />
+                            <div class="invalid-feedback"
+                                *ngIf="(f['appraisal_date'].hasError('required') || f['appraisal_date'].hasError('whitespace')) && ( f['appraisal_date'].touched || submitted)">
+                                Please select appraisal date &nbsp;
+                            </div>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label class="form-label">Date of inspection <span class="colorRed">*</span></label>
+                            <input id="datePickerStart" type="date" role="button"
+                                class="form-control" formControlName="inspection_date" [max]="getCurrentDate()" />
+                            <div class="invalid-feedback"
+                                *ngIf="(f['inspection_date'].hasError('required') || f['inspection_date'].hasError('whitespace')) && ( f['inspection_date'].touched || submitted)">
+                                Please select valuation date &nbsp;
+                            </div>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label class="form-label">Current market value <span class="colorRed">*</span></label>
+                            <div class="priceinp"><span>AU$</span><input type="text" class="form-control"
+                                formControlName="current_market_value" mask="separator.2" thousandSeparator=","></div>
+                            <div class="invalid-feedback"
+                              *ngIf="(f['current_market_value'].hasError('required'))&& ( f['current_market_value'].touched || submitted)">
+                              Please enter current market value &nbsp;
+                            </div>
+                            <div class="invalid-feedback"
+                              *ngIf="(f['current_market_value'].hasError('pattern'))&& ( f['current_market_value'].touched || submitted)">
+                              Accept only numbers 8 digits before decimal and 2 digits after decimal &nbsp;
+                            </div>
+                          </div>
+                          <div class="form-group mb-4" *ngIf="loginUserDetails.role_id != 5">
+                            <label class="form-label">Author<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Author" formControlName="user_name" />
+                            <div class="invalid-feedback"
+                              *ngIf="(f['user_name'].hasError('required') ||  f['user_name'].hasError('whitespace'))&& ( f['user_name'].touched || submitted)">
+                              Please enter author name &nbsp;
+                            </div>
+                            <div class="invalid-feedback"
+                              *ngIf="f['user_name'].hasError('maxlength') && ( f['user_name'].touched || submitted)">
+                              Author name should not be greater than 50 &nbsp;
+                            </div>
+                          </div>
+                          <div class="form-group mb-4">
+                            <label class="form-label">Document<span class="text-danger">*</span></label>
+                            <div class="project-logo-banner" appFileUploadTrigger [fileUploadComponentRef]="documentUploadComponent">
+                              <div class="attachmentfile">
+                                <input class="form-control" formControlName="document" placeholder="Select document" style="cursor: pointer;"
+                                   />
+                              </div>
+                              <app-file-upload #documentUploadComponent [config]="documentConfig" (fileChange)="setSelectedDocument($event)">
+                              </app-file-upload>
+                            </div>
+                            <div *ngIf="selectedDocumentSrc" class="choosedFile">
+                              <img [src]="(selectedDocumentSrc | safeUrlPipe)" onerror="src='./assets/images/no-image.svg'" alt="logo" />
+                              <span class="closeThiss" (click)="closeDocument()"></span>
+                            </div>
+                            <div class="invalid-feedback"
+                              *ngIf="(f['document'].hasError('required') || f['document'].hasError('whitespace'))&& ( f['document'].touched || submitted)">
+                              Please select document &nbsp;
+                            </div>
+                          </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-3" (click)="submit()">Submit</button>
+                </form>
+
+            </div>

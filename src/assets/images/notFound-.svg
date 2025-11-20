@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="73.575" height="71.625" viewBox="0 0 73.575 71.625">
+  <g id="notFound" transform="translate(-1526 -2198)">
+    <g id="file-3-svgrepo-com" transform="translate(1526 2198)">
+      <path id="Path_4843" data-name="Path 4843" d="M60,0H14a4,4,0,0,0-4,4V31H4a4,4,0,0,0-4,4V58a6,6,0,0,0,6,6H58a6,6,0,0,0,6-6V4A4,4,0,0,0,60,0ZM2,58V35a2,2,0,0,1,2-2h6V58a4,4,0,0,1-8,0Zm56,4H10.463A5.968,5.968,0,0,0,12,58V4a2,2,0,0,1,2-2H60a2,2,0,0,1,2,2V58A4,4,0,0,1,58,62Z" fill="#231f20"/>
+      <path id="Path_4844" data-name="Path 4844" d="M53,25H21a1,1,0,0,0,0,2H53a1,1,0,0,0,0-2Z" fill="#231f20"/>
+      <path id="Path_4845" data-name="Path 4845" d="M53,19H21a1,1,0,0,0,0,2H53a1,1,0,0,0,0-2Z" fill="#231f20"/>
+      <path id="Path_4846" data-name="Path 4846" d="M53,37H21a1,1,0,0,0,0,2H53a1,1,0,0,0,0-2Z" fill="#231f20"/>
+      <path id="Path_4847" data-name="Path 4847" d="M53,43H21a1,1,0,0,0,0,2H53a1,1,0,0,0,0-2Z" fill="#231f20"/>
+      <path id="Path_4848" data-name="Path 4848" d="M53,49H21a1,1,0,0,0,0,2H53a1,1,0,0,0,0-2Z" fill="#231f20"/>
+      <path id="Path_4849" data-name="Path 4849" d="M53,31H21a1,1,0,0,0,0,2H53a1,1,0,0,0,0-2Z" fill="#231f20"/>
+      <path id="Path_4850" data-name="Path 4850" d="M21,15H36a1,1,0,0,0,0-2H21a1,1,0,0,0,0,2Z" fill="#231f20"/>
+    </g>
+    <circle id="Ellipse_420" data-name="Ellipse 420" cx="12" cy="12" r="12" transform="translate(1574 2243)" fill="#fff"/>
+    <path id="Icon_ionic-md-close-circle" data-name="Icon ionic-md-close-circle" d="M18,3.375A14.625,14.625,0,1,0,32.625,18,14.574,14.574,0,0,0,18,3.375Zm7.313,19.89-2.048,2.047L18,20.047l-5.265,5.265-2.048-2.047L15.953,18l-5.265-5.265,2.048-2.047L18,15.953l5.265-5.265,2.048,2.047L20.047,18Z" transform="translate(1566.95 2237)" fill="#535353"/>
+  </g>
+</svg>

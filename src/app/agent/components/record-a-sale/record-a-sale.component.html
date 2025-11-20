@@ -1,0 +1,241 @@
+<app-header></app-header>
+
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <span class="backtooldPage"><a href="javascript:void(0);" (click)="commonSrvc.back()">Back</a></span>
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+                <li *ngIf="propertyDetails && propertyDetails.name"><a href="javascript:void(0);"
+                        (click)="commonSrvc.back()">{{propertyDetails.name}}</a>
+                </li>
+                <li>Record a Sale</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="section_full">
+        <div class="container">
+
+            <h1 class="page-title text-center">Record a Sale</h1>
+
+            <div class="projectinfo_top mb-4" *ngIf="propertyDetails">
+                <div class="projectinfo_topLeft">
+                    <h4 class="pTitle">{{propertyDetails.name}}</h4>
+
+                    <div class="clearfix"></div>
+                    <div class="flexjustify d-flex align-items-center justify-content-between">
+                        <h6 class="pType">{{propertyDetails.property_type.name}}</h6>
+                    </div>
+                    <div class="pAddress mt-2">{{propertyDetails.address}}</div>
+
+                    <div class="pFeatures mt-4">
+                        <ul>
+                            <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1"><img
+                                    src="../assets/images/bed.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.bedroom ?
+                                    propertyDetails.property_feature.bedroom : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 2"><img
+                                    src="../assets/images/bed.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.rooms_cabin ?
+                                    propertyDetails.property_feature.rooms_cabin : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/bathroom.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.toilet ?
+                                    propertyDetails.property_feature.toilet
+                                    : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/car.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.car_space ?
+                                    propertyDetails.property_feature.car_space : 0}}</span></li>
+                            <li><img src="../assets/images/internal-icon.svg"
+                                    alt="icon" /><span>{{propertyDetails.internal_size | currency:'AUD':'':'1.0-0'}}
+                                    {{propertyDetails.property_internal_size_unit.name}}
+                                    <!-- m<sup>²</sup> -->
+                                </span></li>
+                            <li><img src="../assets/images/area.svg"
+                                    alt="icon" /><span>{{propertyDetails.external_size | currency:'AUD':'':'1.0-0'}}
+                                    {{propertyDetails.property_external_size_unit.name}}
+                                    <!-- m<sup>²</sup> -->
+                                </span></li>
+                            <li><span class="neworest">{{propertyDetails.new_or_established == 1 ? 'New' :
+                                    propertyDetails.new_or_established == 2 ? 'Existing' :
+                                    propertyDetails.new_or_established == 3 ?
+                                    'Off-Plan' : ''}}</span></li>
+                        </ul>
+                    </div>
+
+
+                </div>
+                <div class="projectinfo_topRight">
+                    <span class="projectPrice me-2" *ngIf="propertyDetails.price_type == 1">AU$
+                        {{propertyDetails.fixed_price | currency:'AUD':'':'1.0-0'}}</span>
+                    <span class="projectPrice me-2" *ngIf="propertyDetails.price_type == 2">AU$
+                        {{propertyDetails.min_price | currency:'AUD':'':'1.0-0'}} - {{propertyDetails.max_price | currency:'AUD':'':'1.0-0'}}</span>
+                </div>
+            </div>
+
+
+            <form [formGroup]="recordForm">
+                <div class="p_infos mb-4 pb-2 pt-5">
+                    <!--  <h3 class="sTitlename">Offer Amount</h3> -->
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">First name <span class="colorRed">*</span></label>
+                                <input type="text" class="form-control" formControlName="first_name">
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['first_name'].hasError('required') ||  f['first_name'].hasError('whitespace'))&& ( f['first_name'].touched || submitted)">
+                                    Please enter first name &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['first_name'].hasError('maxlength') && ( f['first_name'].touched || submitted)">
+                                    First name should not be greater than 20 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Last name <span class="colorRed">*</span></label>
+                                <input type="text" class="form-control" formControlName="last_name">
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['last_name'].hasError('required') || f['last_name'].hasError('whitespace')) && ( f['last_name'].touched || submitted)">
+                                    Please enter last name &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['last_name'].hasError('maxlength') && ( f['last_name'].touched || submitted)">
+                                    Last name should not be greater than 20 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Email address <span class="colorRed">*</span></label>
+                                <input type="text" class="form-control" formControlName="email">
+                                <div class="invalid-feedback"
+                                    *ngIf="f['email'].hasError('required') && ( f['email'].touched || submitted)">
+                                    Please enter email &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['email'].hasError('pattern') && ( f['email'].touched || submitted)">
+                                    Please enter valid email &nbsp;
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Mobile number <span class="colorRed">*</span></label>
+                                <input type="text" class="form-control" formControlName="mobile_number">
+                                <div class="invalid-feedback"
+                                    *ngIf="f['mobile_number'].hasError('required') && ( f['mobile_number'].touched || submitted)">
+                                    Please enter mobile number &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['mobile_number'].hasError('pattern') && ( f['mobile_number'].touched || submitted)">
+                                    Please enter valid mobile number &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Current address <span class="colorRed">*</span></label>
+                                <input type="text" class="form-control" formControlName="current_address">
+                                <div class="invalid-feedback"
+                                *ngIf="(f['current_address'].hasError('required') || f['current_address'].hasError('whitespace')) && ( f['current_address'].touched || submitted)">
+                                Please enter current address &nbsp;
+                            </div>
+                            <div class="invalid-feedback"
+                                *ngIf="f['current_address'].hasError('maxlength') && ( f['current_address'].touched || submitted)">
+                                Current address should not be greater than 250 &nbsp;
+                            </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Move in/investment address <span class="colorRed">*</span></label>
+                                <input type="text" class="form-control" formControlName="investment_address">
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Sale price <span class="colorRed">*</span></label>
+                                <!-- <div class="priceinp"><span>AU$</span><input type="text" class="form-control"></div> -->
+                                <strong *ngIf="propertyDetails && propertyDetails.price_type == 1"
+                                    class="d-block form-control pt-2 "
+                                    style="background-color: #e9ecef; font-weight: 600;">AU$
+                                    {{propertyDetails.fixed_price | currency:'AUD':'':'1.0-0'}}</strong>
+                                <strong *ngIf="propertyDetails && propertyDetails.price_type == 2"
+                                    class="d-block form-control pt-2 "
+                                    style="background-color: #e9ecef; font-weight: 600;">AU$
+                                    {{propertyDetails.min_price | currency:'AUD':'':'1.0-0'}} - {{propertyDetails.max_price | currency:'AUD':'':'1.0-0'}}</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Date sold <span class="colorRed">*</span></label>
+                                <input id="datePickerStart" type="date" [min]="minDate" role="button"
+                                    class="form-control" formControlName="date_sold" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['date_sold'].hasError('required') || f['date_sold'].hasError('whitespace')) && ( f['date_sold'].touched || submitted)">
+                                    Please select sold date &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                    <h3 class="sTitlename mt-4">Offer Amount</h3>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Offer Amount <span class="colorRed">*</span></label>
+                                <div class="priceinp"><span>AU$</span><input type="text" class="form-control" formControlName="offer_ammount" mask="separator.2" thousandSeparator="," ></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <h3 class="sTitlename mt-4">Settlement Terms</h3>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Settlement Terms <span class="colorRed">*</span></label>
+                                <textarea class="form-control" formControlName="settlement_terms"></textarea>
+                                <div class="invalid-feedback"
+                                *ngIf="(f['settlement_terms'].hasError('required') || f['settlement_terms'].hasError('whitespace')) && ( f['settlement_terms'].touched || submitted)">
+                                Please enter settlement terms &nbsp;
+                            </div>
+                            <div class="invalid-feedback"
+                                *ngIf="f['settlement_terms'].hasError('maxlength') && ( f['settlement_terms'].touched || submitted)">
+                                Settlement terms should not be greater than 4000 &nbsp;
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-block mt-5 text-end">
+                        <button class="btn btn-default" (click)="reset()">Clear</button>
+                        <button type="submit" class="btn btn-primary" (click)="submit()">Submit</button>
+                    </div>
+
+
+                </div>
+            </form>
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

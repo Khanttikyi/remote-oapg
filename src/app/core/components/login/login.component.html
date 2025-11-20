@@ -1,0 +1,77 @@
+<app-landing-header [headerClass]="'homepage'"></app-landing-header>
+<div class="container spaceRemove">
+<div class="fullPage">
+
+  <div class="userPage">
+    <div class="userPage_left">
+      <div class="pageLeftImage"><img src="./assets/images/login-bg.jpg" alt="image" /></div>
+    </div>
+    <div class="userPage_right">
+      <div class="userBox">
+        <h1 class="page-title">Login</h1>
+        <form [formGroup]="loginForm">
+          <div class="form-group mb-3">
+            <label class="form-label">Email</label>
+            <div class="inputwith-icon">
+              <span><img src="../assets/images/email-icon.svg" alt="emailicon" /></span>
+              <input #emailInput type="email" class="form-control" placeholder="Email" formControlName="email">
+              <div class="invalid-feedback"
+                *ngIf="f['email'].hasError('required') && ( f['email'].touched || submitted)">
+                Please enter email &nbsp;
+              </div>
+              <div class="invalid-feedback"
+                *ngIf="f['email'].hasError('pattern') && ( f['email'].touched || submitted)">
+                Please enter valid email &nbsp;
+              </div>
+            </div>
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label">Password</label>
+            <div class="inputwith-icon">
+              <span><img src="../assets/images/password-icon.svg" alt="emailicon" /></span>
+              <input type="password" class="form-control" placeholder="Password" formControlName="password">
+              <div class="invalid-feedback"
+                *ngIf="f['password'].hasError('required') && ( f['password'].touched || submitted)">
+                Please enter password &nbsp;
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <form [formGroup]="rememberForm">
+              <div class="float-start">
+                <div class="checkbox rembermethis">
+                  <input type="checkbox" id="rememberme" formControlName="remember" checked="remember">
+                  <label for="rememberme">Remember Me</label>
+                </div>
+              </div>
+            </form>
+            <div class="float-end text-end"><a class="fpass" href="javascript:void(0);" [routerLink]="['/auth/forgot-password/web']" routerLinkActive="router-link-active" >Forgotten Password?</a></div>
+          </div>
+          <div class="clearfix"></div>
+          <div class="form-group  mt-5">
+            <button type="submit" class="btn btn-primary w-100" (click)="login()">Login</button>
+          </div>
+        </form>
+        <div class="dont_account">
+          <h3 class="text-center">Don’t Have An Account?</h3>
+          <h6 class="text-center">Sign up as</h6>
+          <ul>
+            <li><a [routerLink]="['/auth/signup/1']" [queryParams]="{ deviceType: 'web'}"><span><img src="./assets/images/builder.svg"
+                    alt="logo" /></span><label>Seller</label></a></li>
+            <li><a [routerLink]="['/auth/signup/2']" [queryParams]="{ deviceType: 'web'}"><span><img src="./assets/images/agent.svg"
+                    alt="logo" /></span><label>Real Estate Agent</label></a></li>
+            <li><a href="javascript:void(0);" [routerLink]="['/auth/signup/3']" [queryParams]="{ deviceType: 'web'}"><span><img src="./assets/images/buyer.svg"
+                    alt="logo" /></span><label>Buyer</label></a></li>
+            <li><a href="javascript:void(0);" [routerLink]="['/auth/signup/4']" [queryParams]="{ deviceType: 'web'}"><span><img src="./assets/images/lawyer.svg"
+                    alt="logo" /></span><label>Lawyer</label></a></li>
+            <li><a href="javascript:void(0);" [routerLink]="['/auth/signup/5']" [queryParams]="{ deviceType: 'web'}"><span><img src="./assets/images/lender.svg"
+                    alt="logo" /></span><label>Brokers</label></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<app-landing-footer></app-landing-footer>

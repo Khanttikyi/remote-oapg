@@ -1,0 +1,251 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+                <li>Brokers</li>
+            </ul>
+        </div>
+    </div>
+    <div class="section_full">
+        <div class="container">
+
+            <h1 class="page-title text-center">Brokers</h1>
+
+            <ng-container *ngIf="totalBrokerCount > 0 || totalTrustedBrokerCount > 0">
+                <div class="d-block text-end w-100 invitebtn"
+                    *ngIf="(totalBrokerCount > 0 || totalTrustedBrokerCount > 0) || (totalItems == 0 && fromFilter == 1)">
+                    <a href="javascript:void(0);" class="btn btn-default" data-bs-toggle="modal"
+                        data-bs-target="#inviteNew" (click)="inviteBroker()">Invite New Broker</a>
+                </div>
+            </ng-container>
+
+
+            <div class="steps_menus tab-panePositionRelative mt-0 myagentstab"
+                *ngIf="totalBrokerCount > 0 || totalTrustedBrokerCount > 0">
+                <ul #nav="ngbNav" ngbNav class="nav-tabs" [(activeId)]="active" (navChange)="navChange($event)">
+                    <li class="nav-item" [ngbNavItem]="1" [disabled]="disableTabs">
+                        <a ngbNavLink>My Brokers</a>
+                        <ng-template ngbNavContent>
+                            <div class="filtersSec rightTop rightMargin">
+                                <div class="searchfilter">
+                                    <span class="searchfilterbtn"><img src="../assets/images/search.svg"
+                                            alt="search" /></span>
+                                    <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+                                        (keyup.enter)="searchByText()">
+                                </div>
+                            </div>
+
+                            <ng-container *ngIf="brokers && brokers.length; else noData;">
+                                <div class="listoAssignedPerson" *ngFor="let broker of brokers; let i=index;">
+                                    <div class="aTopFull">
+                                        <div class="aLeft">
+                                            <div class="profileBimg"><a href="javascript:void(0);" (click)="navigateToBrokerDetail(broker.id)"><img
+                                                        [src]="MEDIA_URL+USER_IMAGE_PATH+broker.profile_image"
+                                                        alt="Agent" onerror="src='./assets/images/no-image.svg'" /></a>
+                                            </div>
+                                            <div class="profilealeft">
+                                                <h2><a href="javascript:void(0);" (click)="navigateToBrokerDetail(broker.id)">{{broker.company_name}}
+                                                        <!-- {{broker.last_name}} -->
+                                                    </a></h2>
+                                                <h6 class="user_designation mt-0">{{broker.designation}}</h6>
+                                                <div class="exp_review mt-1 mb-0 d-block w-100" *ngIf="broker.is_review_rating_hide">
+                                                    <div class="ratingvalues">{{broker.rating}} <span>({{broker.review_count}} reviews)</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- <div class="aRight"><a href="javascript:void(0);" class="btn btn-primary btn-sm"
+                                                data-bs-toggle="modal" data-bs-target="#assignProperty"
+                                                (click)="assignProperty(broker.id)">Assign
+                                                Property</a>
+                                        </div> -->
+                                    </div>
+                                    <div class="assignedPropertiesList">
+                                        <h5 *ngIf="broker.Images && broker.Images.length">Assigned Properties</h5>
+                                        <span class="notAssignedYet" *ngIf="!broker.Images">No
+                                            properties assigned yet.</span>
+                                        <ul *ngIf="broker.Images && broker.Images.length">
+                                            <ng-container *ngFor="let property of broker.Images">
+                                                <li>
+                                                    <a href="javascript:void(0);"><span *ngIf="property.propertyAcceptRejectStatus == 1" class="showStatus"
+                                                            [ngClass]="property.status == 'Sold' ? 'sold' : ''">{{property.status}}</span>
+                                                            <span *ngIf="property.propertyAcceptRejectStatus == 0"
+                                                            class="showStatus">Awaiting Response</span><span
+                                                            class="property_image"><img
+                                                                [src]="MEDIA_URL + PROPERTY_GALLERY_PATH + property?.filename"
+                                                                alt="property"
+                                                                onerror="src='./assets/images/no-image.svg'" /></span></a>
+                                                </li>
+                                            </ng-container>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <ng-template #noData>
+                                <div class="col-md-12 pt-4"
+                                    *ngIf="(totalTrustedBrokerCount > 0 || totalBrokerCount > 0) || (totalItems == 0 && fromFilter == 1)">
+                                    <div class="nodataFount mt-0">
+                                        No Result Found
+                                    </div>
+                                </div>
+                            </ng-template>
+                            <div class="pagination_box" *ngIf="totalItems > 0">
+                                <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="10" [collectionSize]="totalItems" [(page)]="page"
+                                    [directionLinks]="true" (pageChange)="loadPage($event)">
+                                    <ng-template ngbPaginationPrevious>Prev</ng-template>
+                                    <ng-template ngbPaginationNext>Next</ng-template>
+                                </ngb-pagination>
+                            </div>
+
+
+                        </ng-template>
+                    </li>
+                    <li class="nav-item" [ngbNavItem]="2" [disabled]="disableTabs">
+                        <a ngbNavLink>Invited</a>
+                        <ng-template ngbNavContent>
+                            <div class="filtersSec rightTop rightMargin">
+                                <div class="searchfilter">
+                                    <span class="searchfilterbtn"><img src="../assets/images/search.svg"
+                                            alt="search"></span>
+                                    <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+                                        (keyup.enter)="searchByText()">
+                                </div>
+                            </div>
+
+                            <div class="centeredList">
+                                <ng-container *ngIf="invitedBrokers && invitedBrokers.length; else noData;">
+                                    <div class="listoAssignedPerson"
+                                        *ngFor="let iBroker of invitedBrokers; let i=index;">
+                                        <div class="aTopFull">
+                                            <div class="aLeft align-items-center">
+                                                <div class="profileBimg"><a href="javascript:void(0);"><img
+                                                            [src]="MEDIA_URL+USER_IMAGE_PATH+iBroker.profile_image"
+                                                            alt="Agent"
+                                                            onerror="src='./assets/images/no-image.svg'" /></a></div>
+                                                <div class="profilealeft">
+                                                    <h2>{{iBroker.company_name}} 
+                                                        <!-- {{iBroker.last_name}} -->
+
+                                                    </h2>
+                                                    <h6 class="user_designation mt-0">{{iBroker.registered_email ?
+                                                        iBroker.registered_email : iBroker.email}}</h6>
+                                                </div>
+                                            </div>
+                                            <div class="aRight"><span class="invitedDate">Invited on date:
+                                                    {{commonSrvc.getTransformedDate(iBroker.createdAt)}}</span></div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                                <ng-template #noData>
+                                    <div class="col-md-12 pt-4"
+                                        *ngIf="(totalTrustedBrokerCount > 0 || totalBrokerCount > 0) || (totalItems == 0 && fromFilter == 1)">
+                                        <div class="nodataFount mt-0">
+                                            No Result Found
+                                        </div>
+                                    </div>
+                                </ng-template>
+
+                                <div class="pagination_box" *ngIf="totalItems>0">
+                                    <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="10" [collectionSize]="totalItems" [(page)]="page"
+                                        [directionLinks]="true" (pageChange)="loadPage($event)">
+                                        <ng-template ngbPaginationPrevious>Prev</ng-template>
+                                        <ng-template ngbPaginationNext>Next</ng-template>
+                                    </ngb-pagination>
+                                </div>
+
+                            </div>
+                        </ng-template>
+                    </li>
+                    <li class="nav-item" [ngbNavItem]="3">
+                        <a ngbNavLink>Trusted Brokers</a>
+                        <ng-template ngbNavContent>
+                            <div class="filtersSec rightTop rightMargin">
+                                <div class="searchfilter">
+                                    <span class="searchfilterbtn"><img src="../assets/images/search.svg"
+                                            alt="search" /></span>
+                                    <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+                                        (keyup.enter)="searchByText()">
+                                </div>
+                            </div>
+
+                            <ng-container *ngIf="trustedBrokers && trustedBrokers.length; else noData;">
+                                <div class="listoAssignedPerson" *ngFor="let tBroker of trustedBrokers; let i=index;">
+                                    <div class="aTopFull">
+                                        <div class="aLeft">
+                                            <div class="profileBimg"><a href="javascript:void(0);" (click)="navigateToBrokerDetail(tBroker.id)"><img
+                                                        [src]="MEDIA_URL+USER_IMAGE_PATH+tBroker.profile_image"
+                                                        alt="Agent" onerror="src='./assets/images/no-image.svg'" /></a>
+                                            </div>
+                                            <div class="profilealeft">
+                                                <h2><a href="javascript:void(0);" (click)="navigateToBrokerDetail(tBroker.id)">{{tBroker.company_name}} 
+                                                    <!-- {{ tBroker.last_name }} -->
+                                                </a> <span class="trusteduser">Trusted by
+                                                        OAPG</span></h2>
+                                                <h6 class="user_designation mt-0">{{tBroker.designation}}</h6>
+                                                <div class="exp_review mt-1 mb-0 d-block w-100" *ngIf="tBroker.is_review_rating_hide">
+                                                    <div class="ratingvalues">{{tBroker.rating}} <span>({{tBroker.review_count}} reviews)</span></div>
+                                                </div>
+
+                                                <div class="meInfos mt-2">
+                                                    <div class="d-block w-100 lefticon seprateinfo"><img
+                                                            src="../assets/images/email-sm-icon.svg"
+                                                            alt="icon">{{tBroker.email}}</div>
+                                                    <div class="d-block w-100 lefticon seprateinfo"><img
+                                                            src="../assets/images/call-sm-icon.svg"
+                                                            alt="icon">{{tBroker.mobile_no}}
+                                                    </div>
+                                                    <div class="d-block w-100 lefticon seprateinfo"><a
+                                                            href="javascript:void(0);"><img
+                                                                src="../assets/images/web-blue.svg"
+                                                                alt="icon">{{tBroker.website}}</a></div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="aRight">
+                                            <a href="javascript:void(0);" class="btn btn-primary btn-sm"
+                                                (click)="requestToContact(tBroker.id)">Request to
+                                                contact</a><br>
+                                            <a href="javascript:void(0);" class="btn btn-default btn-sm mt-3"
+                                                (click)="sendRequestToBroker({email:tBroker.email, name:tBroker.first_name + ' ' + tBroker.last_name, phone:tBroker.mobile_no})">Send Invite</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <ng-template #noData>
+                                <div class="col-md-12 pt-4"
+                                    *ngIf="(totalTrustedBrokerCount > 0 || totalBrokerCount > 0) || (totalItems == 0 && fromFilter == 1)">
+                                    <div class="nodataFount mt-0">
+                                        No Result Found
+                                    </div>
+                                </div>
+                            </ng-template>
+                            <div class="pagination_box" *ngIf="totalItems>0">
+                                <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="10" [collectionSize]="totalItems" [(page)]="page"
+                                    [directionLinks]="true" (pageChange)="loadPage($event)">
+                                    <ng-template ngbPaginationPrevious>Prev</ng-template>
+                                    <ng-template ngbPaginationNext>Next</ng-template>
+                                </ngb-pagination>
+                            </div>
+                        </ng-template>
+                    </li>
+                </ul>
+                <div [ngbNavOutlet]="nav"></div>
+            </div>
+            <div class="createFirstProject inviteAgent" *ngIf="totalBrokerCount == 0 && totalTrustedBrokerCount == 0">
+                <h3>Invite new Broker</h3>
+                <p class="mt-3 ms-auto me-auto" style="max-width:600px;">Invite your most trusted Broker to be able to
+                    send documents automated and share files as well as a live chat function available.</p>
+
+                <div class="text-center"><a href="javascript:void(0);" class="btn btn-green mt-3" data-bs-toggle="modal"
+                        data-bs-target="#inviteNew" (click)="inviteBroker()">Invite Broker</a></div>
+            </div>
+
+        </div>
+
+
+    </div>
+</div>
+
+<app-landing-footer></app-landing-footer>

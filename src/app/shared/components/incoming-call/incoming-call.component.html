@@ -1,0 +1,24 @@
+<div class="modal-body">
+    <div class="card">
+        <div class="callHeader">
+            <div class="animation">
+                <span class="icon ring"></span>
+                <div class="cercle one"></div>
+                <div class="cercle two"></div>
+                <div class="cercle three"></div>
+            </div>
+
+            <p class="phoneNumber">{{callData.title}}</p>
+            <p class="calling">Calling</p>
+        </div>
+
+        <div class="callFooter">
+            <div class="bouton raccrocher" (click)="abortCall()">
+                <span class="icon red"></span>
+            </div>
+            <div class="bouton decrocher" (click)="receiveCall()">
+                <span class="icon green"></span>
+            </div>
+        </div>
+    </div>
+</div>

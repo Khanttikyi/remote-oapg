@@ -1,0 +1,950 @@
+
+@media screen and (max-width: 1680px)
+{
+	.home-banner{ /*margin-left: 2%; margin-right: 2%; max-width: 96%;*/ }
+}
+
+@media screen and (min-width: 1400px) and (max-width: 1500px)
+{
+	.owl-nav { top: 0; z-index: 0; left: auto; right: 0; margin-top: -52px; }
+	.owl-nav button.owl-prev{ margin-right: 10px; }
+}
+
+
+@media screen and (max-width: 1399px)
+{
+	.modal-header, .modal-body{ padding: 1rem 1.6rem; }
+	.modal-footer{ padding-left: 1.6rem; padding-right:1.6rem; }
+
+	.topmenu ul li + li { margin-left: 10px; }
+	.logo img { height: 54px; }
+	.header{ height: 80px; }
+	.pageLeftImage{ height: calc(100vh - 160px); }
+
+	/*.form-control{ height: 52px; }
+	.selectpicker_custom .picker{ min-height: 52px; }
+	.selectpicker_custom .picker .pc-select .pc-trigger{ line-height: 48px; }
+	.userPage .form-control,
+	.userPage .inputwith-icon>span{ height: 52px; }
+*/
+	.header .container.w-100{ padding-left: 15px; padding-right: 15px; }
+	.fullPage{ min-height: calc(100vh - 214px); }
+	.contact_subTitle{ font-size: 22px; }
+	.home-banner{ height: 440px; }
+	.home-banner-content h1,
+	.pageHeader-content h1{ font-size: 42px; }
+	.home-banner-content h1 span{ font-size: 18px; }
+	.home-banner-content h4{ max-width: 590px;font-size: 18px; }
+	.searchinput_box input{ font-size: 18px; padding-left: 64px; }
+
+	.searchinput_box span img{ width: 20px; }
+
+	.property_itemGallery img{ height: 218px; }
+	.section-title{ font-size: 22px; }
+	.priceinp>span{ top: 13px; }
+	input[type=file].form-control {padding-top: 11px; }
+	.prLogo{ min-width: 90px;width: 90px; height: 90px; }
+
+	.property_item .btn.btn-sm{ padding: 0 14px; }
+	.selected_images ul li img { width: 98px; height: 98px; }
+	.locationfield span{ height: 38px; }
+	.projectBanner img, .projectBanner:after{ height: 320px; }
+	.projectinfo_logo{ width: 180px; height: 180px;min-width: 180px; }
+	.projectinfo_topLeft .pTitle{ font-size: 26px; }
+	.projectinfo_topLeft .pType{ font-size: 14px; }
+	.projectinfo_topLeft .pAddress{ font-size: 16px; }
+	.contract_info h3{ font-size: 18px; }
+
+	
+	.video_or_Plan{ height: 346px; }
+	.assigned_box{ padding-left: 15px; padding-right: 15px; }
+	.assigned_user_info{ padding-left: 10px; }
+
+	.white_full_section{ padding: 18px 20px; }
+	.profileBleft h2{ font-size: 24px; }
+	.profileBimg{ width: 154px; height: 154px;min-width: 154px; }
+	.quickSummary .section-title { font-size: 18px; }
+	.quickSummary ul li strong{ font-size: 20px; }
+	.quickSummary ul li span{ font-size: 13px; }
+
+	.topmenu>ul>li + li { margin-left: 10px; }
+	.topmenu ul li a,
+	.headerRight .user_links{ font-size: 14px; }
+	.home-banner-content h4{ margin-top: 15px; }
+
+
+	.whychooseInner h4{ font-size: 16px; }
+
+	.countsbox strong{ font-size: 26px; }
+	.attachmentfile:after{ top: 18px; right: 12px; }
+	.table-customs thead th{ font-size: 15px; white-space: nowrap; }
+	.table-customs {
+    font-size: 14px;
+}
+
+.listoAssignedPerson{ padding: 15px; }
+.summ_box{ padding: 16px; }
+
+  .contractexpiredin h5{ width: 100%; margin-bottom: 5px;padding-right: 0; font-size: 12px; text-align: center;}
+.contractexpiredin{ flex-wrap: wrap; justify-content: center;}
+.expires_details div{ padding: 6px 2px; }
+.lastupdatedon{ font-size: 13px; }
+.prFullList_topRight{ flex-wrap: wrap; }
+.prAmountPanel{ width: 100%; }
+.prFullList_topRight .btn{ margin-top: 0; margin-left: 15px; }
+.prFullList_topRight .text-end{ width: 100%; margin-top: 10px;}
+.prFullList_topLeft{ width: 60%; min-width: 60%; }
+
+
+.section_full{ padding: 60px 0; }
+.title_undertext, .searchsecondline{ font-size: 16px; }
+.countsbox strong{ font-size: 30px; }
+.whychooseInner h4{ font-size: 18px; }
+.footerlinks ul li a{ font-size: 14px; }
+
+}
+
+@media screen and (min-width: 992px) and (max-width: 1399px)
+{	
+	.entity_infoBox{ flex-direction: row; padding:20px 25px; }
+	.entity_logo { min-width: 200px; width: 200px;}
+	.entity_infoBox .p_itemTop{ width: auto; max-width: calc(100% - 240px);  }
+
+}
+
+@media screen and (min-width: 1200px) and (max-width: 1600px)
+{
+	.filtersSec_left .form-group{ margin-right: 15px; }
+	.searchfilter .form-control{ width: 220px; }
+	.filtersSec_left{ margin-left: 15px; }
+	.filtersSec .form-control{ font-size: 14px; padding-left: 10px; }
+}
+
+@media screen and (max-width: 1260px)
+{
+	.owl-nav { top: 0; z-index: 0; left: auto; right: 0; margin-top: -52px; }
+	.owl-nav button.owl-prev{ margin-right: 10px; }
+
+}
+
+@media screen and (max-width: 1199px)
+{
+	.userPage_left{ display: none !important; }
+	.userPage_right{ min-width: 100%; max-width: 100%; width: 100%; padding: 40px 0; display: block; }
+	.page-title{ font-size: 26px; }
+
+	.beforeLogin.header{ box-shadow: 0 1px 0 #d7dceb; }
+
+	.deviceMenuClick{ display: block; width: 30px; height: 30px; background: url(../images/menuicon.svg) center no-repeat; background-size: 24px; cursor: pointer; margin-left: auto; margin-right: 0; }
+	.deviceMenuClose{ position: fixed; top: 20px; left: 270px; z-index: 101; display: none; width: 30px; height: 30px; background: url(../images/close-light.svg) center no-repeat; background-size: 30px; cursor: pointer; }
+
+	.topmenu { display: none;  overflow: auto; position: fixed; left: 0; background: #fff; top: 0; padding: 80px 20px 20px 20px; z-index: 100; box-shadow: -5px 0px 20px rgb(0 0 0 / 10%); min-width: 320px; bottom: 0; }
+	.topmenu ul li{ display: block; }
+	.topmenu ul li a{ display: block; color: #000 !important; font-size: 16px; padding: 14px 15px;  font-weight: 400 !important;}
+	.topmenu ul li + li { margin-left: 0; margin-top: 0; }
+	.topmenu ul li a.active{ color: #1A5AD9 !important; font-weight: 600 !important; background: transparent; border-radius: 8px; box-shadow: none; border-radius: 0; }
+	.contact_subTitle{ font-size: 20px; }
+
+	.home-banner { height: 400px; }
+/*	.home-search, .searchinput_box input{ height: 82px; }*/
+
+	.home-banner {margin-left: 0; margin-right: 0; max-width: 100%; }
+	.home-banner img, .home-banner-content{ border-radius: 0; }
+	.home-banner-content h1,
+	.pageHeader-content h1{ font-size: 40px; }
+
+
+	.property_itemGallery img{ height: 280px; }
+
+
+
+	.footer_bottom{ flex-wrap: wrap; }
+	.footerlinks{ width: 100%; }
+
+
+	.fullPage { min-height: calc(100vh - 284px); }
+	.filldetails{ font-size: 16px; }
+	.contactInfo_box ul li{ padding-left: 20px; padding-right: 20px; }
+	.homepage .deviceMenuClick{ filter: invert(1); -webkit-filter: invert(1); }
+	.logo img{ height: 52px; }
+
+
+	.deviceMenuClick{ order: 0; margin-left: 0; min-width: 33.33%; background-position: left center; }
+	.logo{ order: 1;width: 33.33%;text-align: center; }
+	.logo img{ margin: 0 auto; }
+	.headerRight{ order: 2; width: 33.33%; text-align: right; }
+	.carousel-indicators [data-bs-target]{ width: 8px;height: 8px; }
+	.shS_left{ padding: 50px 26px; }
+
+	.whychoose_options ul li span { width: 90px; height: 90px; }
+	.whychoose_options ul li span img{ width: 50%; height: 50%; }
+	.whychoose_options ul li label{ font-size: 16px; }
+
+	.filterClick{ display: inline-flex; align-content: center; justify-content: center; cursor: pointer; width: 40px; height: 40px; margin-left: 15px; margin-right: auto; background: #f2f4f9; border-radius: 8px; } 
+	.filterClick img{ width: 16px; }
+	.filterClick:hover{ background: #C7D6F3; }
+	.filtersSec_left{ display: none; position: absolute; z-index: 99; background: #fff; padding: 20px;border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 0.25rem;min-width: 10rem; margin: 0; margin-left: 275px; box-shadow: 0 10px 25px rgb(0 0 0 / 15%); }
+	.filtersSec_left .form-group{ argin-right: 0; width: 100%; display: block; }
+	.filtersSec_left .form-group + .form-group{ margin-top: 20px; }
+	.filtersSec_left .form-label{ margin-right: 0; margin-bottom: 5px; display: block; }
+
+	.filtersSec_left:before{ content: "Filters";  font-size: 18px; margin-bottom: 20px; display: block; font-weight: 500; }
+	.closeFilter{ display: block; cursor: pointer; position: absolute; top: 14px; right: 10px; z-index: 1; width: 28px; height: 28px; background: url(../images/close-light.svg) center no-repeat; }
+
+
+	.homepage.header .headerRight .user_links { font-size: 14px;}
+
+	.selected_images ul li img { width: 90px; height: 90px; }
+
+/*	.setOrders .col-xl-3{ order: 0; }
+	.setOrders .col-xl-9{ order: 1; }*/
+
+	.propertyDetailPage .projectinfo_top{ flex-wrap: wrap; }
+	.quickSummary ul li{ padding: 11px 20px; }
+	.infopBtns{ white-space: normal; }
+	.homepage .topmenu>ul>li + li{ margin-left: 0; }
+
+	.topmenu ul li ul{ display: block;
+    position: initial;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    margin: 0;
+    min-width: 50px; padding:0 }
+    .topmenu ul li ul li a{ background-color: transparent !important; }
+    .topmenu ul li.submenus:after{ display: none; }
+    .topmenu>ul>li.submenus>a{ pointer-events: none;
+    color: #98b2e5 !important;
+    text-transform: uppercase;
+    font-size: 15px; font-weight: 500 !important;}
+
+  /*  .topmenu ul li.buymenu.submenus>ul>li>a:before{ content: "Pruchase "; }*/
+
+    .overflow_users{ overflow: visible; margin: 0; width: 100%; max-height: inherit; flex-wrap: wrap;
+    justify-content: space-between; display: flex;}
+    .topmenu ul li ul li.submenus ul{ display: block; margin-top: 0px; }
+    .topmenu ul li ul li a{ display: block !important; }
+    .topmenu ul li ul li.submenus ul li a:before{ content:"-"; padding-right: 5px;}
+
+    .topmenu>ul>li{ margin:8px 0 !important; border-bottom: solid 1px #ddd; padding-bottom: 8px;}
+
+    .topmenu ul li ul li a{     padding: 14px 15px; }
+
+    .pbSteps_col h5{ font-size: 12px; }
+    .pbSteps_col p{ font-size: 11px; }
+    .pbsNumber {width: 30px; height: 30px; min-width: 30px;line-height: 26px; font-size: 18px; }
+    .pbSteps_col:after{ left: 31px; top: 13px; }
+    .paybalanceimg{ width: 105px; height: 75px; margin-top: -24px; margin-left: -35px; background-size: 100%; }
+    .pbstext{ padding-left:1px; }
+    .pbSteps .pbSteps_col.paybalancestep:before{ top: 7px; }
+    .tpsummbox{ min-height: 50px; display: flex; flex-wrap: wrap; justify-content: space-between; }
+    .tpsummbox h4{ margin-bottom: 10px; width: 100%; }
+    .totalprbox{ width: 48%; display: inline-flex; }
+
+    .filterbyPanel{ max-width: 100%; }
+    .dashMiddlePart{ flex-wrap: wrap; }
+    .propertiesResultsData{ padding-left: 0; padding-top: 20px; width: 100%; }
+    .prsTop{ margin-top: 0; }
+
+    .footrerconnect{ display: flex; width: 100%; align-items: flex-start; padding-top: 30px; justify-content: space-between; }
+    .connectwithus{ width: 50%; }
+
+
+    .relatedPost_thumb {width: 110px; min-width: 110px;}
+    .projectinfo_top{ flex-wrap: wrap; }
+    .projectinfo_topLeft{ width: 100%; }
+    .projectinfo_topRight{ margin-top: 20px; }
+
+    .propertyDetailPage .projectinfo_top{ flex-wrap: wrap; }
+    .propertyDetailPage .projectinfo_top .projectinfo_topLeft{ width: 100%; }
+	
+
+}
+
+
+@media screen and (min-width: 768px) and (max-width: 1199px)
+{
+	.overflow_users .assigned_user{ width: 48%; display: inline-flex; }
+}
+
+@media screen and (max-width: 991px)
+{
+	.logo img { height: 50px; }
+	.page-title { font-size: 24px; }
+	.titlesubtitle{ font-weight: 400; }
+
+	.home-banner { height: 330px; }
+	.home-banner-content h1,
+	.pageHeader-content h1{font-size: 32px;}
+	.searchbtn{ width: 120px; }
+	
+
+	.property_itemGallery img{ height: 205px; }
+	.shS_left{ min-width: 70%; }
+
+	.whychooseus > img{ display: none; }
+	.why_content{ background: #fff; color: #000; text-align: left; padding: 0; }
+	.whychoose_options{ box-shadow: none; margin:0 0 0 0; padding: 30px 0 0 0; }
+	.whychoose_options ul{ flex-wrap: wrap; justify-content: space-between; }
+	.whychoose_options ul li{ width: 47.5%; border: 0 !important; padding: 20px; margin: 0 0 30px 0; background-color:#F2F4F9; border-radius: 8px; }
+	.whychoose_options ul li label{ font-size: 18px; }
+	.whychoose_options ul li span{ background: #fff; }
+	.whychoose_options ul li span img{ filter: invert(1); }
+	.contractIcon{ width: 50px; min-width: 50px; margin-right: 20px; }
+	.contractWith{ padding: 15px; }
+	.contract_info h3{ font-size: 18px; }
+	.contract_info p{ max-width: 100%; }
+	.contract_info{ max-width: 58%; }
+
+
+	.spaceRemove .fullPage{ padding-top: 0; padding-bottom: 0; }
+
+	.selected_images ul li img{ min-width: 90px; }
+	.selected_images ul{ overflow: auto; white-space: nowrap; display: flex; -webkit-overflow-scrolling:touch; }
+
+	.featuresShow li,
+	.featuresShow_link li{ min-width: 49%; max-width: 49%; }
+	.p_infos{ padding: 20px 0; }
+	.video_or_Plan{ height: 300px; }
+	.neworest{ margin-left: 0; }
+	.white_full_section h3{ font-size: 16px; }
+
+	.profileBox{ flex-wrap: wrap; }
+	.profileBimg { width: 140px; height: 140px; min-width: 140px; }
+	.profileBleft h2 { font-size: 22px; }
+	.nav-tabs li button{ font-size: 15px; padding-left: 7px; padding-right: 7px; }
+	.rightTop{ position: initial; margin:20px 0 0 0 }
+
+	.projectlogo{ width: 50px; height: 50px; }
+	.join_waitlist{ font-size: 12px; }
+	.infopBtns a{ margin-left: 0; margin-right: 12px; }
+	.profileBright{ flex-grow: 1; width: 100%;}
+	.profileBright .text-end{ text-align: left !important; }
+	.prfLeft{ width: 100%; padding-right: 0; }
+
+	.pLefts{ width: 100%; max-width: 100%; flex-grow: 1; padding-bottom: 10px;  }
+	.totalReviews{ margin-top: 30px !important; }
+	.totalReviews label{ font-size: 28px; }
+	.totalReviews img{ height: 24px; }
+
+	.filtersSec.rightMargin { margin-right: 0; margin-top: 0; margin-bottom: 20px; }
+
+	 .whychooseInner h4 br{ display: none; }
+	 .profileViewBox{ margin: 10px 0; }
+
+	 .searchWithOptions .searchfilter{ width: auto; flex-grow: 1; }
+	 .searchWithOptions_inner .filtersSec{ width: 100%; }
+
+	 .resultPageLeft{ max-width: 70%; }
+
+	 .table-customs thead{ display: none !important; }
+	 .table-customs,
+	 .table-customs tbody{ display: block; width: 100%; }
+	 .table-customs tr{ display: flex; flex-direction: column; width: 100%; padding: 20px 0; position: relative;}
+	 .table-customs tr td{ display: inline-block; padding: 10px 0 !important; position: relative; }
+	 .table-customs tr td[data-title]:before{ content: attr(data-title); padding-right: 5px; }
+
+	 .table-customs tr td.text-center{ text-align: left !important; }
+
+	 .table-customs tr:last-child{ border-bottom: 0; padding-bottom: 0; }
+	 .table-customs tr:first-child{ padding-top: 0; margin-top: 0; }
+	 .eoidate{ order: -1; }
+	.statusOrder{ order: -2; }
+
+	.sTitlename{ font-size: 16px; }
+	.uploadedDocs{ flex-wrap: wrap; }
+
+	.uploadedDocs .nav-tabs {width: 100%; min-width: 100%; max-width: 100%;}
+	.uploadedDocs .tab-content .tab-pane:first-child{ border-radius: 6px; }
+	.uploadedDocs .nav-tabs li button{ border: solid 1px #E3E3E3 !important; border-radius: 6px; width: 100%;}
+	.uploadedDocs .nav-tabs li button.active{ border: solid 1px #000 !important; border-radius: 6px;}
+	.uploadedDocs .nav-tabs li button.active:after{ display: none; }
+
+	.table-customs tr td.withStatustext{ position: initial; }
+	.withStatustext .textStatus{ position: absolute; top: 0; right: 0; margin:11px 0 0 0 }
+
+	.table-customs tbody tr{ padding:0 0 20px 0; margin-top: 20px; }
+
+	.table-customs tr td.topTitleTd[data-title]:before{ padding-bottom: 7px; width: 100%; display: block; }
+
+	.uploadedDocs .nav-tabs{ max-height: 100%; overflow: visible; }
+
+	.uploadedDocs .tab-content{ flex-grow: 1; max-width: 100%;}
+	.filterInlinebox{ width: 100%; margin-bottom: 20px; flex-wrap: wrap; margin-left: 0; order: 0;}
+	.filterInlinebox .form-group{ margin-left: 0; margin-right: 20px; }
+	.agentresultPageHeader{ flex-wrap: wrap; }
+	.agentresultPageHeader .resultPageLeft{ order: 2; }
+
+	.pbstext{ padding-left: 1px; margin-left: -31px;padding-top: 34px; }
+	.pbSteps{ white-space: nowrap; overflow: auto; -webkit-overflow-scrolling:touch;padding-top: 30px; margin-top: -20px; }
+	.pbSteps_col{ padding-right: 20px; }
+
+	.paybalanceimg{ min-width: 105px;}
+	.summaryTop{ flex-wrap: wrap; }
+	.summaryTop h4{ order: 1; text-align: center; width: 100%; }
+	.summaryTabs{ width: 100%; justify-content: center; order: 0; margin-bottom: 20px; }
+	.countShows span{ font-size: 11px; }
+
+
+	.prFullList_topLeft {width: 70%; min-width: 70%; padding-right: 0; }
+	.prFullList_topRight{ width: 100%; padding-top: 15px; }
+	.prFullList_top{ flex-wrap: wrap; }
+
+	.prAmountPanel{ display: flex; align-items: flex-start; justify-content: space-between; width: 80%;}
+	.halfSh{ width: auto; }
+	.totalamtxt span{ display: block; width: 100%; font-size: 14px; color: #959595; }
+	.totalamtxt strong{ display: block; width: 100%;  font-weight: 600; color: #000; padding-top: 8px; font-size: 17px;}
+	.prFullList_topRight .text-end{ width: auto; position: absolute; top: 0; right: 0; max-width: 200px; margin-top: 0; }
+	.prFullList_topRight{ flex-wrap: nowrap; }
+	.prFullList_topRight .btn{ margin-top: 10px; clear: both; }
+	.lastupdatedon span{ display: block; }
+	.lastupdatedon{ line-height: 1.3; }
+	.prFullList_top{ position: relative; }
+
+	.managepointsDiv{ width: 100%; text-align: center; }
+	.showpts{ justify-content: center; }
+	.aboutus-thumb-two{ margin-bottom: 30px; }
+	.aboutus-thumb-two img{ max-height: 250px; width: auto; max-width: 100%; }
+
+	.footrerconnect{ display: block; }
+	.playstorebutton{ margin-top: 0; margin-left: 20px; }
+	.downloadappsection{ margin-top: 20px; }
+	.footer_top h5{ margin-bottom: 0.8rem !important; }
+
+.projectinfo_logo {width: 100px; height: 100px; min-width: 100px; margin: -50px auto 0 auto; }
+	.projectInfo{ flex-wrap: wrap; padding: 0; }
+	.projectinfo_top{ flex-wrap: wrap; }
+	.projectinfo_topRight{ width: 100%; margin-top: 20px; white-space: normal; }
+	.projectinfo_topLeft .pTitle{ font-size: 26px; margin-right: 0; display: block; width: 100%; }
+
+
+	.projectinfo_topLeft{ width: 100%; }
+
+}
+
+
+
+
+@media screen and (max-width: 767px)
+{	
+	.footer_top{ flex-wrap: wrap; }
+	.footerlogo{ width: 100%;  text-align: center; margin-bottom: 30px; }
+	.footerlogo a{ display: inline-block; }
+	
+	
+	.searchinput_box span{ left: 10px; }
+	.searchinput_box input{ padding-left: 38px; }
+
+	.fullPage { min-height: calc(100vh - 332px); }
+	.commonBox{ padding: 30px 20px;  }
+	.commonBox.checkemail_box{ flex-wrap: wrap; }
+	.checkmailIcon{ width: 100%; text-align: center; display: block; }
+	.checkmailIcon img{ max-height: 120px;  }
+	.checkmail_content{ width: 100%; margin-top: 30px; }
+	.contactInfo_box ul{ flex-wrap: wrap; }
+	.contactInfo_box ul li{ width: 100%; padding: 20px 10px; text-align: center; margin-bottom: 10px; word-break: break-all; }
+	.contactinfos{ border: 0; margin-top: 0 !important; }
+
+	.filterbtn{ font-size: 0; padding: 0; width: 40px; height: 40px; background-position: center; position: absolute; top: 33px; right: 3px; }
+	.home-search { height: auto;
+    display: block;
+    max-width: 100%;
+    box-shadow: none;
+    margin-top: 0;
+    padding: 30px 0;
+    margin-bottom: 0;}
+	.searchinput_box input{     height: 46px;
+    border: solid 1px #C7D6F3;
+    border-radius: 4px; font-size: 14px;}
+	.home-search-inner{ flex-wrap: wrap; }
+	.searchbtn{ width: 100%; margin: 0; margin-top: 15px; border-radius: 4px; }
+	.searchinput_box input{ padding-right: 60px; }
+
+
+	.home-banner { height: 320px; min-height: 56vh; }
+	.home-banner-content h4{ font-size: 17px; max-width: 100%; }
+
+	.deviceMenuClick{ min-width: 30px; background-position: center; }
+	.logo {width: auto; margin-left: 15px; margin-right: auto; }
+	.headerRight{ width: auto; }
+	.headerRight .user_links{ padding-left: 15px; padding-right: 15px; }
+
+
+	.property_itemGallery img{ height: 316px; }
+	.searchhouse_Section{ display: block; padding: 0;  }
+
+	.shS_left{ width: 100%; max-width: 100%; border-radius: 8px 8px 0 0; padding: 30px 30px; }
+	.shS_right{ width: 100%; }
+	.shS_right img{  height: 250px; }
+	.news_content h3{ font-size: 18px; }
+
+	.searchfilter .form-control{ width: 240px; }
+	.filtersSec_left{ margin-left: 242px; }
+
+	.featuresadd{ flex-wrap: wrap; }
+	.featuresadd .col{ width: 50%; flex-basis: auto; max-width: 50%;}
+
+	.accordion-button{ padding: 14px 30px 14px 15px;font-size: 16px; }
+	.accordion-body { padding: 10px 15px 15px 15px; }
+	.accordion-button:not(.collapsed){ padding-left: 15px; font-size: 18px; }
+
+
+	.contract_info{ max-width: 100%; margin-bottom: 20px;}
+	.contractWith{ flex-wrap: wrap; position: relative; padding: 25px 15px; padding-left: 80px; }
+	.contractIcon{ position: absolute; left: 15px; top: 25px; }
+
+	.projectBanner img, .projectBanner:after{ height: 250px; }
+	
+	.featuresShow li,
+	.featuresShow_link li{ min-width: 100%; max-width: 100%; margin-bottom: 18px;}
+	.featuresShow li span {width: auto; min-width: 5px; }
+
+	.p_infos{ padding: 10px 0 !important; border-radius: 0; border: 0; }
+	.featuresShow li:last-child{ margin-bottom: 0; }
+	.p_infos h3.section-title { font-size: 20px; }
+
+	.featuresShow li:last-child, .featuresShow_link li:last-child{ margin-bottom: 0 !important; }
+
+	.property_uploaded_docs strong{ width: 100%; max-width: 100%; margin-bottom: 10px; }
+	.property_uploaded_docs{ flex-wrap: wrap; margin-bottom: 22px;}
+
+	.uploadeddoc_list strong{ font-size: 15px; }
+	.propertySteps ul li button{ font-size: 14px; }
+	.propertySteps ul li + li { margin-left: 25px; }
+
+	.projectinfo_box{ width: 100%; }
+	.property_uploaded_docs a{ max-width: 100%; }
+
+	.prfLeft{ padding-right: 0; padding-bottom: 20px; flex-grow: 1; width: 100%; flex-wrap: wrap; }
+	.profileBleft{ width: 100%; flex-grow: 1; margin-left: 0; margin-top: 20px; }
+	.profileBimg{ margin-left: auto; margin-right: auto; }
+
+
+	.modal-body.assignProperty_list{ max-height: 76vh; }
+	.invitebtn .btn{ margin: 0; width: 100%; margin-bottom: 30px; }
+	.listoAssignedPerson .profileBimg {width: 70px; height: 70px; min-width: 70px; margin: 0; }
+	.aLeft{ padding-right: 0; padding-bottom: 22px; width: 100%; }
+	.aRight{ flex-grow: 1; text-align: left;}
+	.aTopFull{ flex-wrap: wrap; }
+	.assignedPropertiesList{ padding-left: 0; }
+	.listoAssignedPerson .btn{ width: auto; }
+	.rightMargin .searchfilter{ width: 100%; }
+	.rightMargin .searchfilter .form-control{ width: 100%; }
+
+	.actionBtnsBox{ width: 100%; justify-content: space-between; display: flex; }
+	.actionBtnsBox a{ flex-grow: 1;  }
+
+
+	.homepageSlider .carousel-indicators{ margin-bottom: 24px; }
+	.home-banner-content h4 br{ display: none; }
+
+
+	.showCounts{ padding-top: 40px; padding-bottom: 0; }
+.chooseIcon { min-width: 80px;  width: 80px;}
+.whychooseInner h4{ padding-left: 20px; }
+
+
+	.previous_added_list{ padding: 15px; }
+	
+	.entity_logo{ width: 60px; height: 60px; min-width: 60px; border-radius: 60px; }
+	.entity_logo img{ width: 60%; height: 60%; max-width: 60%; max-height: 60%; min-width: 60%; }
+	.entity_infoBox{ padding: 0; padding-left: 20px; }
+	.entity_self_box{ min-height: auto; padding: 20px; }
+
+	.viewallLink{ position: initial; width: 100%; clear: both; margin-top: 20px; }
+	.filtercolWidth .form-group{ width: 100%; }
+
+	.searchWithOptions_inner .filterbtn{ position: initial; order: 2; min-width: 40px;}
+
+	.resultPageLeft{ max-width: 100%; padding-right: 0; }
+	.resultPageRight{ width:100%; padding-top: 15px; }
+	.resultPageHeader{ flex-wrap: wrap; }
+
+
+
+	.leadBox{ display: flex; flex-direction: column; }
+	.lead-status{ margin-right: auto; }
+
+	.leadBox .userwithName{ width: 100%; display: flex; }
+	.leadBox .propertyInfoBox{ width: 100%; display: flex; }
+
+	.leadBox .lead-status{ order: 0; }
+	.leadBox h4{ order: 2; }
+	.leadBox .color_darkgrey{ order: 3; padding-bottom: 10px;}
+	.leadBox .userwithName{ order: 1; margin-bottom: 14px; }
+	.leadBox .propertyInfoBox{ order: 4; }
+
+	.filterInlinebox .form-group{ margin-left: 0; margin-right: 0; width: 100%; margin-bottom: 15px; }
+	.filterInlinebox .filtersSec{ width: 100%; }
+	.resultPageRight.filterInlinebox{ padding-top: 0; }
+
+	.enquiryaboutbox .aLeft{ flex-wrap: wrap; width: 100%; }
+	.enquiryaboutbox .profilealeft{ padding-left: 0; width: 100%; padding-top: 20px; text-align: center; }
+
+
+	.p_full_box_content{ flex-wrap: wrap; }
+	.p_full_box_content .p_full_right {padding-left: 0; width: 100%; padding-top: 8px; text-align: left !important; }
+	.p_full_box_content .p_full_left{ width: 100%; }
+
+	.modal-header, .modal-body{ padding: 1rem 1rem; }
+	.modal-footer{ padding-left: 1rem; padding-right:1rem; }
+
+	.radio_p label{ height: 40px; line-height: 40px;width: 100%; }
+	.radio_p{ width: 50%; }
+	.modal-body .propertyTypeby{ padding:0px 15px; }
+	.totalprbox{ width: 100%; }
+	.countShows strong, .totalprbox strong{ font-size: 14px; }
+
+	.summaryTabs{ overflow: auto; -webkit-overflow-scrolling:touch; justify-content: flex-start; }
+	.summaryTabs_buttons{ white-space: nowrap; margin: 0 10px 0 0; }
+
+	.sortdatas .form-control{ margin-left: 15px; }
+
+
+	.prFullList_topLeft {width: 100%; min-width: 100%; padding-right: 0; }
+	.prFullList_topRight .text-end{ position: initial; width: 100%; max-width: 100%;}
+	.prAmountPanel{ width: 100%; }
+	.prFullList_topRight{ flex-wrap: wrap; }
+
+	.prFullList_topLeft .pib_text{ padding-left: 0; width: 100%; max-width: 100%; padding-top: 15px; }
+	.prFullList_topLeft .pib_img{ width: 100%; }
+
+	.propertyInfoBox{ flex-wrap: wrap; }
+	.prFullList_topLeft .pib_img img{ height: 227px; }
+	.projectprdetail .projectLogos + div{ display: none; }
+	.projectprdetail{ position: absolute;
+    top: 20px;
+    right: 15px; z-index: 3; }
+    .prFullList{ position: relative; padding: 10px; }
+    .prFullList .status_of_deal{ position: absolute; z-index: 3; top: 10px; left: 10px; }
+    .prFullList_topRight .btn{ width: 100%; margin-left: 0; }
+    .contractexpiredin{ padding:0 0 0 0; justify-content: flex-start; }
+    .contractexpiredin h5{ text-align: left; }
+    .prFullList_bottom{ flex-wrap: wrap; }
+    .lastupdatedon{ width: 100%; margin-top: 10px; }
+    .lastupdatedon span{ display: inline-block; }
+    .projectprdetail{ min-width: 20px; width: auto; }
+
+
+.profileViewBox{ padding: 15px; }
+.proav_cont{ padding-left: 6px; }
+.aboutus-thumb-one img{ height: 400px; }
+.aboutbottomsection{ padding: 20px; }
+.footerlinks ul li a{ font-size: 16px; }
+
+
+
+
+
+
+}
+
+@media screen and (min-width: 768px) and (max-width: 991px)
+{
+	.p_itemBottom .btn + .btn { margin-left: 2px; }
+
+	.agentssearchList .quickSummary{ margin: 0 4px 0 auto !important; }
+	.agentssearchList .quickSummary li strong{ font-size: 16px; }
+	.agentssearchList .quickSummary li span{ font-size: 10px; }
+}
+
+@media screen and (max-width: 575px)
+{
+	.owl-nav { top: 0; left: 0; right: auto; margin-top: 0; position: initial; }
+	.owl-nav button{ position: absolute; top: 40%; z-index: 3;height: 60px; width: 30px; border: solid 1px #fff !important;}
+	.owl-nav button.owl-prev{ left: -15px; border-radius: 0 50px 50px 0; background-color: rgba(255, 255, 255, 0.8) !important; background-size: 16px !important; }
+	.owl-nav button.owl-next{ right: -15px; border-radius: 50px 0 0 50px; background-color: rgba(255, 255, 255, 0.8) !important; background-size: 16px !important; }
+	/*.owl-nav button.disabled{ display: none; }*/
+	.searchsecondline{ font-size: 16px; }
+	.shS_left{ padding-left: 15px; padding-right: 15px; }
+	.searchtextbx input{ padding-left: 46px; }
+	.searchtextbx span{ left: 14px; }
+	.whychoose_options ul li{ width: 100%; margin: 0 0 20px 0; }
+	.news_content{ padding: 20px 15px; }
+	.whychoose_options ul li:last-child{ margin-bottom: 0; }
+
+
+	.filtersSec_left{ margin-left: 0; position: fixed; bottom: 0; left: 0; right: 0; border: 0; padding: 40px 15px; box-shadow: 0 -6px 25px rgb(0 0 0 / 20%); border-radius: 0; }
+	.searchfilter, .searchfilter .form-control{ width: 100%; }
+	.filtersSec{ flex-wrap: wrap; }
+	.filtersSec_right{ order: 0; width: 100%;text-align: right; }
+	.searchfilter{ order: 1;  margin-top: 25px; width: calc(100% - 60px);}
+	.filterClick{ order: 2; margin-left: auto; margin-top: 25px; margin-right: 0; }
+	.filtersSec_right .btn{ width: 100%; }
+	.closeFilter{ top: 24px; right: 15px; }
+
+	.breadcrumbs ul{ display: none; }
+	.breadcrumbs{ background: #fff; }
+	.backtooldPage{  display: block; margin-right: 0; margin: 10px 0; }
+
+	.projectDetails{ margin-top: -30px; }
+	.projectPrice{ font-size: 20px; }
+	.white_full_section { padding: 18px 15px; }
+	.propertySteps{ min-height: 20px; overflow: auto; -webkit-overflow-scrolling:touch; white-space: nowrap; }
+	.propertySteps ul{ white-space: nowrap; flex-wrap: nowrap; justify-content: flex-start; }
+	.ifHold{ min-width: 50px; }
+
+	.rightTop .searchfilter{ width: 100%; margin-top: 0;}
+	.prfLeft{ flex-wrap: wrap; width: 100%; padding-right: 0; }
+	.profileBleft{ padding-left: 0; padding-top: 20px; width: 100%; margin-left: 0; margin-top: 0;}
+	.profileBimg{ margin-left: auto; margin-right: auto; }
+	.profileBright{ width: 100%; }
+	.profileBright .text-end{ text-align: left !important; }
+	.quickSummary ul{ flex-wrap: nowrap; overflow: auto; white-space: nowrap; -webkit-overflow-scrolling:touch; }
+
+	.nav-tabs li button{ padding: 9px 5px; font-size: 14px; }
+	.quickSummary ul{ display: block; }
+	.tags_list ul li{ font-size: 13px; }
+	.reviewsBox{ padding: 18px; }
+	.profilealeft { padding-left: 14px; }
+	.profilealeft h2{ font-size: 18px; }
+
+
+
+	.profileBleft h2{ font-size: 26px; }
+	.profileBimg{ border-width: 2px; border-color: #fff; position: relative; z-index: 2; margin-left:0 !important;  }
+	.prfLeft{ position: relative; }
+	.prfLeft:before{     content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 108px;
+    background: #1A5AD9;
+    z-index: 0;
+    margin: -50px -12px 0 -12px;
+    pointer-events: none;}
+
+
+	.profileBright .d-block.w-100.text-end{ display: flex !important; flex-direction: column; }
+	.profileBright .d-block.w-100.text-end .infopBtns{ order: -1;  }
+	.profileBright .d-block.w-100.text-end .infopBtns.mt-4{ margin-top: -7px !important; margin-bottom: 15px; }
+
+	.quickSummary ul{ overflow: visible; }
+	.quickSummary ul li{ display: flex; align-items: flex-start; justify-content: space-between; border: 0; border-radius: 0; border-bottom: solid 1px #ECECEC; padding: 14px 0; margin: 0; background: none;}
+	.quickSummary ul li:last-child{ border-bottom: 0; }
+	.quickSummary ul li strong{ font-size: 20px; font-weight: 600; order: 1; }
+	.quickSummary ul li span{ font-size: 18px; color: #434955; order: 0; padding: 0; white-space: normal; padding-right: 15px; }
+
+
+
+	.infopBtns{ display: flex;justify-content: space-evenly; }
+	.infopBtns a{ margin-right: 5px; margin-left: 5px; position: relative; width: 62px; height: 62px; max-height: 62px; min-width: 62px; max-width: 62px; text-align: center; border: solid 1px #E7EAF1; border-radius: 60px; display: block; line-height: 60px; margin-bottom: 35px; }
+	.infopBtns a span{ min-width: 76px; margin-top: 10px; line-height: normal; position: absolute; top: 58px; font-weight: 400; left: 50%; transform: translate(-50%, 0); -webkit-transform: translate(-50%, 0); font-size: 14px; }
+	.infopBtns a img{ width: 24px;
+    min-width: 24px;
+    height: 24px;
+    margin: 0;
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50% , -50%); -webkit-transform: translate(-50% , -50%); }
+
+
+    .ngx-gallery{ margin-left: calc(var(--bs-gutter-x) * -.5);
+    margin-right: calc(var(--bs-gutter-x) * -.5);
+    width: calc(100% + var(--bs-gutter-x) * +1) !important; }
+    .ngx-gallery-image, .ngx-gallery-thumbnail{ border-radius: 0; }
+    .prfLeft{ padding-bottom: 0; }
+    .searchFull .searchfilter{ width: 100%; }
+    .projectDetailShow{ text-align: left; }
+    .searchWithOptions .searchfilter{ margin-top: 0; }
+    .searchWithOptions_inner .filtersSec{ flex-wrap: nowrap !important; }
+
+    .requestoContact{ padding: 0; box-shadow: none; padding-top: 30px; }
+    .requestoContact .aLeft{ flex-wrap: wrap; padding-bottom: 0; }
+    .requestoContact .profileBimg{ margin-left: auto !important; margin-right: auto !important; }
+    .requestoContact .profilealeft{ padding-left: 0; width: 100%; padding-top: 30px;}
+    .contactto ul li label{ font-size: 16px; }
+    .contactto ul li label img{ width: 16px; height: 16px; }
+
+    .uploadedDocs .nav-tabs li button{ padding-left: 15px; background-image: none; }
+    .uploadedDocs .nav-tabs li button h3{ padding-bottom: 15px; }
+
+    .agentssearchList .quickSummary{ margin: 0 0px 20px auto !important; width: 100%; }
+    .agentssearchList .quickSummary li{ margin-bottom: 10px; }
+    .enquiryaboutbox .profilealeft{ text-align: left; }
+
+
+    .p_full_box{ padding-left: 10px; padding-right: 10px; }
+    .p_full_box_header{ margin-left: -10px; margin-right: -10px; padding-right: 10px; padding-left: 10px; }
+    .assigned_box h3, .p_full_box h3{ font-size: 18px; }
+
+
+    .assigned_user_img,
+    .pImgLeft{     min-width: 40px;width: 40px;
+    height: 40px; }
+    .assigned_user_info{     max-width: calc(100% - 40px); }
+    .property_detailList label{ padding-left: 62px; }
+    .status_of_deal{ font-size: 11px; }
+    .datetimetext{ font-size: 13px;padding-left: 22px;background-size: 15px; }
+
+    /*.chatAnchors span a{ width: 24px; height: 24px; }*/
+.modal-body .searchfilter{ margin-top: 0; }
+
+.associatedbuyerInfo .property_detailList, .associatedbuyerInfo-bottom{ padding-left: 50px; }
+.filtersSec .searchfilter,
+.filtersSec .filterClick{ margin-top: 0; }
+
+.prsTop{ flex-wrap: wrap; }
+.sortdatas{ width: 100%; margin-top: 15px; justify-content: space-between;}
+.sortdatas .form-control{ width: auto; }
+
+.prAmountPanel{ flex-wrap: wrap; }
+.totalamtxt{ padding-bottom: 0; }
+.totalamtxt,
+.halfSh{ width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.totalamtxt strong,
+.halfSh strong{ text-align: right; }
+.totalamtxt span,
+.halfSh span{ color: #666; }
+.prFullList_topRight{ padding-top: 10px; }
+
+.prFullList_topLeft .pib_img img { height: 197px; }
+
+.totaleoitxt{ width: 48%; }
+.eoiscountBox{ width: 100%; display: flex; justify-content: space-between; }
+
+
+.totaleoitxt + .totaleoitxt{ margin-left: 0; }
+
+.withqrcodes{ flex-wrap: wrap; }
+
+.qrcodeshow{ margin-left: 0; margin-top: 30px; width: 100%; }
+
+
+.copyright{ font-size: 13px; }
+.aboutus-thumb-one img{ height: 300px; }
+.logo img{ height: 40px }
+.authorimg img{ height: 40px; }
+.authorimg { width: 40px; min-width: 40px }
+
+.m-devide{ flex: 0 0 auto; width: 50%; }
+.appbarcodescal{ margin-right: 10px; }
+
+
+}
+
+@media screen and (max-width: 480px)
+{
+	.searchinput_box input { padding-left: 38px; padding-right: 45px; }
+	.searchinput_box span { left: 12px; }
+	.prLogo {min-width: 70px; width: 70px; height: 70px;     margin-top: -100px; position: absolute;}
+	.selected_images ul li img { width: 80px; height: 80px; min-width: 80px; }
+	.flexjustify{ flex-wrap: wrap; }
+
+	.propertyDetailPage .projectinfo_topRight{ white-space: normal; }
+
+	.infopBtns a{ width: 54px; height: 54px; max-height: 54px; min-width: 54px; max-width: 54px; }
+	.infopBtns a span{ font-size:12px ;min-width: 60px; top: 50px; }
+
+	.p_full_box_content .p_full_left .btn + span{ display: block; text-align: center; padding: 6px 0;}
+	.datetimetext{ line-height: 1.1;
+    max-width: 128px; font-size: 12px; }
+
+    .FinalUserBlockwithChat{ flex-wrap: wrap; }
+    .FinalUserBlockwithChat_right{     padding-left: 28px; margin-top: 20px; width: 100%; }
+    .propertyTypesel .radio{ width: 100%; margin-left: 0; margin-bottom: 10px; }
+
+    .classus{ padding-left: 0; width: 100%; }
+    .connectwithus{ width: 100%; }
+    .footrerconnect{ flex-wrap: wrap; }
+
+    .filterPropertyModal .checkbox label,
+    .filterPropertyModal .radio label{ font-size: 14px; }
+    .playstorebutton{ margin-top: 20px; margin-left: 0; }
+    .appdownloadcol{ width: 100%; }
+    .footerlinks ul li a{ font-size: 14px; }
+}
+
+@media screen and (max-width: 480px)
+{
+	.dont_account ul{ padding-top: 10px; }
+	.dont_account ul li{ width: 100% !important; margin-top: 10px;}
+	.dont_account ul li a{ flex-direction: row !important; height: 60px !important; }
+	.dont_account ul li span{ width: 50px; height: 30px;}
+	.dont_account ul li label{ width: auto; padding-left: 18px; text-align: center; padding-top: 0; }
+	.footer{ font-size: 15px; }
+
+	.headerRight .user_links{ font-size: 14px; margin-left: 0; }
+	.headerRight .user_links.signuplink{ width: 80px; }
+	.deviceMenuClick{ margin-right: 10px; }
+
+	.fullPage { min-height: calc(100vh - 328px); }
+	.btn{ width: 100%; }
+	.btn + .btn{ margin-left: 0; margin-top: 15px; }
+
+	.home-banner-content h1,
+	.pageHeader-content h1{ font-size: 30px; }
+
+	.property_itemGallery img{ height: 270px; }
+	.property_itemContent{ padding: 20px 15px; }
+	.agentlist_img{ width: 100%; }
+	.p_itemBottom .btn + .btn { margin-left: 0;}
+
+	.featuresadd .col{ width: 100%; flex-basis: auto; max-width: 100%;}
+	.regularUpdates .btn{ margin-top: 20px; }
+
+	.pFeatures ul li.viewsList{ margin-left: 0;  }
+
+	.infopBtns{ justify-content: space-evenly; display: flex; }
+
+	.entity_self_box .btn.btn-sm{ width: auto; margin-top: 0;}
+	.entity_self_box .btn.btn-sm + .btn{ margin-left: 10px; }
+
+	.associatedbuyerInfo .property_detailList{ flex-wrap: wrap; }
+	.associatedbuyer_options{ padding-left: 0; padding-top: 10px; width: 100%; flex-grow: 1; justify-content: space-between; }
+	.associatedbuyerInfo-bottom{ padding-left: 0; }
+
+	.addPricem{ flex-wrap: wrap; }
+	.addPricem .priceinp{ width: 100%; margin-right: 0; margin-bottom: 8px; }
+
+
+	.sydhbox .btn{ width: auto; }
+
+
+
+
+
+
+
+
+}
+
+@media screen and (max-width: 400px)
+{
+	.property_itemGallery img{ height: 250px; }
+	.agentlistBox strong{ font-size: 16px; }
+	.agentlist_img{ height: 196px; }
+
+	.contractWith{ padding-left: 15px; text-align: center;}
+	.contractIcon{ position: initial; display: block; margin: 0 auto; margin-bottom: 15px; }
+	.pageHeader > img{ object-position: right; }
+
+
+	.infopBtns a{ width: 46px; height: 46px; max-height: 46px; min-width: 46px; max-width: 46px; }
+	.infopBtns a span{ font-size:12px ;min-width: 46px; top: 42px; }
+
+	.socaillinks ul li.callaction{ display: block; margin-bottom: 20px; }
+
+	.pagination_box ul li a{ font-size: 13px; padding: 0 10px; }
+	.pagination_box ul li.next a {margin-left: 5px;}
+	.pagination_box ul li.prev a{ margin-right: 5px; }
+
+	.selectProjectType input[type=radio] + label{ font-size: 14px; }
+	.selectProjectType{ padding-left: 2px; padding-right: 2px; }
+
+	.countShowsBox .countShows{ display: flex; width: 100%; justify-content: space-between; padding: 4px 0;}
+	.countShowsBox{ flex-wrap: wrap; }
+	.countShows strong{ order: 2; }
+	.countShows span{ order: 1; padding-top: 0; font-size: 14px; text-transform: none; }
+}
+
+@media screen and (max-width: 350px)
+{
+	.logo img { height: 44px; }
+}
+
+
+

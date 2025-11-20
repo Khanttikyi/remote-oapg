@@ -1,0 +1,237 @@
+<app-header></app-header>
+
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <span class="backtooldPage"><a [routerLink]="['/builder/companies']">Back</a></span>
+            <ul>
+                <li><a [routerLink]="['/builder']">Home</a></li>
+                <li><a [routerLink]="['/builder/companies']">My Entites</a></li>
+                <li>{{company_id > 0 ? 'Update Entity' : 'Create Entity'}}</li>
+            </ul>
+        </div>
+    </div>
+    <div class="section_full">
+        <div class="container">
+            <form [formGroup]="companyForm">
+                <h1 class="page-title text-center">{{company_id > 0 ? 'Update Entity' : 'Create Entity'}}</h1>
+
+                <div class="warningText businesscreates mt-0 mb-4"><strong>Note:</strong> You will need to add your entity before a
+                    contract can take place your entity details will comprise the contract details. No Bank details are
+                    required at this stage. Your lawyer will take care of that during settlement and call you to confirm
+                    details. OAPG will not ask Sellers for bank details unless called first.</div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group mb-4">
+                            <label class="form-label">Business Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Business Name" formControlName="name" />
+                            <div class="invalid-feedback"
+                                *ngIf="(f['name'].hasError('required') || f['name'].hasError('whitespace')) && ( f['name'].touched || submitted)">
+                                Please enter business name &nbsp;
+                            </div>
+                            <div class="invalid-feedback"
+                                *ngIf="f['name'].hasError('maxlength') && ( f['name'].touched || submitted)">
+                                Business name should not be greater than 50 &nbsp;
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group mb-4">
+                            <label class="form-label">ABN Number<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="ABN Number" formControlName="abn_no" />
+                            <div class="invalid-feedback"
+                                *ngIf="f['abn_no'].hasError('required') && ( f['abn_no'].touched || submitted)">
+                                Please enter ABN number &nbsp;
+                            </div>
+                            <div class="invalid-feedback"
+                                *ngIf="f['abn_no'].hasError('pattern') && ( f['abn_no'].touched || submitted)">
+                                Please enter valid ABN &nbsp;
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entity_full_section">
+                        <h3>Location</h3>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="form-group mb-4">
+                                            <label class="form-label">Search Google Location<span
+                                                    class="colorRed">*</span></label>
+                                            <div class="locationfield">
+                                                <span><img src="../assets/images/location-icon.svg" alt="icon" /></span>
+                                                <input ngx-google-places-autocomplete [options]="options"
+                                                    (onAddressChange)="handleAddressChange($event)" class="form-control"
+                                                    placeholder="Enter a location" formControlName="address">
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-lg-12">
+                                        <div class="googlemap mb-4">
+                                            <agm-map [latitude]="lat" [longitude]="lng" [usePanning]="true" [zoom]="zoom" [restriction]="countryRestriction">
+                                                <agm-marker [latitude]="f['lat'].value" [longitude]="f['long'].value" [markerDraggable]="true"
+                                                  (dragEnd)="markerDragEnd($event)"></agm-marker>
+                                              </agm-map>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="form-group mb-4">
+                                            <label class="form-label">Latitude<span class="colorRed">*</span></label>
+                                            <input type="text" class="form-control" placeholder="" formControlName="lat"
+                                                readonly>
+                                            <div class="invalid-feedback"
+                                                *ngIf="(f['lat'].hasError('required') || f['lat'].hasError('whitespace')) && ( f['lat'].touched || submitted)">
+                                                Please enter latitude &nbsp;
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group mb-4">
+                                            <label class="form-label">Longitude<span class="colorRed">*</span></label>
+                                            <input type="text" class="form-control" placeholder=""
+                                                formControlName="long" readonly>
+                                            <div class="invalid-feedback"
+                                                *ngIf="(f['long'].hasError('required') || f['long'].hasError('whitespace')) && ( f['long'].touched || submitted)">
+                                                Please enter longitude &nbsp;
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <div class="form-group mb-4">
+                                            <label class="form-label">Logo</label>
+                                            <div class="project-logo-banner" appFileUploadTrigger
+                                                [fileUploadComponentRef]="logoUploadComponent">
+                                                <div class="attachmentfile">
+                                                <input class="form-control" placeholder="Select logo"
+                                                    formControlName="logo" style="cursor: pointer;"  />
+                                                    </div>
+                                                <app-file-upload #logoUploadComponent [config]="logoImageConfig"
+                                                    (fileChange)="setSelectedLogo($event)"></app-file-upload>
+                                            </div>
+                                            <div *ngIf="selectedLogoSrc" class="choosedFile">
+                                                <img [src]="(selectedLogoSrc | safeUrlPipe)"
+                                                    onerror="src='./assets/images/no-image.svg'" alt="logo" />
+                                                <span class="closeThiss" (click)="closeLogo()"></span>
+                                            </div>
+                                            <!-- <div class="invalid-feedback"
+                                                *ngIf="((f['logo'].hasError('required') || f['logo'].hasError('whitespace')) && !selectedLogoSrc) && ( f['logo'].touched || submitted)">
+                                                Please select logo &nbsp;
+                                            </div> -->
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="form-group mb-4">
+                                            <label class="form-label">City <span class="colorRed">*</span></label>
+                                            <input type="text" class="form-control" placeholder="City"
+                                                formControlName="city">
+                                            <div class="invalid-feedback"
+                                                *ngIf="(f['city'].hasError('required') || f['city'].hasError('whitespace')) && ( f['city'].touched || submitted)">
+                                                Please enter city &nbsp;
+                                            </div>
+                                            <div class="invalid-feedback"
+                                                *ngIf="f['city'].hasError('maxlength') && ( f['city'].touched || submitted)">
+                                                City should not be greater than 50 &nbsp;
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group mb-4">
+                                            <label class="form-label">State <span class="colorRed">*</span></label>
+                                            <input type="text" class="form-control" placeholder="State"
+                                                formControlName="state">
+                                            <div class="invalid-feedback"
+                                                *ngIf="(f['state'].hasError('required') || f['state'].hasError('whitespace')) && ( f['state'].touched || submitted)">
+                                                Please enter state &nbsp;
+                                            </div>
+                                            <div class="invalid-feedback"
+                                                *ngIf="f['state'].hasError('maxlength') && ( f['state'].touched || submitted)">
+                                                State should not be greater than 50 &nbsp;
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group mb-4">
+                                            <label class="form-label">Post Code <span class="colorRed">*</span></label>
+                                            <input type="text" class="form-control" placeholder="Post Code"
+                                                formControlName="post_code">
+                                            <div class="invalid-feedback"
+                                                *ngIf="(f['post_code'].hasError('required') || f['post_code'].hasError('whitespace')) && ( f['post_code'].touched || submitted)">
+                                                Please enter post code &nbsp;
+                                            </div>
+                                            <div class="invalid-feedback"
+                                                *ngIf="(f['post_code'].hasError('pattern') || f['post_code'].hasError('whitespace')) && ( f['post_code'].touched || submitted)">
+                                                Post code allow max 8 and minimum 4 characters and must have atleast 1
+                                                number &nbsp;
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="form-group mb-4">
+                                            <label class="form-label">Country <span class="colorRed">*</span></label>
+                                            <input type="text" class="form-control" placeholder="Country"
+                                                formControlName="country">
+                                            <div class="invalid-feedback"
+                                                *ngIf="(f['country'].hasError('required') || f['country'].hasError('whitespace')) && ( f['country'].touched || submitted)">
+                                                Please enter country &nbsp;
+                                            </div>
+                                            <div class="invalid-feedback"
+                                                *ngIf="f['country'].hasError('maxlength') && ( f['country'].touched || submitted)">
+                                                Country should not be greater than 50 &nbsp;
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12">
+                                        <div class="form-group mb-4">
+                                            <label class="form-label">Address<span class="colorRed">*</span></label>
+                                            <input type="text" class="form-control" placeholder="Enter address"
+                                                formControlName="address">
+                                            <div class="invalid-feedback"
+                                                *ngIf="(f['address'].hasError('required') || f['address'].hasError('whitespace')) && ( f['address'].touched || submitted)">
+                                                Please enter address &nbsp;
+                                            </div>
+                                            <div class="invalid-feedback"
+                                                *ngIf="f['address'].hasError('maxlength') && ( f['address'].touched || submitted)">
+                                                Address should not be greater than 250 &nbsp;
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12">
+                        <div class="form-group mt-4 text-end">
+                            <button type="reset" class="btn btn-default" (click)="clearForm()">Clear</button>
+                            <button class="btn btn-primary" (click)="createUpdateEntity()">{{company_id > 0 ? 'Update Entity' : 'Create Entity'}}</button>
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </form>
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

@@ -1,0 +1,19 @@
+<ng-container *ngIf="expiryDate">
+<ng-container *ngIf="!expired; else expiredMessage">
+    <div class="contractexpiresIn mt-4">
+        <h6>Contract expires in</h6>
+        <div class="expires_details">
+            <div><strong>{{days}}</strong><label>Days</label></div>
+            <div><strong>{{hours}}</strong><label>Hours</label></div>
+            <div><strong>{{minutes}}</strong><label>Minutes</label></div>
+        </div>
+    </div>
+</ng-container>
+<ng-template #expiredMessage>
+    <!-- <div class="infoBoxfull declinedBoxfull">Contract Expired!!! Do you want to <a href="javascript:void(0);">apply
+            again?</a>
+    </div> -->
+    <div class="infoBoxfull declinedBoxfull" *ngIf="timeline_status != 5">Contract Expired!
+</div>
+</ng-template>
+</ng-container>

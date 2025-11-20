@@ -1,0 +1,192 @@
+<app-header></app-header>
+
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active">Home</a>
+                </li>
+                <li *ngIf="propertyDetails && propertyDetails.id"><a href="javascript:void(0);"
+                        (click)="commonSrvc.back()">{{propertyDetails.name}}</a></li>
+                <li>EOIs</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="section_full">
+        <div class="container">
+
+            <div class="projectinfo_top mb-4" *ngIf="propertyDetails && propertyDetails.id">
+                <div class="projectinfo_topLeft">
+                    <h4 class="pTitle">{{propertyDetails.name}}</h4>
+                    <div class="clearfix"></div>
+                    <div class="flexjustify d-flex align-items-center justify-content-between">
+                        <h6 class="pType" *ngIf="propertyDetails && propertyDetails.property_type">
+                            {{propertyDetails.property_type.name}}</h6>
+                    </div>
+                    <div class="pAddress mt-2">{{propertyDetails.address}}</div>
+
+                    <div class="pFeatures mt-4">
+                        <ul>
+                            <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1"><img
+                                    src="../assets/images/bed.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.bedroom ?
+                                    propertyDetails.property_feature.bedroom : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 2"><img
+                                    src="../assets/images/bed.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.rooms_cabin ?
+                                    propertyDetails.property_feature.rooms_cabin : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/bathroom.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.toilet ?
+                                    propertyDetails.property_feature.toilet
+                                    : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/car.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.car_space ?
+                                    propertyDetails.property_feature.car_space : 0}}</span></li>
+                            <li><img src="../assets/images/internal-icon.svg"
+                                    alt="icon" /><span>{{propertyDetails.internal_size | currency:'AUD':'':'1.0-0'}}
+                                    {{propertyDetails.property_internal_size_unit.name}}
+                                </span></li>
+                            <li><img src="../assets/images/area.svg"
+                                    alt="icon" /><span>{{propertyDetails.external_size | currency:'AUD':'':'1.0-0'}}
+                                    {{propertyDetails.property_external_size_unit.name}}
+                                </span></li>
+
+
+                            <li><span class="neworest">{{propertyDetails.new_or_established == 1 ? 'New' :
+                                    propertyDetails.new_or_established == 2 ? 'Existing' :
+                                    propertyDetails.new_or_established == 3 ?
+                                    'Off-Plan' : ''}}</span></li>
+                        </ul>
+                    </div>
+
+
+                </div>
+                <div class="projectinfo_topRight">
+                    <span class="projectPrice me-2" *ngIf="propertyDetails.fixed_price != ''">AU$
+                        {{propertyDetails.fixed_price | currency:'AUD':'':'1.0-0'}}</span>
+                    <span class="projectPrice me-2" *ngIf="propertyDetails.fixed_price == ''">AU$
+                        {{propertyDetails.min_price | currency:'AUD':'':'1.0-0'}} -
+                        {{propertyDetails.max_price | currency:'AUD':'':'1.0-0'}}</span>
+                    <div class="clearfix"></div>
+
+                </div>
+            </div>
+
+
+
+            <a href="javascript:void(0);" class="btn btn-primary-line" (click)="commonSrvc.back()"><img
+                    src="../assets/images/back.svg" alt="icn" />&nbsp; Back to Deal</a>
+
+
+
+            <div class="pt-4 d-block w-100">
+
+                <div class="listoAssignedPerson">
+                    <div class="table-overlay">
+                        <table class="table table-customs" border="0">
+                            <thead>
+                                <tr>
+
+                                    <th>Buyer</th>
+                                    <th>Initiated On</th>
+                                    <th>EOI Date</th>
+                                    <th>Price offered</th>
+                                    <th>Deposit</th>
+                                    <th>Settlement</th>
+                                    <th>Finance</th>
+                                    <th>EOI</th>
+                                    <th>Status</th>
+                                    <th class="text-start">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <ng-container *ngIf="eois && eois.length; else noEois;">
+                                    <tr class="eligible-contract" *ngFor="let eoi of eois; let i=index;">
+
+                                        <td>
+                                            <div class="userwithName">
+                                                <div class="uImg"><a href="javascript:void(0);"><img
+                                                            [src]="MEDIA_URL+USER_IMAGE_PATH+eoi.buyer_profile_image"
+                                                            alt="Agent" onerror="src='./assets/images/no-image.svg'"
+                                                            alt="user"></a></div>
+                                                <div class="uText">
+                                                    <span><a href="javascript:void(0);">{{eoi.buyer_name ?
+                                                            eoi.buyer_name :
+                                                            'Buyer'}} {{!eoi.buyer_name ? i+1: ''}}</a></span>
+                                                    <div class="emailvalue">{{eoi.buyer_email}}</div>
+                                                    <div class="callvalue">{{eoi.buyer_mobile_no}}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td data-title="Initiated On" class="spaceNowrap">
+                                            {{commonSrvc.getTransformedDate(eoi.initiated_on)}}</td>
+                                        <td data-title="EOI Date" class="spaceNowrap">
+                                            {{commonSrvc.getTransformedDate(eoi.initiated_on)}}</td>
+                                        <td data-title="Price offered" class="spaceNowrap">
+                                            <strong>{{eoi.price_offered?'$':''}}{{eoi.price_offered | currency:'AUD':'':'1.0-0'}}</strong>
+                                        </td>
+                                        <td data-title="Deposit" class="spaceNowrap"><strong
+                                                class="text-green">{{eoi.deposite?'$':''}}{{eoi.deposite | currency:'AUD':'':'1.0-0'}}</strong></td>
+                                        <td data-title="EOI Date" class="spaceNowrap">
+                                            {{commonSrvc.getTransformedDate(eoi.settlement_date)}}</td>
+                                        <td data-title="EOI Date" class="spaceNowrap">
+                                            {{eoi.finance_unconditional}}</td>
+                                        <td class="spaceNowrap"><a
+                                                *ngIf="eoi.envelope_id && eoi.contract_status == 'completed'"
+                                                [href]="MEDIA_BUCKET_DOCUSIGN+BUYER_EOI+eoi.envelope_id+'.pdf'"
+                                                class="viewLink"
+                                                (click)="handleFileNotFound($event,'eoi',eoi.envelope_id+'.pdf')"
+                                                target="_blank">View EOI</a></td>
+                                        <td class="spaceNowrap"><span class="status_of_deal"
+                                                [ngClass]="eoi.approved_by_seller == 1 ? 'approvedStatus' : eoi.approved_by_seller == 2 ? 'rejectedStatus':''">{{eoi.approved_by_seller
+                                                == 1 ? 'Eligible for Contract' : eoi.approved_by_seller == 2 ? 'Eligible
+                                                for Refund':''}}</span></td>
+                                        <td class="text-start">
+                                            <a href="javascript:void(0);"
+                                                *ngIf="eoi.contract_status == 'completed' && eoi.approved_by_seller == 0"
+                                                class="btn btn-primary btn-sm"
+                                                (click)="navigateToContract(eoi.buyer_id)">Accept & Proceed</a>
+                                            <a href="javascript:void(0);" *ngIf="eoi.approved_by_seller == 2"
+                                                class="btn btn-primary btn-sm">Request contact details from OAPG</a>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                                <ng-template #noEois>
+                                    <td colspan="10" *ngIf="totalItems == 0">
+                                        <div class="nodataFount mt-0 apply-finance-no-data">
+                                            No Result Found
+                                        </div>
+                                    </td>
+                                </ng-template>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+
+
+                <div class="pagination_box" *ngIf="totalItems>0">
+                    <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="record_per_page" [collectionSize]="totalItems" [(page)]="page"
+                        [directionLinks]="true" (pageChange)="loadPage($event)">
+                        <ng-template ngbPaginationPrevious>Prev</ng-template>
+                        <ng-template ngbPaginationNext>Next</ng-template>
+                    </ngb-pagination>
+                </div>
+            </div>
+
+
+
+
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

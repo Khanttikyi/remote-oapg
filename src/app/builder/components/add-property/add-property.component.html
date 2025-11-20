@@ -1,0 +1,759 @@
+<app-header></app-header>
+
+<div class="fullPage">
+  <div class="breadcrumbs">
+    <div class="container">
+      <span class="backtooldPage"><a href="javascript:void(0);" (click)="commonSrvc.back()">Back</a></span>
+      <ul>
+        <li><a [routerLink]="['/builder']">Home</a></li>
+        <li><a [routerLink]="['/builder/projects/'+' ']">Manage Projects</a></li>
+        <li *ngIf="projectService.project_name || project_name"><a [routerLink]="['/builder/view-project/'+project_id]">{{property_id == 0 ? projectService.project_name : project_name}}</a></li>
+        <!-- <li>{{property_id > 0 ? 'Update Property' : 'Add Property'}}</li> -->
+        <li>Property Form</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section_full greyBg footerGap setMinHeight property_tabs">
+    <div class="container">
+
+      <h1 class="page-title text-center">Property Form</h1>
+
+      <form [formGroup]="propertyForm">
+
+        <ul ngbNav #nav="ngbNav" class="nav-tabs" [(activeId)]="active" (navChange)="navChange($event)">
+          <li [ngbNavItem]="1">
+            <a ngbNavLink>Basic Information</a>
+            <ng-template ngbNavContent>
+              <div class="required-line w-100 mb-4 colorRed">* These fields are required</div>
+              <div class="white_full_section pb-1">
+                <h3>Property profile</h3>
+                <div class="row">
+                  <div class="col-lg-8">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Name <span class="colorRed">*</span></label>
+                      <input type="text" class="form-control" placeholder="Property name" formControlName="name" />
+                      <div class="invalid-feedback"
+                        *ngIf="(f['name'].hasError('required') || f['name'].hasError('whitespace')) && ( f['name'].touched || submitted)">
+                        Please enter name &nbsp;
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="f['name'].hasError('maxlength') && ( f['name'].touched || submitted)">
+                        Name should not be greater than 150 &nbsp;
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-4" *ngIf="propertyMasterData && propertyMasterData.propertyTypeMaster">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Type <span class="colorRed">*</span></label>
+                      <select class="form-control form-select" formControlName="type">
+                        <option *ngFor="let type of propertyMasterData.propertyTypeMaster" [value]="type.id">
+                          {{type.name}}</option>
+                      </select>
+                      <div class="invalid-feedback"
+                        *ngIf="(f['type'].hasError('required')) && ( f['type'].touched || submitted)">
+                        Please select type &nbsp;
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Price <span class="colorRed">*</span></label>
+                      <select class="form-control form-select" formControlName="price_type">
+                        <option value="1">Fixed Price</option>
+                        <option value="2">Price Range</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                    <div class="form-group mb-4" *ngIf="f['price_type'].value == 1">
+                      <label class="form-label d-none d-lg-block">&nbsp;</label>
+                      <div class="priceinp"><span>AU$</span><input type="text" class="form-control"
+                          formControlName="fixed_price" mask="separator.2" thousandSeparator=","></div>
+                      <div class="invalid-feedback"
+                        *ngIf="(f['fixed_price'].hasError('required'))&& ( f['fixed_price'].touched || submitted)">
+                        Please enter price &nbsp;
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="(f['fixed_price'].hasError('pattern'))&& ( f['fixed_price'].touched || submitted)">
+                        Accept only numbers 8 digits before decimal and 2 digits after decimal &nbsp;
+                      </div>
+                    </div>
+
+
+                    <div class="row" *ngIf="f['price_type'].value == 2">
+                      <div class="col-md-6">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Min</label>
+                          <div class="priceinp"><span>AU$</span><input type="text" class="form-control"
+                              formControlName="min_price" mask="separator.2" thousandSeparator=","></div>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['min_price'].hasError('required'))&& ( f['min_price'].touched || submitted)">
+                            Please enter min price &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['min_price'].hasError('pattern'))&& ( f['min_price'].touched || submitted)">
+                            Accept non-zero numbers 8 digits before decimal and 2 digits after decimal &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="f['min_price'].hasError('min_greater') && ( f['min_price'].touched || submitted)">
+                            Min price should not be greater than max price &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Max</label>
+                          <div class="priceinp"><span>AU$</span><input type="text" class="form-control"
+                              formControlName="max_price" mask="separator.2" thousandSeparator=","></div>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['max_price'].hasError('required'))&& ( f['max_price'].touched || submitted)">
+                            Please enter max price &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['max_price'].hasError('pattern'))&& ( f['max_price'].touched || submitted)">
+                            Accept non-zero numbers 8 digits before decimal and 2 digits after decimal &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="f['max_price'].hasError('max_leasser') && ( f['max_price'].touched || submitted)">
+                            Max price should not be less than min price &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+
+                  <div class="col-lg-4">
+                    <div class="form-group mb-4">
+                      <label class="form-label">New or established property <span class="colorRed">*</span></label>
+                      <select class="form-control form-select" formControlName="new_or_established">
+                        <option value="">Select new or established property</option>
+                        <option value="1">New</option>
+                        <option value="2">Existing</option>
+                        <option value="3">Off-Plan</option>
+                      </select>
+                      <div class="invalid-feedback"
+                        *ngIf="(f['new_or_established'].hasError('required'))&& ( f['new_or_established'].touched || submitted)">
+                        Please select new or established property &nbsp;
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-12">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Description <span class="colorRed">*</span></label>
+                      <textarea class="form-control" placeholder="Enter description upto 1000 character"
+                        formControlName="description"></textarea>
+                      <div class="invalid-feedback"
+                        *ngIf="(f['description'].hasError('required') || f['description'].hasError('whitespace'))&& ( f['description'].touched || submitted)">
+                        Please enter description &nbsp;
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="f['description'].hasError('maxlength') && ( f['description'].touched || submitted)">
+                        Description should not be greater than 5000 &nbsp;
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="white_full_section pb-1">
+                <h3>Size</h3>
+                <div class="row">
+
+                  <div class="col-lg-6">
+                    <div class="row">
+                      <div class="col">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Internal size <span class="colorRed">*</span></label>
+                          <input type="text" class="form-control" placeholder="Internal size"
+                            formControlName="internal_size" mask="separator.2" thousandSeparator=","/>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['internal_size'].hasError('required'))&& ( f['internal_size'].touched || submitted)">
+                            Please enter internal size &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['internal_size'].hasError('pattern'))&& ( f['internal_size'].touched || submitted)">
+                            Accept non-zero numbers 6 digits before decimal and 2 digits after decimal &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col" *ngIf="propertyMasterData && propertyMasterData.propertySizeUnitMaster">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Size <span class="colorRed">*</span></label>
+                          <select class="form-control form-select max-150px" formControlName="internal_size_unit">
+                            <option *ngFor="let internalSize of propertyMasterData?.propertySizeUnitMaster"
+                              [value]="internalSize.id">{{internalSize.name}}</option>
+                          </select>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['internal_size_unit'].hasError('required'))&& ( f['internal_size_unit'].touched || submitted)">
+                            Please select size &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="row">
+                      <div class="col">
+                        <div class="form-group mb-4">
+                          <label class="form-label">External size <span class="colorRed">*</span></label>
+                          <input type="text" class="form-control" placeholder="External size"
+                            formControlName="external_size" mask="separator.2" thousandSeparator=","/>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['external_size'].hasError('required'))&& ( f['external_size'].touched || submitted)">
+                            Please enter external size &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['external_size'].hasError('pattern'))&& ( f['external_size'].touched || submitted)">
+                            Accept non-zero numbers 6 digits before decimal and 2 digits after decimal &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col" *ngIf="propertyMasterData && propertyMasterData.propertySizeUnitMaster">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Size <span class="colorRed">*</span></label>
+                          <select class="form-control form-select max-150px" formControlName="external_size_unit">
+                            <option *ngFor="let externalSize of propertyMasterData?.propertySizeUnitMaster"
+                              [value]="externalSize.id">{{externalSize.name}}</option>
+                          </select>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['external_size_unit'].hasError('required'))&& ( f['external_size_unit'].touched || submitted)">
+                            Please select size &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="white_full_section pb-1">
+                <h3>Property features</h3>
+                <div class="row featuresadd" formGroupName="property_feature">
+                  <div class="col" *ngIf="f['property_category'].value == 2">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Rooms / Cabins</label>
+                      <div class="numbersCount">
+                        <span class="minus" (click)="decrease('rooms_cabin')">-</span>
+                        <input type="text" class="form-control" formControlName="rooms_cabin" />
+                        <span class="plus" (click)="increase('rooms_cabin')">+</span>
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="(featureForm['rooms_cabin'].hasError('pattern'))&& ( featureForm['rooms_cabin'].touched || submitted)">
+                        Accept only numbers upto 2 digits &nbsp;
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col" *ngIf="f['property_category'].value != 2">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Bedrooms</label>
+                      <div class="numbersCount">
+                        <span class="minus" (click)="decrease('bedroom')">-</span>
+                        <input type="text" class="form-control" formControlName="bedroom" />
+                        <span class="plus" (click)="increase('bedroom')">+</span>
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="(featureForm['bedroom'].hasError('pattern'))&& ( featureForm['bedroom'].touched || submitted)">
+                        Accept only numbers upto 2 digits &nbsp;
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col" *ngIf="f['property_category'].value != 2">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Bathrooms</label>
+                      <div class="numbersCount">
+                        <span class="minus" (click)="decrease('bathroom')">-</span>
+                        <input type="text" class="form-control" formControlName="bathroom" />
+                        <span class="plus" (click)="increase('bathroom')">+</span>
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="(featureForm['bathroom'].hasError('pattern'))&& ( featureForm['bathroom'].touched || submitted)">
+                        Accept only numbers upto 2 digits &nbsp;
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Car Space</label>
+                      <div class="numbersCount">
+                        <span class="minus" (click)="decrease('car_space')">-</span>
+                        <input type="text" class="form-control" formControlName="car_space" />
+                        <span class="plus" (click)="increase('car_space')">+</span>
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="(featureForm['car_space'].hasError('pattern'))&& ( featureForm['car_space'].touched || submitted)">
+                        Accept only numbers upto 2 digits &nbsp;
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Toilets</label>
+                      <div class="numbersCount">
+                        <span class="minus" (click)="decrease('toilet')">-</span>
+                        <input type="text" class="form-control" formControlName="toilet" />
+                        <span class="plus" (click)="increase('toilet')">+</span>
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="(featureForm['toilet'].hasError('pattern'))&& ( featureForm['toilet'].touched || submitted)">
+                        Accept only numbers upto 2 digits &nbsp;
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col" *ngIf="f['property_category'].value != 2">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Living areas</label>
+                      <div class="numbersCount">
+                        <span class="minus" (click)="decrease('living_area')">-</span>
+                        <input type="text" class="form-control" formControlName="living_area" />
+                        <span class="plus" (click)="increase('living_area')">+</span>
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="(featureForm['living_area'].hasError('pattern'))&& ( featureForm['living_area'].touched || submitted)">
+                        Accept only numbers upto 2 digits &nbsp;
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="row">
+                  <div class="col-xl-3 col-lg-4 col-md-6"
+                    *ngFor="let features of propertyMasterData?.property_feature_other?.featureAttr; let i=index;">
+                    <div class="checkbox mb-3">
+                      <input type="checkbox" [id]="features.id+'_'+features.name" [checked]="features.checked"
+                        [value]="features.id" (change)="changePropertyFeature($event, i)">
+                      <label [for]="features.id+'_'+features.name">{{features.name}}</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="white_full_section pb-1" *ngIf="propertyMasterData && propertyMasterData.climate_control_energy && propertyMasterData.climate_control_energy.featureAttr">
+                <h3>Climate control & energy</h3>
+                <label class="form-label">Climate control & energy</label>
+                <div class="selectpicker_custom mb-3">
+                  <ng-multiselect-dropdown class="form-control form-select" [placeholder]="'Select climate control & energy'"
+                    [settings]="dropdownSettings" [ngModelOptions]="{ standalone: true }"
+                    [(ngModel)]="selectedClimateControls"
+                    [data]="propertyMasterData?.climate_control_energy?.featureAttr">
+                  </ng-multiselect-dropdown>
+                </div>
+              </div>
+              <div class="white_full_section pb-1" *ngIf="propertyMasterData && propertyMasterData.outdoor_feature && propertyMasterData.outdoor_feature.featureAttr">
+                <h3>Outdoor features</h3>
+                <label class="form-label">Select outdoor features</label>
+                <div class="selectpicker_custom mb-3">
+                  <ng-multiselect-dropdown class="form-control form-select" [placeholder]="'Select Outdoor features'"
+                    [settings]="dropdownSettings" [ngModelOptions]="{ standalone: true }"
+                    [(ngModel)]="selectedOutdoorFeatures" [data]="propertyMasterData?.outdoor_feature?.featureAttr">
+                  </ng-multiselect-dropdown>
+                </div>
+              </div>
+              <div class="white_full_section pb-1" *ngIf="propertyMasterData && propertyMasterData.indoor_feature && propertyMasterData.indoor_feature.featureAttr">
+                <h3>Indoor features</h3>
+                <label class="form-label">Select indoor features</label>
+                <div class="selectpicker_custom mb-3">
+                  <ng-multiselect-dropdown class="form-control form-select" [ngModelOptions]="{ standalone: true }"
+                    [placeholder]="'Select Indoor features'" [settings]="dropdownSettings"
+                    [(ngModel)]="selectedIndoorFeatures" [data]="propertyMasterData?.indoor_feature?.featureAttr">
+                  </ng-multiselect-dropdown>
+                </div>
+              </div>
+              <div class="white_full_section pb-1" *ngIf="f['property_category'].value == 2">
+                <h3>Tenure type</h3>
+                <div class="row" *ngIf="propertyMasterData && propertyMasterData.propertyTenureMaster">
+                  <div class="col-xl-3 col-lg-4 col-md-6" *ngFor="let tenure of propertyMasterData.propertyTenureMaster; let i=index;">
+                    <div class="radio mb-3">
+                      <input type="radio" [value]="tenure.id" [id]="tenure.id+'_'+tenure.name" formControlName="tenure_type">
+                      <label [for]="tenure.id+'_'+tenure.name">{{tenure.name}}</label>
+                    </div>
+                  </div>
+                  <!-- <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="radio mb-3">
+                      <input type="radio" id="vacant" formControlName="tenure_type">
+                      <label for="vacant">Vacant Possession</label>
+                    </div>
+                  </div>
+                  <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="radio mb-3">
+                      <input type="radio" id="tenanted" formControlName="tenure_type">
+                      <label for="tenanted">Tenanted Investment</label>
+                    </div>
+                  </div> -->
+                </div>
+              </div>
+              <div class="white_full_section pb-1" *ngIf="f['property_category'].value == 2">
+                <h3>NABERS energy raiting</h3>
+                <label class="form-label">Select NABERS energy raiting</label>
+                <div class="col-lg-4" *ngIf="propertyMasterData && propertyMasterData.propertyNabersRatingMaster">
+                  <div class="form-group mb-4">
+                    <select class="form-control form-select" formControlName="nabers_energy_rating">
+                      <option *ngFor="let nab_rating of propertyMasterData.propertyNabersRatingMaster" [value]="nab_rating.id">{{nab_rating.ratings}}</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="white_full_section pb-1">
+                <h3>Location</h3>
+                <div class="row">
+                  <div class="col-lg-6">
+                    <div class="row">
+                      <div class="col-lg-12">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Search Google Location </label>
+                          <div class="locationfield">
+                            <span><img src="../assets/images/location-icon.svg" alt="icon" /></span>
+                            <input ngx-google-places-autocomplete [options]="options"
+                              (onAddressChange)="handleAddressChange($event)" class="form-control"
+                              placeholder="Enter a location" formControlName="address">
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <div class="col-lg-12">
+                        <div class="googlemap mb-4">
+                          <agm-map [latitude]="lat" [longitude]="lng" [usePanning]="true" [zoom]="zoom" [restriction]="countryRestriction">
+                            <agm-marker [latitude]="f['lat'].value" [longitude]="f['long'].value" [markerDraggable]="true"
+                              (dragEnd)="markerDragEnd($event)"></agm-marker>
+                          </agm-map>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Latitude<span class="colorRed">*</span></label>
+                          <input type="text" class="form-control" placeholder="" formControlName="lat" readonly>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['lat'].hasError('required') || f['lat'].hasError('whitespace')) && ( f['lat'].touched || submitted)">
+                            Please enter latitude &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Longitude<span class="colorRed">*</span></label>
+                          <input type="text" class="form-control" placeholder="" formControlName="long" readonly>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['long'].hasError('required') || f['long'].hasError('whitespace')) && ( f['long'].touched || submitted)">
+                            Please enter longitude &nbsp;
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+
+                    <div class="row">
+                      <div class="col-lg-6">
+                        <div class="form-group mb-4">
+                          <label class="form-label">City <span class="colorRed">*</span></label>
+                          <input type="text" class="form-control" placeholder="City" formControlName="city">
+                          <div class="invalid-feedback"
+                            *ngIf="(f['city'].hasError('required') || f['city'].hasError('whitespace')) && ( f['city'].touched || submitted)">
+                            Please enter city &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="f['city'].hasError('maxlength') && ( f['city'].touched || submitted)">
+                            City should not be greater than 50 &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="form-group mb-4">
+                          <label class="form-label">State <span class="colorRed">*</span></label>
+                          <input type="text" class="form-control" placeholder="State" formControlName="state">
+                          <div class="invalid-feedback"
+                            *ngIf="(f['state'].hasError('required') || f['state'].hasError('whitespace')) && ( f['state'].touched || submitted)">
+                            Please enter state &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="f['state'].hasError('maxlength') && ( f['state'].touched || submitted)">
+                            State should not be greater than 50 &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Post Code <span class="colorRed">*</span></label>
+                          <input type="text" class="form-control" placeholder="Post Code" formControlName="post_code">
+                          <div class="invalid-feedback"
+                            *ngIf="(f['post_code'].hasError('required') || f['post_code'].hasError('whitespace')) && ( f['post_code'].touched || submitted)">
+                            Please enter post code &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="(f['post_code'].hasError('pattern') || f['post_code'].hasError('whitespace')) && ( f['post_code'].touched || submitted)">
+                            Post code allow max 8 and minimum 4 characters and must have atleast 1 number &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Country <span class="colorRed">*</span></label>
+                          <input type="text" class="form-control" placeholder="Country" formControlName="country">
+                          <div class="invalid-feedback"
+                            *ngIf="(f['country'].hasError('required') || f['country'].hasError('whitespace')) && ( f['country'].touched || submitted)">
+                            Please enter country &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="f['country'].hasError('maxlength') && ( f['country'].touched || submitted)">
+                            Country should not be greater than 50 &nbsp;
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-12">
+                        <div class="form-group mb-4">
+                          <label class="form-label">Address<span class="colorRed">*</span></label>
+                          <input type="text" class="form-control" placeholder="Enter address" formControlName="address">
+                          <div class="invalid-feedback"
+                            *ngIf="(f['address'].hasError('required') || f['address'].hasError('whitespace')) && ( f['address'].touched || submitted)">
+                            Please enter address &nbsp;
+                          </div>
+                          <div class="invalid-feedback"
+                            *ngIf="f['address'].hasError('maxlength') && ( f['address'].touched || submitted)">
+                            Address should not be greater than 250 &nbsp;
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </ng-template>
+          </li>
+
+          <li [ngbNavItem]="2" [disabled]="property_id == 0">
+            <a ngbNavLink>Gallery</a>
+            <ng-template ngbNavContent>
+              <!-- <div class="required-line w-100 mb-4 colorRed">* These fields are required</div> -->
+              <div class="white_full_section pb-1">
+                <h3>Gallery</h3>
+                <div class="form-group mb-4">
+                  <label class="form-label">Choose property photos</label>
+                  <div class="project-logo-banner" appFileUploadTrigger
+                    [fileUploadComponentRef]="propertyPhotosUploadComponent">
+                    <div class="attachmentfile">
+                    <input class="form-control" placeholder="Select property photos upto 20" role="button"  />
+                    </div>
+                    <app-file-upload #propertyPhotosUploadComponent [config]="propertyImageConfig"
+                      (fileChange)="setSelectedPropertyPhoto($event)"></app-file-upload>
+                  </div>
+                  <span class="filetypesSelect">Please select only png, jpg, gif files.</span>
+                  <ng-container *ngIf="selectedPropertyPhotosSrc && selectedPropertyPhotosSrc.length">
+                    <div *ngFor="let selected_image of selectedPropertyPhotosSrc; let i=index;" class="choosedFile">
+                      <img [src]="(selected_image | safeUrlPipe)" onerror="src='./assets/images/no-image.svg'"
+                        alt="banner" />
+                      <span class="closeThiss" (click)="closeSelectedOldImage(i)"></span>
+                    </div>
+                  </ng-container>
+                  <ng-container *ngIf="selectedNewPropertyPhotosSrc && selectedNewPropertyPhotosSrc.length">
+                    <div *ngFor="let selected_image of selectedNewPropertyPhotosSrc; let i=index;" class="choosedFile">
+                      <img [src]="(selected_image | safeUrlPipe)" onerror="src='./assets/images/no-image.svg'"
+                        alt="banner" />
+                      <span class="closeThiss" (click)="closeSelectedNewImage(i)"></span>
+                    </div>
+                  </ng-container>
+
+                  <!-- <div class="selected_images">
+                    <ul>
+                      <li class="primaryImage"><img src="../assets/images/pd_1.jpg" alt="image" /><span
+                          class="closeThiss"></span></li>
+                      <li><img src="../assets/images/pd_2.jpg" alt="image" /><span class="closeThiss"></span></li>
+                      <li><img src="../assets/images/pd_3.jpg" alt="image" /><span class="closeThiss"></span></li>
+                      <li><img src="../assets/images/pd_4.jpg" alt="image" /><span class="closeThiss"></span></li>
+                    </ul>
+                  </div> -->
+                </div>
+              </div>
+            </ng-template>
+          </li>
+          <li [ngbNavItem]="3" [disabled]="property_id == 0">
+            <a ngbNavLink>Floor plans & Tours</a>
+            <ng-template ngbNavContent>
+              <!-- <div class="required-line w-100 mb-4 colorRed">* These fields are required</div> -->
+              <form [formGroup]="floorPlanForm">
+                <div class="white_full_section pb-1">
+                  <h3>Floor plans & Tours</h3>
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="form-group mb-4">
+                        <label class="form-label">Tours video</label>
+                        <div class="project-logo-banner">
+                          <div class="attachmentfile">
+                          <input readonly class="form-control" placeholder="Select tours video"
+                            formControlName="fp_tour_video" appVideoFileUploadTrigger
+                            [fileUploadComponentRef]="toursVideoUploadComponent" role="button">
+                          </div>
+                        </div>
+                        <app-video-file-upload #toursVideoUploadComponent [config]="propertyVideoConfig"
+                          (fileChange)="setSelectedToursVideo($event)">
+                        </app-video-file-upload>
+                        <div class="choosedFile">
+                          <video #video *ngIf="toursVideoUrl" width="320" height="240" controls
+                            [attr.src]="toursVideoUrl">
+                          </video>
+                          <span *ngIf="toursVideoUrl" class="closeThiss" (click)="closeToursVideo()"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                      <div class="form-group mb-4">
+                        <label class="form-label">Floor plan</label>
+                        <div class="project-logo-banner" appFileUploadTrigger
+                          [fileUploadComponentRef]="floorPlanUploadComponent">
+                          <div class="attachmentfile">
+                          <input class="form-control" formControlName="fp_floor_plan" placeholder="Select floor plan" role="button"
+                             />
+                            </div>
+                          <app-file-upload #floorPlanUploadComponent [config]="propertyImageConfig"
+                            (fileChange)="setSelectedFloorPlan($event)"></app-file-upload>
+                        </div>
+                        <div *ngIf="selectedFloorPlanSrc" class="choosedFile">
+                          <img [src]="(selectedFloorPlanSrc | safeUrlPipe)" onerror="src='./assets/images/no-image.svg'"
+                            alt="banner" />
+                          <span class="closeThiss" (click)="closeFloorPlan()"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                      <div class="form-group mb-4">
+                        <label class="form-label">3D Tour</label>
+                        <div class="project-logo-banner">
+                          <div class="attachmentfile">
+                          <input readonly placeholder="Select 3D tour" class="form-control" formControlName="fp_3d_tour"
+                            appVideoFileUploadTrigger [fileUploadComponentRef]="threedVideoUploadComponent" role="button">
+                            </div>
+                        </div>
+                        <app-video-file-upload #threedVideoUploadComponent [config]="propertyVideoConfig"
+                          (fileChange)="setSelected3DToursVideo($event)">
+                        </app-video-file-upload>
+                        <div class="choosedFile">
+                          <video #video3d *ngIf="threeDtoursVideoUrl" width="320" height="240" controls
+                            [attr.src]="threeDtoursVideoUrl">
+                          </video>
+                          <span *ngIf="threeDtoursVideoUrl" class="closeThiss" (click)="close3DToursVideo()"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                      <div class="form-group mb-4">
+                        <label class="form-label">External Link</label>
+                        <input type="text" class="form-control" placeholder="Enter URL"
+                          formControlName="fp_external_link">
+                        <div class="invalid-feedback"
+                          *ngIf="(floorPlan['fp_external_link'].hasError('pattern'))&& ( floorPlan['fp_external_link'].touched || submitted)">
+                          Invalid link, link must be start with http or https &nbsp;
+                        </div>
+                        <div class="invalid-feedback"
+                          *ngIf="floorPlan['fp_external_link'].hasError('maxlength') && ( floorPlan['fp_external_link'].touched || submitted)">
+                          External link should not be greater than 1000 &nbsp;
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </form>
+            </ng-template>
+          </li>
+          <li [ngbNavItem]="4" [disabled]="property_id == 0">
+            <a ngbNavLink>Documents</a>
+            <ng-template ngbNavContent>
+              <!-- <div class="required-line w-100 mb-4 colorRed">* These fields are required</div> -->
+              <div class="white_full_section pb-1">
+                <h3>Property documents</h3>
+                <div class="row">
+                  <div class="col-lg-5">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Select document</label>
+                      <select class="form-select form-control" [(ngModel)]="docId" aria-placeholder="select document"
+                        [ngModelOptions]="{ standalone: true }">
+                        <option *ngFor="let doc of propertyMasterData?.propertyDocumentMaster" [value]="doc.id">
+                          {{doc.name}}</option>
+                      </select>
+                      <div class="invalid-feedback"
+                      *ngIf="docId == '' && docsubmitted">
+                      Please select document &nbsp;
+                    </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-5">
+                    <div class="form-group mb-4">
+                      <label class="form-label">Choose file</label>
+                      <div class="project-logo-banner" appFileUploadTrigger
+                        [fileUploadComponentRef]="propertyDocsUploadComponent">
+                        <div class="attachmentfile">
+                        <input class="form-control" placeholder="Select document" [(ngModel)]="selectedDocValue"
+                          [ngModelOptions]="{ standalone: true }" role="button"  />
+                          </div>
+                        <app-file-upload #propertyDocsUploadComponent [config]="propertyDocConfig"
+                          (fileChange)="setSelectedPropertyDoc($event)"></app-file-upload>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-2">
+                    <button class="btn btn-primary btn-green mt-0 mb-lg-0 mb-4 mt-lg-4" (click)="addDoc()">Add</button>
+                  </div>
+
+
+                  <div class="col-lg-12">
+                    <div class="uploadedDocuments">
+                      <div class="row">
+                        <ng-container *ngIf="selectedPropertyDocsSrc && selectedPropertyDocsSrc.length">
+                          <div class="col-lg-5 mb-4" *ngFor="let doc of selectedPropertyDocsSrc; let i=index;">
+                            <div class="uploadeddoc_list">
+                              <strong>{{doc.document_type_name}}</strong>
+                              <label>{{doc.name}}</label><span class="closeDoc" (click)="closeSelectedOldDoc(i)"></span>
+                            </div>
+                          </div>
+                        </ng-container>
+                        <ng-container *ngIf="selectedNewPropertyDocsSrc && selectedNewPropertyDocsSrc.length">
+                          <div class="col-lg-5 mb-4" *ngFor="let doc of selectedNewPropertyDocsSrc; let i=index;">
+                            <div class="uploadeddoc_list">
+                              <strong>{{doc.document_type_name}}</strong>
+                              <label>{{doc.name}}</label><span class="closeDoc" (click)="closeSelectedNewDoc(i)"></span>
+                            </div>
+                          </div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </ng-template>
+          </li>
+        </ul>
+        <div [ngbNavOutlet]="nav"></div>
+        <div class="d-block mt-5 text-end">
+          <button type="reset" class="btn btn-default" (click)="clearForm()">Clear</button>
+          <button type="button" class="btn btn-back" *ngIf="active > 1" (click)="backToPrevNav()">Back</button>
+          <button class="btn btn-primary" (click)="saveProperty()">{{active != 4 ? 'Submit & Continue' : 'Submit'}}</button>
+        </div>
+
+      </form>
+
+
+
+    </div>
+  </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

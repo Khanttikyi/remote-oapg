@@ -1,0 +1,25 @@
+<app-landing-header [headerClass]="'homepage'"></app-landing-header>
+
+<div class="fullPage vFlex">
+  <div class="container">
+    <div class="setPassword commonBox">
+      <h1 class="page-title mb-5 text-center">Set your PIN here</h1>
+      <form [formGroup]="pinForm" #pinFormRef="ngForm">
+        <div class="pin_inputs">
+          <ngx-otp-input type="tel" pattern="[0-9]*" autocorrect="off" autocapitalize="off" [config]="otpInputConfig"
+            (otpChange)="handePinChange($event)" (fill)="handleFillEvent($event)" (keydown.enter)="setPin()"></ngx-otp-input>
+        </div>
+        <div class="invalid-feedback pin_inputs mt-2" *ngIf="valid">
+          Please enter 4 digits PIN &nbsp;
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-4" (click)="setPin()">Set Your PIN</button>
+      </form>
+
+      <div class="already_link mt-5">Already have an account? <a [routerLink]="['/auth']"
+          routerLinkActive="active">Login</a></div>
+    </div>
+  </div>
+
+</div>
+
+<app-landing-footer></app-landing-footer>

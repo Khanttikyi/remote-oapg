@@ -1,0 +1,99 @@
+
+<div class="modal-header">
+  <h5 class="modal-title" id="exampleModalLabel">Add Your Lawyer</h5>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="dismiss()"></button>
+</div>
+<div class="modal-body">
+
+  <div class="steps_menus tab-panePositionRelative mt-0 myagentstab">
+    <ul ngbNav #nav="ngbNav" class="nav-tabs" [(activeId)]="active" (navChange)="navChange($event)">
+      <li class="nav-item" [ngbNavItem]="1">
+        <a ngbNavLink>Search Your Lawyer</a>
+        <ng-template ngbNavContent>
+          <div class="searchfilter" *ngIf="totalItems > 0 || (totalItems == 0 && fromFilter == 1)">
+            <span class="searchfilterbtn"><img src="../assets/images/search.svg" alt="search"></span>
+            <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+              (keyup.enter)="searchByText()">
+          </div>
+          <div class="assignTothisUser_overlay" [ngClass]="!lawyers.length ? 'border-top-0' : ''" infiniteScroll
+            [infiniteScrollDistance]="2" [infiniteScrollThrottle]="50" [scrollWindow]="false" (scrolled)="onScroll()">
+            <ng-container *ngIf="lawyers && lawyers.length; else noLawyers">
+              <div class="assignTothisUser" *ngFor="let lawyer of lawyers; let i=index;">
+                <div class="assignLeftp">
+                  <div class="assigned_user border-0">
+                    <div class="assigned_user_img">
+                      <a href="javascript:void(0);"><img [src]="MEDIA_URL+USER_IMAGE_PATH+lawyer.profile_image"
+                          onerror="src='./assets/images/no-image.svg'" alt="image"></a>
+                    </div>
+                    <div class="assigned_user_info">
+                      <strong><a href="javascript:void(0);">{{lawyer.company_name}}
+                          <!-- {{lawyer.last_name}} -->
+                        </a></strong>
+                      <div *ngIf="lawyer.is_review_rating_hide" class="ratingvalues">{{lawyer.rating}} <span>({{lawyer.review_count}} reviews)</span></div>
+                      <div class="emailvalue">{{lawyer.email}}</div>
+                      <div class="callvalue">{{lawyer.mobile_no}}</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="assignRightp">
+                  <a href="javascript:void(0);" class="btn btn-primary-line btn-sm" (click)="sendRequestToLawyer({email:lawyer.email, name:lawyer.first_name + ' ' + lawyer.last_name, phone:lawyer.mobile_no}, true)">Add</a>
+                </div>
+              </div>
+            </ng-container>
+            <ng-template #noLawyers>
+              <div class="col-md-12 pt-0 pb-4">
+                <div class="nodataFount mt-0">
+                  No Result Found
+                </div>
+              </div>
+            </ng-template>
+          </div>
+        </ng-template>
+      </li>
+      <li class="nav-item" [ngbNavItem]="2">
+        <a ngbNavLink>Invite New Lawyer</a>
+        <ng-template ngbNavContent>
+          <form [formGroup]="inviteLawyerForm">
+            <div class="form-group mb-4">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" placeholder="Enter name" formControlName="name">
+              <div class="invalid-feedback"
+                *ngIf="(f['name'].hasError('required') ||  f['name'].hasError('whitespace'))&& ( f['name'].touched || submitted)">
+                Please enter name &nbsp;
+              </div>
+              <div class="invalid-feedback"
+                *ngIf="f['name'].hasError('maxlength') && ( f['name'].touched || submitted)">
+                Name should not be greater than 20 &nbsp;
+              </div>
+            </div>
+
+            <div class="radio mb-3">
+              <input type="radio" name="chooseOption" id="emailOption" checked="">
+              <label for="emailOption">Email address</label>
+            </div>
+            <div class="radio mb-3">
+              <input type="radio" name="chooseOption" id="phoneOption" disabled>
+              <label for="phoneOption">Phone number</label>
+            </div>
+
+            <div class="form-group mb-3">
+              <input type="text" class="form-control" placeholder="Email address" formControlName="email">
+              <div class="invalid-feedback"
+                *ngIf="f['email'].hasError('required') && ( f['email'].touched || submitted)">
+                Please enter email &nbsp;
+              </div>
+              <div class="invalid-feedback"
+                *ngIf="f['email'].hasError('pattern') && ( f['email'].touched || submitted)">
+                Please enter valid email &nbsp;
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mb-3" (click)="inviteLawyer()">Invite</button>
+          </form>
+        </ng-template>
+      </li>
+    </ul>
+    <div [ngbNavOutlet]="nav"></div>
+  </div>
+
+
+</div>

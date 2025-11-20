@@ -1,0 +1,341 @@
+<app-header *ngIf="loginUserDetails"></app-header>
+<app-landing-header *ngIf="!loginUserDetails"></app-landing-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active">Home</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section_full">
+        <div class="container">
+            <div class="profileBox" *ngIf="agentProfileData && agentProfileData.first_name">
+                <div class="prfLeft">
+                    <div class="profileBimg">
+                        <img [src]="MEDIA_URL+USER_IMAGE_PATH+agentProfileData.profile_image"
+                            onerror="src='./assets/images/no-image.svg'" alt="me" />
+                    </div>
+                    <div class="profileBleft">
+                        <h2>{{agentProfileData.first_name}} {{agentProfileData.last_name}}</h2>
+                        <h6 class="user_designation mt-0"
+                            *ngIf="agentProfileData.designation && agentProfileData.designation != ''">
+                            {{agentProfileData.designation}}</h6>
+                        <div class="exp_review mt-2 mb-3 d-block w-100"
+                            *ngIf="agentProfileData.experience && agentProfileData.experience != ''">
+                            <span class="me-3">{{agentProfileData.experience}} years experience</span>
+                            <div *ngIf="agentProfileData.is_review_rating_hide" class="ratingvalues"
+                                (click)="navigateToReviewRating()"> {{agentProfileData.rating}}
+                                <span>({{agentProfileData.review_count}} reviews)</span></div>
+                        </div>
+                        <div class="meInfos mt-2">
+                            <div class="d-block w-100 lefticon seprateinfo"><img src="../assets/images/company.svg"
+                                    alt="icon" />{{agentProfileData.company_name ? agentProfileData.company_name :
+                                'NA'}} &nbsp;<div class="ifAbnVerified"
+                                    *ngIf="agentProfileData && agentProfileData.abn_no && agentProfileData.abn_no != ''">
+                                    Verified</div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="tags_list mt-4">
+                <ul>
+                  <li>Great communicator (7)</li>
+                  <li>Genuine (7)</li>
+                  <li>Got a great price (7)</li>
+
+                </ul>
+              </div> -->
+                    </div>
+                </div>
+
+                <div class="profileBright" id="assign-property">
+                    <div class="d-block w-100 text-end">
+                        <!-- <a href="javascript:void(0);" class="btn btn-primary btn-sm"
+                            (click)="assignProperty(agentProfileData.id)">Assign Property</a> -->
+
+                        <div class="infopBtns mt-4">
+                            <!-- <a href="javascript:void(0);"><img src="../assets/images/email-sm-icon.svg"
+                                    alt="icon"><span>Enquire</span></a>
+                            <a href="javascript:void(0);" (click)="callAgent()"><img src="../assets/images/call-sm-icon.svg"
+                                    alt="icon"><span>Call</span></a>
+                            <a href="javascript:void(0);"><img src="../assets/images/website-icon.svg"
+                                    alt="icon"><span>Website</span></a> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- <div class="quickSummary" *ngIf="agentProfileData && agentProfileData.first_name">
+          <h3 class="section-title">Quick Summary</h3>
+          <ul>
+            <li><strong>{{agentProfileData.propertySoldCount}}</strong><span>Properties sold</span></li>
+            <li><strong>{{agentProfileData.leadsCount}}</strong><span>Total Enquiries</span></li>
+            <li><strong>{{agentProfileData.eoisCount}}</strong><span>Total EOIs</span></li>
+          </ul>
+        </div> -->
+
+            <div class="border_section_box aboutdetailtext mt-4"
+                *ngIf="agentProfileData && agentProfileData.role_id == 2">
+                <h2 class="section-title mb-3">About {{agentProfileData.first_name}}</h2>
+                <p>{{agentProfileData.about}}</p>
+            </div>
+
+
+            <!-- <h2 class="section-title">Assigned Properties</h2> -->
+
+
+            <div class="steps_menus tab-panePositionRelative mt-0"
+                *ngIf="agentProfileData && agentProfileData.role_id == 2">
+                <div class="propertyTypeby mb-5">
+                    <div class="radio_p">
+                        <input type="radio" name="selectProject" id="residential" value="1"
+                            [(ngModel)]="property_category" (change)="onCategoryChange($event)" />
+                        <label for="residential">RESIDENTIAL</label>
+                    </div>
+
+                    <div class="radio_p">
+                        <input type="radio" name="selectProject" id="commercial" value="2"
+                            [(ngModel)]="property_category" (change)="onCategoryChange($event)" />
+                        <label for="commercial">COMMERCIAL</label>
+                    </div>
+                </div>
+                <ul ngbNav #nav="ngbNav" class="nav-tabs" [(activeId)]="active" (navChange)="navChange($event)">
+                    <li class="nav-item" [ngbNavItem]="1" [disabled]="true">
+                        <a ngbNavLink style="border-color: transparent">
+                            <!-- All ({{totalItems}}) -->
+                        </a>
+                        <ng-template ngbNavContent>
+                            <div class="filtersSec rightTop">
+                                <div class="searchfilter">
+                                    <span class="searchfilterbtn" (click)="searchByText()"><img
+                                            src="../assets/images/search.svg" alt="search"></span>
+                                    <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+                                        (keyup.enter)="searchByText()">
+                                </div>
+                                <div class="filterClick" (click)="showFilter = !showFilter"><img src="../assets/images/filter.svg"
+                                    alt="filter" /></div>
+                                  <div class="filtersSec_left" [ngClass]="showFilter ? 'd-block' : 'd-none'" *ngIf="!loginUserDetails">
+                                    <span class="closeFilter" (click)="showFilter = !showFilter"></span>  
+                                      <div class="form-group">
+                                        <label class="form-label">Status</label>
+                                        <select class="form-control form-select" id="status" [(ngModel)]="status"
+                                        (change)="onStatusChange($event)">
+                                        <option *ngFor="let status of statusMaster" [value]="status.id">{{status.name}}</option>
+                                      </select>
+                                      </div>
+                                    </div>
+                            </div>
+
+
+                            <div class="row propertiesAll"
+                                *ngIf="(agentProfileData && agentProfileData.role_id == 2) && (properties && properties.length); else noData;">
+                                <div class="col-xl-4 col-md-6" *ngFor="let property of properties; let i=index;">
+                                    <div class="property_item mt-4">
+                                        <div class="propertieViews">{{property.property.views_count}}</div>
+                                        <div class="property_itemGallery">
+                                            <div class="overInfoLeft">
+                                                <div class="neworest">{{property.property.new_or_established == 1 ?
+                                                    'New' :
+                                                    property.property.new_or_established == 2 ? 'Existing' :
+                                                    property.property.new_or_established == 3 ?
+                                                    'Off-Plan' : ''}}</div>
+                                                <div *ngIf="property.property.propertyStatus" class="showStatus"
+                                                    [ngClass]="property.property.propertyStatus.name == 'Sold' ? 'sold' : ''">
+                                                    {{property.property.propertyStatus.name}}</div>
+                                            </div>
+                                            <div class="overInfoRight">
+
+                                            </div>
+                                            <div class="projectlogo"><img
+                                                    [src]="MEDIA_URL+LOGO_PATH+property.property.project.logo"
+                                                    onerror="src='./assets/images/no-image.svg'" alt="logo"></div>
+                                            <ng-container>
+                                                <owl-carousel-o [options]="propertiesInnerConfig">
+                                                    <ng-container *ngIf="property.property.property_media.length">
+                                                        <ng-template carouselSlide
+                                                            *ngFor="let property_images of property.property.property_media;">
+                                                            <a href="javascript:void(0);" class="recentPropCaroImgs"
+                                                                (click)="navigateToPropertyDetail(property.property.project.id, property.property.id, property.property_category)"><img
+                                                                    [src]="MEDIA_URL+PROPERTY_GALLERY_PATH+property_images.filename"
+                                                                    onerror="src='./assets/images/no-image.svg'"
+                                                                    class="d-block w-100" alt="property" /></a>
+                                                        </ng-template>
+                                                    </ng-container>
+                                                    <ng-container *ngIf="!property.property.property_media.length">
+                                                        <ng-template carouselSlide>
+                                                            <a href="javascript:void(0);" class="recentPropCaroImgs"
+                                                                (click)="navigateToPropertyDetail(property.property.project.id, property.property.id, property.property_category)"><img
+                                                                    src="./assets/images/no-image.svg"
+                                                                    class="d-block w-100" alt="property" /></a>
+                                                        </ng-template>
+                                                    </ng-container>
+                                                </owl-carousel-o>
+                                            </ng-container>
+                                        </div>
+                                        <div class="property_itemContent">
+                                            <div class="p_itemTop">
+                                                <a href="javascript:void(0);" class="propertyLink"
+                                                    (click)="navigateToPropertyDetail(property.property.project.id, property.property.id, property.property_category)"></a>
+                                                <h4 class="pTitle">{{property.property.name}}</h4>
+                                                <div
+                                                    class="flexjustify d-flex align-items-center justify-content-between">
+                                                    <h6 class="pType">{{property.property.property_type.name}}</h6>
+                                                    <h6 class="pType">{{property.property.enquiry_count}} Enquires</h6>
+                                                </div>
+                                                <div class="pAddress">{{property.property.address}}</div>
+                                                <div class="pFeatures">
+                                                    <ul>
+                                                        <li
+                                                            *ngIf="property.property.property_feature && property.property.property_category == 1">
+                                                            <img src="../assets/images/bed.svg"
+                                                                alt="icon"><span>{{property.property.property_feature.bedroom
+                                                                ? property.property.property_feature.bedroom:0}}</span>
+                                                        </li>
+                                                        <li
+                                                            *ngIf="property.property.property_feature && property.property.property_category == 2">
+                                                            <img src="../assets/images/bed.svg"
+                                                                alt="icon"><span>{{property.property.property_feature.rooms_cabin
+                                                                ?
+                                                                property.property.property_feature.rooms_cabin:0}}</span>
+                                                        </li>
+                                                        <li *ngIf="property.property.property_feature"><img
+                                                                src="../assets/images/bathroom.svg"
+                                                                alt="icon"><span>{{property.property.property_feature.toilet
+                                                                ? property.property.property_feature.toilet : 0}}</span>
+                                                        </li>
+                                                        <li *ngIf="property.property.property_feature"><img
+                                                                src="../assets/images/car.svg"
+                                                                alt="icon"><span>{{property.property.property_feature.car_space
+                                                                ? property.property.property_feature.car_space:
+                                                                0}}</span></li>
+                                                        <li><img src="../assets/images/internal-icon.svg"
+                                                                alt="icon" /><span>{{property.property.internal_size |
+                                                                currency:'AUD':'':'1.0-0'}}{{property.property.property_internal_size_unit.name}}</span>
+                                                        </li>
+                                                        <li><img src="../assets/images/area.svg"
+                                                                alt="icon" /><span>{{property.property.external_size |
+                                                                currency:'AUD':'':'1.0-0'}}{{property.property.property_external_size_unit.name}}</span>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <div class="pPrice" *ngIf="property.property.fixed_price != ''">AU$
+                                                    {{property.property.fixed_price | currency:'AUD':'':'1.0-0'}}</div>
+                                                <div class="pPrice" *ngIf="property.property.fixed_price == ''">AU$
+                                                    {{property.property.min_price | currency:'AUD':'':'1.0-0'}} -
+                                                    {{property.property.max_price | currency:'AUD':'':'1.0-0'}}</div>
+                                                <div class="assigned_or_sold_dates mt-4">Assigned
+                                                    {{commonSrvc.getTransformedDate(property.createdAt)}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <ng-template #noData>
+                                <div class="col-md-12 pt-4">
+                                    <div class="nodataFount mt-0">
+                                        No Result Found
+                                    </div>
+                                </div>
+                            </ng-template>
+
+                            <div class="pagination_box" *ngIf="totalItems > 0">
+                                <ngb-pagination [pageSize]="record_per_page" [collectionSize]="totalItems"
+                                    [(page)]="page" [directionLinks]="true" (pageChange)="loadPage($event)">
+                                    <ng-template ngbPaginationPrevious>Prev</ng-template>
+                                    <ng-template ngbPaginationNext>Next</ng-template>
+                                </ngb-pagination>
+                            </div>
+                        </ng-template>
+                    </li>
+                </ul>
+                <div [ngbNavOutlet]="nav"></div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+    <div class="section_full greyBg footerGap" *ngIf="agentProfileData && agentProfileData.is_review_rating_hide" id="reviews_ratings">
+        <div class="container">
+            <div class="reviewsBox">
+                <div class="d-flex w-100 justify-content-between flex-wrap flex-lg-nowrap">
+                    <div class="pLefts">
+                        <h2 class="section-title mb-2">{{agentProfileData.first_name}} {{agentProfileData.last_name}}
+                            reviews</h2>
+                        <p style="color: #434955;">Read the latest client reviews of {{agentProfileData.first_name}}
+                            {{agentProfileData.last_name}}, {{agentProfileData.role_id == 2 ? 'real estate agent' :
+                            agentProfileData.role_id == 4 ?
+                            'Lawyer' : agentProfileData.role_id == 5 ? 'Broker' : ''}} at
+                            {{agentProfileData.company_name}}.</p>
+                    </div>
+                    <div *ngIf="loginUserDetails && loginUserDetails.role_id == 3">
+                        <a (click)="writeReview()" href="javascript:void(0);" class="btn btn-primary btn-sm"><img
+                                src="../assets/images/review-icon.svg" alt="icon" class="me-2"
+                                style="vertical-align: middle;" /> Write a review</a>
+                    </div>
+                </div>
+
+                <div class="totalReviews mt-3 mb-4" *ngIf="agentProfileData.is_review_rating_hide">
+                    <label>{{agentProfileData.rating}}</label>
+                    <!-- <strong class="ms-2 me-2"> -->
+                    <div class="showRatingsdata mt-0 ms-1">
+                        <!-- <img src="../assets/images/ratings.png" alt="rating" /> -->
+                        <span
+                            [ngClass]="agentProfileData.rating == 1 || agentProfileData.rating > 1 ? 'rateFilled' : ''"></span>
+                        <span
+                            [ngClass]="agentProfileData.rating == 2 || agentProfileData.rating > 2 ? 'rateFilled' : ''"></span>
+                        <span
+                            [ngClass]="agentProfileData.rating == 3 || agentProfileData.rating > 3 ? 'rateFilled' : ''"></span>
+                        <span
+                            [ngClass]="agentProfileData.rating == 4 || agentProfileData.rating > 4 ? 'rateFilled' : ''"></span>
+                        <span
+                            [ngClass]="agentProfileData.rating == 5 || agentProfileData.rating > 5 ? 'rateFilled' : ''"></span>
+                    </div>
+                    <!-- </strong> -->
+                    <span>({{agentProfileData.review_count}} reviews)</span>
+                </div>
+
+
+                <div class="allReviewsList w-100 d-block mt-4" *ngIf="agentProfileData.is_review_rating_hide">
+                    <ng-container *ngIf="review_rating && review_rating.length; else noData;">
+                        <article class="reviewList" *ngFor="let rr of review_rating; let i= index;">
+                            <div class="reviewHeader breakinmobile align-items-center">
+                                <div class="reviewHeaderLf">
+                                    <strong>{{rr.review_by_full_name}}</strong>
+                                    <div class="showRatingsdata">
+                                        <span [ngClass]="rr.ratings == 1 || rr.ratings > 1 ? 'rateFilled' : ''"></span>
+                                        <span [ngClass]="rr.ratings == 2 || rr.ratings > 2 ? 'rateFilled' : ''"></span>
+                                        <span [ngClass]="rr.ratings == 3 || rr.ratings > 3 ? 'rateFilled' : ''"></span>
+                                        <span [ngClass]="rr.ratings == 4 || rr.ratings > 4 ? 'rateFilled' : ''"></span>
+                                        <span [ngClass]="rr.ratings == 5 || rr.ratings > 5 ? 'rateFilled' : ''"></span>
+                                    </div>
+                                </div>
+                                <span class="reviewTime">{{commonSrvc.getTransformedDate(rr.createdAt)}}</span>
+                            </div>
+                            <p>{{rr.review}}</p>
+                        </article>
+                    </ng-container>
+                    <ng-template #noData>
+                        <div class="col-md-12 pt-4">
+                            <div class="nodataFount mt-0">
+                                No Result Found
+                            </div>
+                        </div>
+                    </ng-template>
+                    <div class="readmore_link mt-4" id="showmore"
+                        *ngIf="review_rating && (review_rating_totalItems != review_rating.length)"
+                        (click)="loadMore()">Show
+                        {{review_rating_totalItems - review_rating.length}} more</div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <app-landing-footer></app-landing-footer>

@@ -1,0 +1,111 @@
+<app-landing-header [headerClass]="'homepage'" *ngIf="!user"></app-landing-header>
+<app-header *ngIf="user"></app-header>
+<div class="pageHeader" *ngIf="!user">
+  <img src="../assets/images/contact-header.png" alt="OAPG banner">
+  <div class="pageHeader-content">
+    <div class="container">
+      <h1>Contact Us</h1>          
+    </div>
+  </div>
+</div>
+    <div class="fullPage">
+      <div class="section_full">
+        <div class="container">
+          <div class="setProfileBox">
+            <h1 class="page-title text-center" *ngIf="user">Contact Us</h1>
+            <div class="contact_subTitle mb-2">Send your request</div>
+            <p class="mb-4">Need to get in touch with us? Either fill out the form with your inquiry.</p>
+            <form [formGroup]="contact_us">
+              <div class="form-group mb-3">
+                <label class="form-label">Name <span class="colorRed">*</span></label>
+                <input type="text" class="form-control" placeholder="Enter name" formControlName="name"/>
+                <div class="invalid-feedback"
+                *ngIf="(f['name'].hasError('required') ||  f['name'].hasError('whitespace'))&& ( f['name'].touched || submitted)">
+                Please enter name &nbsp;
+              </div>
+              <div class="invalid-feedback"
+                *ngIf="f['name'].hasError('maxlength') && ( f['name'].touched || submitted)">
+                Name should not be greater than 20 &nbsp;
+              </div>
+              </div>
+              <div class="form-group mb-3">
+                <label class="form-label">Email <span class="colorRed">*</span></label>
+                <input type="text" class="form-control" placeholder="Enter email address" formControlName="email"/>
+                <div class="invalid-feedback"
+                *ngIf="f['email'].hasError('required') && ( f['email'].touched || submitted)">
+                Please enter email &nbsp;
+              </div>
+              <div class="invalid-feedback"
+                *ngIf="f['email'].hasError('pattern') && ( f['email'].touched || submitted)">
+                Please enter valid email &nbsp;
+              </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <label class="form-label">Phone (Optional)</label>
+                    <input type="text" class="form-control" placeholder="Enter phone number" formControlName="phone"/>
+                    <div class="invalid-feedback"
+                    *ngIf="f['phone'].hasError('pattern') && ( f['phone'].touched || submitted)">
+                    Please enter valid phone number &nbsp;
+                  </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <label class="form-label">Related To <span class="colorRed">*</span></label>
+                    <select class="form-control form-select" formControlName="related_to">
+                      <option value="" disabled>Please select</option>
+                      <option value="Buying">Buying</option>
+                      <option value="Selling">Selling</option>
+                      <option value="General Inquiry">General Inquiry</option>
+                      <option value="Residential">Residential</option>
+                      <option value="Commercial">Commercial</option>
+                      <option value="Land">Land</option>
+                    </select>
+                    <div class="invalid-feedback"
+                    *ngIf="f['related_to'].hasError('required') && ( f['related_to'].touched || submitted)">
+                    Please select related to &nbsp;
+                  </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group mb-3">
+                <label class="form-label">Message <span class="colorRed">*</span></label>
+                <textarea class="form-control" placeholder="Your message" formControlName="message"></textarea>
+                <div class="invalid-feedback"
+                *ngIf="(f['message'].hasError('required') || f['message'].hasError('whitespace'))&& ( f['message'].touched || submitted)">
+                Please enter message &nbsp;
+              </div>
+              <div class="invalid-feedback"
+                *ngIf="f['message'].hasError('maxlength') && ( f['message'].touched || submitted)">
+                Message should not be greater than 500 &nbsp;
+              </div>
+              </div>
+              
+              
+              <div class="form-group mt-4 text-end">
+               <button type="button" class="btn btn-default" (click)="reset()">Clear</button>
+               <button type="submit" class="btn btn-primary" (click)="submit()">Submit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="section_full contactinfos mt-4">
+        <div class="container">
+          <div class="contactInfo_box">
+            <ul>
+              <li><img src="../assets/images/call.svg" alt="call"/><span>13 OAPG (13 6274) </span></li>
+              <li><img src="../assets/images/email-contact.svg" alt="call"/><span>info@oapg.com.au </span></li>
+              <li><img src="../assets/images/web.svg" alt="call"/><span>www.oapg.com.au </span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+<app-landing-footer></app-landing-footer>

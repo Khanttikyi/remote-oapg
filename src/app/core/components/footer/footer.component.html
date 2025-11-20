@@ -1,0 +1,25 @@
+<footer class="footer">
+    <div class="container">
+      <div class="footer_top">
+        <div class="footerlogo"><a [routerLink]="['/']" routerLinkActive="active" ><img src="./assets/images/logo.svg" alt="logo"/></a></div>
+        <div class="socaillinks">
+          <ul>
+            <li class="callaction"><a href="javascript:void(0);"><img src="../assets/images/call_dark.svg" alt="logo"/> <span>13 OAPG (13 6274) </span></a></li>
+            <li><a href="javascript:void(0);"><img src="./assets/images/instagram.svg" alt="logo"/></a></li>
+            <li><a href="javascript:void(0);"><img src="./assets/images/facebook.svg" alt="logo"/></a></li>
+            <li><a href="javascript:void(0);"><img src="./assets/images/linkedin.svg" alt="logo"/></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer_bottom">
+        <nav class="footerlinks">
+          <ul>
+            <li><a href="https://localhost:4200/privacy-policy" target="_blank">Privacy Policy</a></li>
+            <li><a href="https://localhost:4200/disclaimer" target="_blank">Disclaimer</a></li>
+            <li><a [routerLink]="['/contact-us']" routerLinkActive="active" >Contact us</a></li>
+          </ul>
+        </nav>
+        <div class="copyright">&copy; Copyright {{previousYear}}-{{currentYear}} OAPG PTY LTD. | All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>

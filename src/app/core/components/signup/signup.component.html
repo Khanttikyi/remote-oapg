@@ -1,0 +1,72 @@
+
+
+<app-landing-header [headerClass]="'homepage'" *ngIf="deviceType == 'web'"></app-landing-header>
+<div class="container spaceRemove">
+    <div class="fullPage">
+
+    <div class="userPage">
+      <div class="userPage_left" *ngIf="deviceType == 'web'">
+        <div class="pageLeftImage">
+          <img *ngIf="userType == 1" src="../assets/images/seller-signup.png" alt="image"/>
+          <img *ngIf="userType == 2" src="../assets/images/agent-signup.png" alt="image"/>
+          <img *ngIf="userType == 3" src="./assets/images/login-bg.jpg" alt="image" />
+          <img *ngIf="userType == 4" src="../assets/images/lawyer-signup.png" alt="image"/>
+          <img *ngIf="userType == 5" src="../assets/images/broker-signup.png" alt="image"/>
+        </div>
+      </div>
+      <div class="userPage_right" [ngClass]="deviceType == 'web' ? '' : 'inMobileDevice'">
+        <div class="userBox">     
+          <a href="javascript:void(0);" [routerLink]="['/auth']" routerLinkActive="router-link-active"  class="btn btn-default mb-5"><i class="fa-solid fa-arrow-left"></i> &nbsp;Back</a>     
+          <h1 class="page-title mb-2" *ngIf="userType == 1">Seller Sign up</h1>
+          <p class="titlesubtitle mb-4" *ngIf="userType == 1">Cheaper listing and quicker sales, Utilise our pool of A-class real estate agents to sell your stock today!</p>
+          <h1 class="page-title mb-2" *ngIf="userType == 2">Real Estate Agent's Sign up</h1>
+          <p class="titlesubtitle mb-4" *ngIf="userType == 2">Sell to real clients direct stock from pool of sellers</p>
+          <h1 class="page-title mb-2" *ngIf="userType == 3">Buyer's Sign up</h1>
+          <p class="titlesubtitle mb-4" *ngIf="userType == 3">Stop buying houses that nobody wants, buy stock that is fresh off the press from developers! Wealth creation starts today!</p>
+          <h1 class="page-title mb-2" *ngIf="userType == 4">Lawyer's Sign up</h1>
+          <p class="titlesubtitle mb-4" *ngIf="userType == 4">Stop buying houses that nobody wants, buy stock that is fresh off the press from developers! Wealth creation starts today!</p>
+          <h1 class="page-title mb-2" *ngIf="userType == 5">Broker's Sign up</h1>
+          <p class="titlesubtitle mb-4" *ngIf="userType == 5">Stop buying houses that nobody wants, buy stock that is fresh off the press from developers! Wealth creation starts today!</p>
+          <form [formGroup]="signupForm">
+            <div class="form-group mb-3">
+              <label class="form-label">Email<span
+                class="text-danger">*</span></label>
+              <div class="inputwith-icon">
+                <span><img src="../assets/images/email-icon.svg" alt="emailicon"/></span>
+                <input #emailInput type="text" class="form-control" placeholder="Email" formControlName="email">
+              </div>
+              <div class="invalid-feedback"
+              *ngIf="f['email'].hasError('required') && ( f['email'].touched || submitted)">
+              Please enter email &nbsp;
+            </div>
+            <div class="invalid-feedback"
+              *ngIf="f['email'].hasError('pattern') && ( f['email'].touched || submitted)">
+              Please enter valid email &nbsp;
+            </div>
+            </div>
+
+            <div class="form-group mb-4">
+              <div class="checkbox termsText text-start">
+                <input type="checkbox" id="rememberme" [(ngModel)]="terms_of_use"  [ngModelOptions]="{standalone: true}">
+                <label for="rememberme">By signing in or signing up, You agree to OAPG <a href="javascript:void(0);" role="button" (click)="openTermsOfUse()" >Terms of Service</a></label>
+              </div>
+            </div>
+           
+            <div class="clearfix"></div>
+            <div class="form-group  mt-3">
+              <button type="submit" class="btn btn-primary w-100" (click)="signUp()">Sign up</button>
+            </div>
+          </form>
+          
+          <div class="already_link" *ngIf="deviceType == 'web'">Already have an account? <a [routerLink]="['/auth']">Login</a></div>
+          <!-- <div class="termsText mt-5" *ngIf="deviceType == 'web'">
+            <p>By signing in or signing up, I agree to OAPG</p>
+            <a href="javascript:void(0);">Terms of service</a>, <a href="javascript:void(0);">Privacy policy</a> & <a href="javascript:void(0);">Cookie policy</a>
+          </div> -->
+
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+<app-landing-footer *ngIf="deviceType == 'web'"></app-landing-footer>

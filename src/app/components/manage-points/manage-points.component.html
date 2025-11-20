@@ -1,0 +1,123 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <span class="backtooldPage"><a (click)="commonSrvc.back()" style="cursor: pointer;">Back</a></span>
+            <ul>
+                <li><a href="javascript:void(0);">Home</a></li>
+                <li>Points</li>
+            </ul>
+        </div>
+    </div>
+    <div class="section_full">
+        <div class="container">
+
+            <h1 class="page-title text-center">Manage Points</h1>
+
+            <div class="d-block w-100 text-center">
+                <div class="managepointsDiv mt-0">
+                    <div class="showpts">
+                        <strong>My Points</strong>
+                        <span>{{totalIdPoints}} Points</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sTitlename mt-4">Upload Documents</h3>
+            <form [formGroup]="upload_doc_form">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="form-group mb-4">
+                        <label class="form-label">Select document</label>
+                        <select class="form-control form-select" formControlName="document_id">
+                            <option [value]="master.id" *ngFor="let master of masterData">{{master.name}}</option>
+                        </select>
+                        <div class="invalid-feedback"
+                        *ngIf="(f['document_id'].hasError('required') || f['document_id'].hasError('whitespace'))&& ( f['document_id'].touched || submitted)">
+                        Please select document &nbsp;
+                      </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="form-group mb-4">
+                        <label class="form-label">Choose File<span class="text-danger">*</span></label>
+                        <div class="project-logo-banner" appFileUploadTrigger [fileUploadComponentRef]="documentUploadComponent">
+                          <div class="attachmentfile">
+                            <input class="form-control" formControlName="document_name" placeholder="Choose File" style="cursor: pointer;"
+                               />
+                          </div>
+                          <app-file-upload #documentUploadComponent [config]="documentConfig" (fileChange)="setSelectedDocument($event)">
+                          </app-file-upload>
+                        </div>
+                        <div *ngIf="selectedDocumentSrc" class="choosedFile">
+                          <img [src]="(selectedDocumentSrc | safeUrlPipe)" onerror="src='./assets/images/no-image.svg'" alt="logo" />
+                          <span class="closeThiss" (click)="closeDocument()"></span>
+                        </div>
+                        <div class="invalid-feedback"
+                          *ngIf="(f['document_name'].hasError('required') || f['document_name'].hasError('whitespace'))&& ( f['document_name'].touched || submitted)">
+                          Please choose document &nbsp;
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label d-none d-md-block">&nbsp;</label>
+                    <button class="btn btn-primary" (click)="saveDoc()">Upload</button>
+                </div>
+            </div>
+        </form>
+            <h3 class="sTitlename mt-4">Uploaded documents ({{uploaded_documents.length}})</h3>
+
+            <div class="listoAssignedPerson">
+                <div class="table-overlay">
+                    <table class="table table-customs" border="0">
+                        <thead>
+                            <tr>
+                                <th>Doc. Type</th>
+                                <th>Document</th>
+                                <th class="text-center">Point</th>
+                                <th>Date</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <ng-container *ngIf="uploaded_documents && uploaded_documents.length; else noDocs;">
+                                <tr *ngFor="let doc of uploaded_documents; let i = index;">
+                                    <td data-title="Doc. Type">{{doc.type == 1 ? 'Primary' : 'Secondary'}}</td>
+                                    <td data-title="Document">{{doc.identity_document_name}}</td>
+                                    <td data-title="Point" class="spaceNowrap text-center">{{doc.score}}</td>
+                                    <td data-title="Date" class="eoidate spaceNowrap">
+                                        {{commonSrvc.getTransformedDate(doc.createdAt)}}</td>
+                                    <td class="text-center">
+                                        <a [href]="MEDIA_URL+USER_IMAGE_PATH+BUYER_IDENTITY_DOC+doc.document_name"
+                                            target="_blank" class="btn btn-primary btn-sm"
+                                            (click)="handleFileNotFound($event, doc.document_name)">View</a>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                            <ng-template #noDocs>
+                                <tr>
+                                    <td colspan="10">
+                                        <div class="nodataFount mt-0 apply-finance-no-data">
+                                            No Result Found
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

@@ -1,0 +1,262 @@
+<app-header></app-header>
+
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+                <li *ngIf="documents"><a href="javascript:void(0);" (click)="commonSrvc.back()">{{documents.name}}</a></li>
+                <li>All Documents</li>
+            </ul>
+        </div>
+    </div>
+    <div class="section_full">
+        <div class="container">
+
+            <div class="documentsshowall" *ngIf="documents">
+
+                <h1 class="page-title text-center">All Documents</h1>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Property Floor Plan</strong></h5>
+                    <div class="doclists" *ngIf="documents && documents.fp_tour_video">
+                        <label>Tour Video</label>
+                        <a (click)="handleFileNotFound($event,'tv',documents.fp_tour_video)"
+                            [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+documents.fp_tour_video"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="doclists" *ngIf="documents && documents.fp_3d_tour">
+                        <label>3D Tour Video</label>
+                        <a (click)="handleFileNotFound($event,'3dtv',documents.fp_3d_tour)"
+                            [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+documents.fp_3d_tour"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="doclists" *ngIf="documents && documents.fp_floor_plan">
+                        <label>Floor Plan</label>
+                        <a (click)="handleFileNotFound($event,'fp',documents.fp_floor_plan)"
+                            [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+documents.fp_floor_plan"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="doclists" *ngIf="documents && documents.fp_external_link">
+                        <label>External Link</label>
+                        <a (click)="handleFileNotFound($event,'el',documents.fp_external_link)"
+                            [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+documents.fp_external_link"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="col-md-12 pt-4"
+                        *ngIf="!documents.fp_tour_video && !documents.fp_3d_tour && !documents.fp_floor_plan && !documents.fp_external_link">
+                        <div class="nodataFount mt-0">
+                            Nothing to view
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Property documents</strong></h5>
+                    <ng-container
+                        *ngIf="documents && documents.property_document && documents.property_document.length; else noData;">
+                        <div class="doclists" *ngFor="let pd of documents.property_document">
+                            <div><strong>{{pd.document_type_name}}</strong><label
+                                    class="d-block w-100">{{pd.name}}</label>
+                            </div>
+                            <a (click)="handleFileNotFound($event,'property_doc',pd.name)"
+                                [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+pd.name" target="_blank">View</a>
+                        </div>
+                    </ng-container>
+                    <ng-template #noData>
+                        <div class="col-md-12 pt-4">
+                            <div class="nodataFount mt-0">
+                                Nothing to view
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Seller Project Sales Contract</strong></h5>
+                    <div class="doclists"
+                        *ngIf="documents && documents.project && documents.project.completed_doc_file">
+                        <label>Sales Contract</label>
+                        <a [href]="MEDIA_BUCKET_DOCUSIGN+DOCUSIGN_CONTRACT_SALES+documents.project.completed_doc_file"
+                            target="_blank" (click)="handleFileNotFound($event,'sales',documents.project.completed_doc_file)">View</a>
+                    </div>
+                    <div class="col-md-12 pt-4" *ngIf="!documents.project">
+                        <div class="nodataFount mt-0">
+                            Nothing to view
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Seller Form 6</strong></h5>
+                    <div class="doclists"
+                        *ngIf="documents && documents.property_form6_seller_mapping && documents.property_form6_seller_mapping.contract_file">
+                        <label>Form 6</label>
+                        <a (click)="handleFileNotFound($event,'form6', documents.property_form6_seller_mapping.contract_file)"
+                            [href]="MEDIA_BUCKET_DOCUSIGN+DOCUSIGN_FORM6_CONTRACT_SALES+documents.property_form6_seller_mapping.contract_file"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="col-md-12 pt-4" *ngIf="!documents.property_form6_seller_mapping">
+                        <div class="nodataFount mt-0">
+                            Nothing to view
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Agent Form 6</strong></h5>
+                    <div class="doclists"
+                        *ngIf="documents && documents.agents_form6s && documents.agents_form6s.contract_file">
+                        <label>Agent Form6 With OAPG</label>
+                        <a (click)="handleFileNotFound($event,'agform6', documents.agents_form6s.contract_file)"
+                            [href]="MEDIA_BUCKET_DOCUSIGN+DOCUSIGN_FORM6_CONTRACT_AGENT+documents.agents_form6s.contract_file"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="col-md-12 pt-4" *ngIf="!documents.agents_form6s">
+                        <div class="nodataFount mt-0">
+                            Nothing to view
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Expression of Interest</strong></h5>
+                    <div class="doclists" *ngIf="documents && documents.eoi_buyer && documents.eoi_buyer.envelope_id">
+                        <label>Buyer EOI</label>
+                        <a (click)="handleFileNotFound($event,'eoi',documents.eoi_buyer.envelope_id+'.pdf')"
+                            [href]="MEDIA_BUCKET_DOCUSIGN+BUYER_EOI+documents.eoi_buyer.envelope_id+'.pdf'"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="col-md-12 pt-4" *ngIf="!documents.eoi_buyer">
+                        <div class="nodataFount mt-0">
+                            Nothing to view
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Title Search Documents</strong></h5>
+                    <ng-container
+                        *ngIf="documents && documents.property_title_search && documents.property_title_search.length; else noData;">
+                        <div class="doclists" *ngFor="let ts of documents.property_title_search">
+                            <label>Title Search Document</label>
+                            <a (click)="handleFileNotFound($event,'title_search',ts.filename)"
+                                [href]="MEDIA_URL+PROPERTY_DOCUMENT_PATH+PROPERTY_TITLE_SEARCH+ts.filename"
+                                target="_blank">View</a>
+                        </div>
+                    </ng-container>
+                    <ng-template #noData>
+                        <div class="col-md-12 pt-4">
+                            <div class="nodataFount mt-0">
+                                Nothing to view
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Appraisal</strong></h5>
+                    <div class="doclists"
+                        *ngIf="documents && documents.property_appraisals && documents.property_appraisals.document">
+                        <label>Property Appraisal</label>
+                        <a (click)="handleFileNotFound($event,'appraisal',documents.property_appraisals.document)"
+                            [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+APPRAISAL_PATH+documents.property_appraisals.document"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="col-md-12 pt-4" *ngIf="!documents.property_appraisals">
+                        <div class="nodataFount mt-0">
+                            Nothing to view
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Valuations </strong></h5>
+                    <div class="doclists"
+                        *ngIf="documents && documents.property_valuations && documents.property_valuations.document">
+                        <label>Property Valuation</label>
+                        <a (click)="handleFileNotFound($event,'valuation',documents.property_valuations.document)"
+                            [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+VALUTION_PATH+documents.property_valuations.document"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="col-md-12 pt-4" *ngIf="!documents.property_valuations">
+                        <div class="nodataFount mt-0">
+                            Nothing to view
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Finance Documents</strong></h5>
+                    <ng-container *ngIf="documents && documents.finances && documents.finances.length; else noData">
+                        <div class="doclists" *ngFor="let fd of documents.finances">
+                            <label>Finance Document</label>
+                            <a (click)="handleFileNotFound($event,'finance',fd.filename)"
+                                [href]="MEDIA_URL_DOCUMENT+FINANCE_DOCUMENT+fd.filename" target="_blank">View</a>
+                        </div>
+                    </ng-container>
+                    <ng-template #noData>
+                        <div class="col-md-12 pt-4">
+                            <div class="nodataFount mt-0">
+                                Nothing to view
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+
+                <div class="listoAssignedPerson">
+                    <h5><strong>Final Deposit Receipt</strong></h5>
+                    <div class="doclists"
+                        *ngIf="documents && documents.property_final_deposit && documents.property_final_deposit.deposite_receipt">
+                        <div><strong>Deposit Receipt</strong><label class="d-block w-100"></label></div>
+                        <a (click)="handleFileNotFound($event,'receipt',documents.property_final_deposit.deposite_receipt)"
+                            [href]="MEDIA_URL_DOCUMENT+DEPOSIT_RECEIPT+documents.property_final_deposit.deposite_receipt"
+                            target="_blank">View</a>
+                    </div>
+                    <div class="col-md-12 pt-4" *ngIf="!documents.property_final_deposit">
+                        <div class="nodataFount mt-0">
+                            Nothing to view
+                        </div>
+                    </div>
+                </div>
+                <div class="listoAssignedPerson">
+                    <h5><strong>User Identity Documents</strong></h5>
+                    <ng-container *ngIf="documents && documents.deals && documents.deals.length; else noData">
+                        <div class="doclists" *ngFor="let id of documents.deals">
+                            <label>{{id.user_identity_document}}</label>
+                            <a (click)="handleFileNotFound($event,'identity',id.document_name)"
+                                [href]="MEDIA_URL+USER_IMAGE_PATH+BUYER_IDENTITY_DOC+id.document_name"
+                                target="_blank">View</a>
+                        </div>
+                    </ng-container>
+                    <ng-template #noData>
+                        <div class="col-md-12 pt-4">
+                            <div class="nodataFount mt-0">
+                                Nothing to view
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+                <div class="listoAssignedPerson">
+                    <h5><strong>Contract Between Seller and Buyer</strong></h5>
+                    <div class="doclists" *ngIf="checkTrue(documents.property_category)">
+                        <label>Contract</label>
+                        <a [href]="documents.property_category == 1 ? MEDIA_URL_DOCUMENT+BUYER_SELLER_CONTRACT_RESIDENTIAL+documents.residential_contract.contract_file : MEDIA_URL_DOCUMENT+BUYER_SELLER_CONTRACT_COMMERCIAL+documents.commercial_contract.contract_file"
+                            target="_blank" (click)="handleFileNotFound($event,'contract',documents.property_category == 1 ? documents.residential_contract.contract_file : documents.commercial_contract.contract_file)">View</a>
+                    </div>
+                    <div class="col-md-12 pt-4" *ngIf="!checkTrue(documents.property_category)">
+                        <div class="nodataFount mt-0">
+                            Nothing to view
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

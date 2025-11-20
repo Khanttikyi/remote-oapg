@@ -1,0 +1,132 @@
+
+
+<app-header></app-header>
+
+<div class="fullPage">
+  <div class="breadcrumbs">
+    <div class="container">
+      <ul>
+        <li><a [routerLink]="['/']" routerLinkActive="router-link-active" >Home</a></li>
+        <li><a [routerLink]="['/builder/brokers']" routerLinkActive="router-link-active" >Brokers</a></li>
+        <li>Request to contact</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section_full">
+    <div class="container">
+      <div class="setProfileBox w-100">
+        <h1 class="page-title text-center">Submit your details to be in contact with an <br>OAPG trusted broker</h1>
+
+
+        <div class="requestoContact">
+          <div class="aLeft" *ngIf="user">
+            <div class="profileBimg"><a href="javascript:void(0);"><img [src]="MEDIA_URL+USER_IMAGE_PATH+user.profile_image"
+              alt="Agent" onerror="src='./assets/images/no-image.svg'"></a></div>
+            <div class="profilealeft">
+              <h2><a href="javascript:void(0);">{{user.first_name}} {{user.last_name}}</a> <span class="trusteduser">Trusted by OAPG</span></h2>
+              <h6 class="user_designation mt-0">{{user.designation}}</h6>
+              <div class="exp_review mt-1 mb-0 d-block w-100" *ngIf="user.is_review_rating_hide">
+                <div class="ratingvalues">{{user.rating}} <span>({{user.review_count}} reviews)</span></div>
+              </div>
+
+              <div class="meInfos mt-2">
+                <div class="d-block w-100 lefticon seprateinfo"><img src="../assets/images/email-sm-icon.svg" alt="icon">{{user.email}}</div>
+                <div class="d-block w-100 lefticon seprateinfo"><img src="../assets/images/call-sm-icon.svg" alt="icon">{{user.mobile_no}}</div>
+                <div class="d-block w-100 lefticon seprateinfo"><a href="javascript:void(0);"><img src="../assets/images/web-blue.svg" alt="icon">{{user.website}}</a></div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="yourContactDetails">
+            <form [formGroup]="requestForm">
+
+                    <h5 class="mb-4 d-block color_darkgrey">Your contact details</h5>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group mb-3">
+                          <label class="form-label">First name <span class="error">*</span></label>
+                          <input type="text" class="form-control" value="LJ" placeholder="First name" formControlName="first_name"/>
+                          <div class="invalid-feedback"
+                          *ngIf="(f['first_name'].hasError('required') ||  f['first_name'].hasError('whitespace'))&& ( f['first_name'].touched || submitted)">
+                          Please enter first name &nbsp;
+                        </div>
+                        <div class="invalid-feedback"
+                          *ngIf="f['first_name'].hasError('maxlength') && ( f['first_name'].touched || submitted)">
+                          First name should not be greater than 20 &nbsp;
+                        </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group mb-3">
+                          <label class="form-label">Last name <span class="error">*</span></label>
+                          <input type="text" class="form-control" value="Hooker" placeholder="Last name" formControlName="last_name"/>
+                          <div class="invalid-feedback"
+                          *ngIf="(f['last_name'].hasError('required') || f['last_name'].hasError('whitespace')) && ( f['last_name'].touched || submitted)">
+                          Please enter last name &nbsp;
+                        </div>
+                        <div class="invalid-feedback"
+                          *ngIf="f['last_name'].hasError('maxlength') && ( f['last_name'].touched || submitted)">
+                          Last name should not be greater than 20 &nbsp;
+                        </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group mb-3">
+                      <label class="form-label">Email address</label>
+                      <input type="text" class="form-control" placeholder="Email address" formControlName="email"/>
+                      <div class="invalid-feedback"
+                      *ngIf="f['email'].hasError('required') && ( f['email'].touched || submitted)">
+                      Please enter email &nbsp;
+                    </div>
+                    <div class="invalid-feedback"
+                      *ngIf="f['email'].hasError('pattern') && ( f['email'].touched || submitted)">
+                      Please enter valid email &nbsp;
+                    </div>
+                    </div>
+                    <div class="form-group mb-3">
+                      <label class="form-label">Mobile number <span class="error">*</span></label>
+                      <input type="text" class="form-control" placeholder="Mobile number" formControlName="mobile"/>
+                      <div class="invalid-feedback"
+                      *ngIf="f['mobile'].hasError('required') && ( f['mobile'].touched || submitted)">
+                      Please enter mobile number &nbsp;
+                    </div>
+                    <div class="invalid-feedback"
+                      *ngIf="f['mobile'].hasError('pattern') && ( f['mobile'].touched || submitted)">
+                      Please enter valid mobile number &nbsp;
+                    </div>
+                    </div>
+
+
+                    <p class="mb-4 mt-4 color_darkgrey">We will send you a one-time verification code to confirm your mobile number.</p>
+                    <p class="mb-2 mt-4">How would you prefer to be contacted?</p>
+
+                    <div class="contactto">
+                      <ul>
+                        <li><input type="radio" id="emailcontact" value="email" formControlName="contacted_by"><label for="emailcontact"><img src="../assets/images/email-sm-icon.svg" alt="icon"> <span>Email</span></label></li>
+                        <li><input type="radio" id="callcontact" value="call" formControlName="contacted_by"><label for="callcontact"><img src="../assets/images/call-sm-icon.svg" alt="icon"> <span>Call</span></label></li>
+                        <li><input type="radio" id="smscontact" value="sms" formControlName="contacted_by"><label for="smscontact"><img src="../assets/images/chat.svg" alt="icon"> <span>SMS</span></label></li>
+                      </ul>
+                    </div>
+
+                    <div class="privacytext mt-4">Your phone and email will not be used for marketing purposes or shared with any third parties not related to your property appraisal.</div>
+
+
+                    <div class="form-group mt-5 text-end">
+                     <button class="btn btn-default" (click)="resetForm()">Clear</button>
+                     <button class="btn btn-primary" (click)="submitRequest()">Submit</button>
+                    </div>
+
+              </form>
+          </div>
+        </div>
+        
+        
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<app-landing-footer></app-landing-footer>

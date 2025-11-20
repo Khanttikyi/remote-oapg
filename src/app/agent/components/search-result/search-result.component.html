@@ -1,0 +1,255 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <span class="backtooldPage"><a href="javascript:void(0);" (click)="commonSrvc.back()">Back</a></span>
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+                <li>Search result</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="searchWithOptions">
+        <div class="container">
+            <div class="searchWithOptions_inner">
+
+                <div class="filtersSec">
+
+
+                    <div class="searchfilter">
+                        <span class="searchfilterbtn" (click)="searchProperties()"><img
+                                src="../assets/images/search.svg" alt="search"></span>
+                        <input type="text" class="form-control"
+                            placeholder="Search by suburb, project name, entity name, property name"
+                            [ngModelOptions]="{ standalone: true }" [(ngModel)]="search"
+                            (keyup.enter)="searchProperties()">
+                    </div>
+
+                    <button class="filterbtn outlineBtn" type="button" id="filterbtn"
+                        (click)="openFilter()">Filters</button>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="section_full">
+        <div class="container">
+            <div class="resultPageHeader">
+                <div class="resultPageLeft">
+                    <h1 class="page-title mb-2" *ngIf="search">Real Estate & Property for sale in {{search}}</h1>
+                    <p class="pageresultCount">{{getStartIndex()}}-{{ getEndIndex() }} of {{totalItems}} results</p>
+                </div>
+
+                <div class="resultPageRight">
+                    <div class="filtersSec">
+                        <div class="form-group">
+                            <label class="form-label">Sort</label>
+                            <select class="form-control form-select">
+                                <option>Featured</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="searchreslut_Content mt-3">
+                <div class="row">
+                    <div class="propertyTypeby mb-5">
+                        <div class="radio_p">
+                            <input type="radio" name="selectProject" id="residential" value="1"
+                                [(ngModel)]="property_category" (change)="onCategoryChange($event)" />
+                            <label for="residential">RESIDENTIAL</label>
+                        </div>
+
+                        <div class="radio_p">
+                            <input type="radio" name="selectProject" id="commercial" value="2"
+                                [(ngModel)]="property_category" (change)="onCategoryChange($event)" />
+                            <label for="commercial">COMMERCIAL</label>
+                        </div>
+                    </div>
+                    <ng-container *ngIf="properties && properties.length; else noProperties;">
+                        <div class="col-md-6 col-xl-4 col-lg-6" *ngFor="let property of properties; let i=index;">
+                            <div class="property_item mb-4">
+                                <div class="propertieViews">{{property.views_count}}</div>
+                                <div class="property_itemGallery">
+                                    <owl-carousel-o [options]="searchedPropertyInnerSlider">
+                                        <ng-container *ngIf="property.property_media.length">
+                                            <ng-template carouselSlide
+                                                *ngFor="let property_images of property.property_media;">
+                                                <a href="javascript:void(0);" class="recentPropCaroImgs"
+                                                    (click)="viewProperty(property.id, property.project_id)"><img
+                                                        [src]="MEDIA_URL+PROPERTY_GALLERY_PATH+property_images.filename"
+                                                        onerror="src='./assets/images/no-image.svg'"
+                                                        class="d-block w-100" alt="property" /></a>
+                                            </ng-template>
+                                        </ng-container>
+                                        <ng-container *ngIf="!property.property_media.length">
+                                            <ng-template carouselSlide>
+                                                <a href="javascript:void(0);" class="recentPropCaroImgs"
+                                                    (click)="viewProperty(property.id, property.project_id)"><img
+                                                        src="./assets/images/no-image.svg" class="d-block w-100"
+                                                        alt="property" /></a>
+                                            </ng-template>
+                                        </ng-container>
+                                    </owl-carousel-o>
+                                </div>
+                                <div class="property_itemContent">
+                                    <div class="p_itemTop">
+                                        <a href="javascript:void(0);" class="propertyLink"
+                                            (click)="viewProperty(property.id, property.project_id)"></a>
+                                        <h4 class="pTitle">{{property.name}}</h4>
+                                        <div class="flexjustify d-flex align-items-center justify-content-between">
+                                            <h6 class="pType">{{property.property_type.name}}</h6>
+                                            <h6 class="pType">{{property.enquiry_count}} Enquires</h6>
+                                        </div>
+                                        <div class="pAddress">{{property.address}}</div>
+                                        <div class="pFeatures">
+                                            <ul>
+                                                <li
+                                                    *ngIf="property.property_feature && property.property_category == 1">
+                                                    <img src="../assets/images/bed.svg"
+                                                        alt="icon"><span>{{property.property_feature.bedroom ?
+                                                        property.property_feature.bedroom:0}}</span>
+                                                </li>
+                                                <li
+                                                    *ngIf="property.property_feature && property.property_category == 2">
+                                                    <img src="../assets/images/bed.svg"
+                                                        alt="icon"><span>{{property.property_feature.rooms_cabin ?
+                                                        property.property_feature.rooms_cabin:0}}</span>
+                                                </li>
+                                                <li *ngIf="property.property_feature"><img
+                                                        src="../assets/images/bathroom.svg"
+                                                        alt="icon"><span>{{property.property_feature.toilet ?
+                                                        property.property_feature.toilet : 0}}</span></li>
+                                                <li *ngIf="property.property_feature"><img
+                                                        src="../assets/images/car.svg"
+                                                        alt="icon"><span>{{property.property_feature.car_space ?
+                                                        property.property_feature.car_space: 0}}</span></li>
+                                                <li *ngIf="property.property_feature"><img
+                                                        src="../assets/images/internal-icon.svg"
+                                                        alt="icon" /><span>{{property.internal_size | currency:'AUD':'':'1.0-0'}}{{property.property_internal_size_unit.name}}</span>
+                                                </li>
+                                                <li *ngIf="property.property_feature"><img
+                                                        src="../assets/images/area.svg"
+                                                        alt="icon" /><span>{{property.external_size | currency:'AUD':'':'1.0-0'}}{{property.property_external_size_unit.name}}</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="pPrice" *ngIf="property.price_type== '1'">AU$
+                                            {{property.fixed_price | currency:'AUD':'':'1.0-0'}}
+                                        </div>
+                                        <div class="pPrice" *ngIf="property.price_type == '2'">AU$
+                                            {{property.min_price | currency:'AUD':'':'1.0-0'}} -
+                                            {{property.max_price | currency:'AUD':'':'1.0-0'}}</div>
+                                    </div>
+                                    <div class="p_itemBottom mt-2">
+                                        <div class="pro_av mb-3"
+                                            *ngIf="property && (property.property_appraisals || property.property_valuations)">
+                                            <div class="proav_col" *ngIf="property && (property.property_appraisals)">
+                                                <div class="proav_icon"><img src="../assets/images/appraisalicon.svg"
+                                                        alt="icon" /></div>
+                                                <div class="proavr">
+                                                    <div class="proav_cont">
+                                                        <label>Appraisal</label>
+                                                        <span>AU$ {{property.property_appraisals.current_market_value |
+                                                            currency:'AUD':'':'1.0-0'}}</span>
+                                                    </div>
+                                                    <div class="proav_contRight">
+                                                        <!-- <div class="aboutinfoBtn">
+                             
+                                                            </div> -->
+                                                        <div class="valuePriceshows mb-1">On
+                                                            {{commonSrvc.getTransformedDate(property.property_appraisals.appraisal_date)}}
+                                                        </div>
+                                                        <a
+                                                        *ngIf="property && property.property_appraisals"
+                                                        [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+APPRAISAL_PATH+property.property_appraisals.document"
+                                                        target="_blank"
+                                                        class="statusValueBox viewformStatus m-0"
+                                                        (click)="handleFileNotFound($event,'appraisal', property.property_appraisals.document)"><img
+                                                            src="../assets/images/downloadForm.svg" alt="icon">
+                                                        View</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="proav_col" *ngIf="property && (property.property_valuations)">
+                                                <div class="proav_icon"><img src="../assets/images/valuationicon.svg"
+                                                        alt="icon" /></div>
+                                                <div class="proavr">
+                                                    <div class="proav_cont">
+                                                        <label>Valuation</label>
+                                                        <span>AU$ {{property.property_valuations.current_market_value |
+                                                            currency:'AUD':'':'1.0-0'}}</span>
+                                                    </div>
+                                                    <div class="proav_contRight">
+                                                        <!-- <div class="aboutinfoBtn"> -->
+
+                                                        <!-- </div> -->
+                                                        <div class="valuePriceshows mb-1">On
+                                                            {{commonSrvc.getTransformedDate(property.property_valuations.valuation_date)}}
+                                                        </div>
+                                                        <a
+                                                        [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+VALUTION_PATH+property.property_valuations.document"
+                                                        target="_blank"
+                                                        class="statusValueBox viewformStatus m-0"
+                                                        (click)="handleFileNotFound($event,'valution', property.property_valuations.document)"><img
+                                                            src="../assets/images/downloadForm.svg" alt="icon">
+                                                        View</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <a href="javascript:void(0);" class="btn btn-primary btn-sm w-100"
+                                            *ngIf="!property.agents_form6" (click)="sendForm6(property)">Send Form 6</a>
+                                        <div class="statusValueBox senttoStatus w-100"
+                                            *ngIf="property.agents_form6 && (property.agents_form6.agent_status == 'sent' && property.agents_form6.admin_status == '')">
+                                            Form 6 sent to real estate agent</div>
+                                        <div class="statusValueBox underReviewStatus w-100"
+                                            *ngIf="property.agents_form6 && (property.agents_form6.agent_status == 'completed' && property.agents_form6.admin_status == '')">
+                                            Form 6 under review</div>
+                                        <a (click)="handleFileNotFound($event,'form6', property.agents_form6.contract_file)"
+                                            [href]="MEDIA_BUCKET_DOCUSIGN+DOCUSIGN_FORM6_CONTRACT_AGENT+property.agents_form6.contract_file"
+                                            target="_blank" class="statusValueBox viewformStatus w-100"
+                                            *ngIf="property.agents_form6 && (property.agents_form6.agent_status == 'completed' && property.agents_form6.admin_status == 'completed')"><img
+                                                src="../assets/images/downloadForm.svg" alt="icon"> View Form 6</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-template #noProperties>
+                        <div class="col-md-12 pt-4" *ngIf="totalItems == 0">
+                            <div class="nodataFount mt-0">
+                                No Result Found
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+
+                <div class="pagination_box" *ngIf="totalItems > 0">
+                    <ngb-pagination [pageSize]="record_per_page" [collectionSize]="totalItems" [(page)]="page"
+                        [directionLinks]="true" (pageChange)="loadPage($event)">
+                        <ng-template ngbPaginationPrevious>Prev</ng-template>
+                        <ng-template ngbPaginationNext>Next</ng-template>
+                    </ngb-pagination>
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

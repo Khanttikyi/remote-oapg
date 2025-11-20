@@ -1,0 +1,735 @@
+<app-header *ngIf="deviceType=='web'"></app-header>
+<div class="fullPage">
+  <div class="breadcrumbs" *ngIf="deviceType=='web'">
+    <div class="container">
+      <span class="backtooldPage"><a (click)="commonSrvc.back()" style="cursor: pointer;">Back</a></span>
+      <ul>
+        <li><a [routerLink]="['/']">Home</a></li>
+        <!-- <li><a [routerLink]="['/broker/projects/']">Projects</a></li> -->
+        <li *ngIf="propertyDetails && propertyDetails.project"><a
+            (click)="viewProject()">{{propertyDetails.project.name}}</a></li>
+        <li *ngIf="propertyDetails">{{propertyDetails.name}}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section_full propertyDetailPage">
+    <div class="container" *ngIf="propertyDetails">
+
+      <div class="projectinfo_top mb-4">
+        <div class="projectinfo_topLeft">
+          <div class="pEntity mb-2">{{propertyDetails.project.entity_name}}</div>
+          <h4 class="pTitle">{{propertyDetails.name}}</h4>
+          <div class="showStatus" *ngIf="propertyDetails.propertyStatus">{{propertyDetails.propertyStatus.name}}</div>
+          <div class="clearfix"></div>
+          <div class="flexjustify d-flex align-items-center justify-content-between">
+            <h6 class="pType">{{propertyDetails.property_type.name}}</h6>
+          </div>
+          <div class="pAddress mt-2">{{propertyDetails.address}}</div>
+
+          <div class="pFeatures mt-4">
+            <ul>
+              <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1"><img
+                  src="../assets/images/bed.svg" alt="icon" /><span>{{propertyDetails.property_feature.bedroom ?
+                  propertyDetails.property_feature.bedroom : 0}}</span></li>
+              <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 2"><img
+                  src="../assets/images/bed.svg" alt="icon" /><span>{{propertyDetails.property_feature.rooms_cabin ?
+                  propertyDetails.property_feature.rooms_cabin : 0}}</span></li>
+              <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/bathroom.svg"
+                  alt="icon" /><span>{{propertyDetails.property_feature.toilet ? propertyDetails.property_feature.toilet
+                  : 0}}</span></li>
+              <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/car.svg"
+                  alt="icon" /><span>{{propertyDetails.property_feature.car_space ?
+                  propertyDetails.property_feature.car_space : 0}}</span></li>
+              <li><img src="../assets/images/internal-icon.svg" alt="icon" /><span>{{propertyDetails.internal_size | currency:'AUD':'':'1.0-0'}}
+                  {{propertyDetails.property_internal_size_unit.name}}
+                  <!-- m<sup>²</sup> -->
+                </span></li>
+              <li><img src="../assets/images/area.svg" alt="icon" /><span>{{propertyDetails.external_size | currency:'AUD':'':'1.0-0'}}
+                  {{propertyDetails.property_external_size_unit.name}}
+                  <!-- m<sup>²</sup> -->
+                </span></li>
+
+              <li class="viewsList">{{propertyDetails.views_count}} views</li>
+              <li>{{propertyDetails.enquiry_count}} Enquires</li>
+              <li><span class="neworest">{{propertyDetails.new_or_established == 1 ? 'New' :
+                  propertyDetails.new_or_established == 2 ? 'Existing' : propertyDetails.new_or_established == 3 ?
+                  'Off-Plan' : ''}}</span></li>
+              <li><span class="neworest">{{propertyDetails.property_category == 1 ? 'RESIDENTIAL' :
+                  'COMMERCIAL'}}</span></li>
+            </ul>
+          </div>
+
+
+        </div>
+        <div class="projectinfo_topRight">
+          <span class="projectPrice me-2" *ngIf="propertyDetails.fixed_price != ''">AU$
+            {{propertyDetails.fixed_price | currency:'AUD':'':'1.0-0'}}</span> <span class="updatePriceLink mb-4"
+            *ngIf="propertyDetails.fixed_price != '' && (loginUserDetails.role_id == 1 || loginUserDetails.role_id == 11)"><a
+              href="javascript:void(0);">Update Price</a></span>
+          <span class="projectPrice me-2" *ngIf="propertyDetails.fixed_price == ''">AU$ {{propertyDetails.min_price |
+            currency:'AUD':'':'1.0-0'}} -
+            {{propertyDetails.max_price | currency:'AUD':'':'1.0-0'}}</span> <span class="updatePriceLink mb-4"
+            *ngIf="propertyDetails.fixed_price == '' && (loginUserDetails.role_id == 1 || loginUserDetails.role_id == 11)"><a
+              href="javascript:void(0);">Update Price</a></span>
+          <div class="clearfix"></div>
+        </div>
+      </div>
+      <div class="infoBoxfull discBoxOUter" >
+        <p class="mb-0" >
+          <small>
+            <strong>Disclaimer: </strong>OAPG has taken all reasonable steps to ensure that the information contained in this advertisement is true and correct but accepts no responsibility and disclaims all liability in respect to any errors, omissions, inaccuracies or misstatements contained in this advertisement. 
+          </small>
+        </p>
+      </div>
+      <div class="row setOrders">
+        <div class="col-lg-12 col-xl-9">
+          <div class="p_full_box">
+            <div class="p_full_box_header">
+              <div class="p_full_left">
+
+              </div>
+              <div class="p_full_right text-end">
+                <span class="status_of_deal pendingStatus me-2"
+                  *ngIf="propertyDetails.property_eoi_completed_count == 0">{{propertyDetails.property_eoi_completed_count}}
+                  EOIs Submitted</span>
+                <span class="status_of_deal approvedStatus"
+                  *ngIf="propertyDetails.property_eoi_completed_count > 0">{{propertyDetails.property_eoi_completed_count}}
+                  EOIs Submitted</span>
+              </div>
+            </div>
+            <div class="p_full_box_content">
+              <div class="p_full_left">
+                <h3>Expression of Interest</h3>
+              </div>
+              <div class="p_full_right text-end">
+                <a *ngIf="propertyDetails.property_eoi_count > 0 || propertyDetails.property_eoi_completed_count > 0"
+                  href="javascript:void(0);" class="btn btn-primary-line" (click)="navigateToEois()">View EOIs</a>
+              </div>
+            </div>
+            <ng-container *ngIf="propertyDetails && propertyDetails.eoi_buyer">
+              <div class="saperator_line"></div>
+              <h5 class="mb-3">Associated Buyer</h5>
+
+              <div class="associatedbuyerInfo">
+                <div class="associatedbuyerInfo-top">
+
+                  <div class="property_detailList">
+                    <div>
+                      <span class="pImgLeft"><img [src]="propertyDetails.eoi_buyer.buyer_profile"
+                          onerror="src='./assets/images/no-image.svg'" alt="logo"></span>
+                      <strong class="pTitle">{{propertyDetails.eoi_buyer.name}}</strong>
+                      <div class="emailvalue">{{propertyDetails.eoi_buyer.email}}</div>
+                      <div class="callvalue">{{propertyDetails.eoi_buyer.mobile}}</div>
+                    </div>
+
+                    <div class="associatedbuyer_options">
+                      <div><a><img src="../assets/images/chat-s-icon.svg" alt="icon" /></a></div>
+                      <div><a
+                          (click)="call(1,propertyDetails.eoi_buyer.buyer_id,propertyDetails.eoi_buyer.name,'')"><img
+                            src="../assets/images/call-s-icon.svg" alt="icon" /></a></div>
+                      <div><a
+                          (click)="call(0,propertyDetails.eoi_buyer.buyer_id,propertyDetails.eoi_buyer.name,'')"><img
+                            src="../assets/images/video-s-icon.svg" alt="icon" /></a></div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="associatedbuyerInfo-bottom mt-3 d-block">
+                  <div class="userinfoRow"><label>Price offered</label><strong>AU$
+                      {{propertyDetails.eoi_buyer.price_offered | currency:'AUD':'':'1.0-0'}}</strong></div>
+                  <div class="userinfoRow"><label>Deposit</label><strong>AU$
+                      {{propertyDetails.eoi_buyer.deposite | currency:'AUD':'':'1.0-0'}}</strong></div>
+                  <div class="userinfoRow"><label>EOI
+                      Date</label><strong>{{commonSrvc.getTransformedDate(propertyDetails.eoi_buyer.eoi_date)}}</strong>
+                  </div>
+                  <div class="userinfoRow"><label>Settlement
+                      Date</label><strong>{{commonSrvc.getTransformedDate(propertyDetails.eoi_buyer.settlement_date)}}</strong>
+                  </div>
+                  <div class="userinfoRow"><label>Conditions</label><strong>
+                      {{propertyDetails.eoi_buyer.conditions}}</strong></div>
+                  <div class="userinfoRow"><label>No. of Days</label><strong>
+                      {{propertyDetails.eoi_buyer.finance_days_contract}}</strong></div>
+                  <p class="mt-3"><a
+                      [href]="MEDIA_BUCKET_DOCUSIGN+BUYER_EOI+propertyDetails.eoi_buyer.envelope_id+'.pdf'"
+                      class="viewLink"
+                      (click)="handleFileNotFound($event,'eoi',propertyDetails.eoi_buyer.envelope_id+'.pdf')"
+                      target="_blank">View EOI</a></p>
+                </div>
+
+              </div>
+            </ng-container>
+          </div>
+          <div class="p_full_box"
+            *ngIf="propertyDetails && findCategory() && (findCategory().agent_status == 'completed' && findCategory().buyer_status == 'completed' && findCategory().seller_status == 'completed')">
+            <div class="p_full_box_header">
+              <div class="p_full_left">
+                <span class="datetimetext">{{commonSrvc.getTransformedDateTime(findCategory().contract_date)}}</span>
+              </div>
+              <div class="p_full_right text-end">
+                <span class="status_of_deal approvedStatus">Contract Executed</span>
+              </div>
+            </div>
+            <div class="p_full_box_content">
+              <div class="p_full_left">
+                <h3>Contract between Seller and Buyer</h3>
+                <p><a
+                    [href]="propertyDetails.property_category == 1 ? MEDIA_URL_DOCUMENT + BUYER_SELLER_CONTRACT_RESIDENTIAL + findCategory().contract_file: MEDIA_URL_DOCUMENT + BUYER_SELLER_CONTRACT_COMMERCIAL + findCategory().contract_file"
+                    class="viewLink" (click)="handleFileNotFound($event,'contract',findCategory().contract_file)"
+                    target="_blank">View Contract</a></p>
+
+              </div>
+              <div class="p_full_right text-end">
+
+              </div>
+            </div><br>
+
+            <div class="duedates_data">
+              <label>Deposit due date</label>
+              <strong>{{commonSrvc.getTransformedDate(findCategory().deposit_date)}}</strong>
+            </div>
+
+            <div class="duedates_data">
+              <label>Settlement date</label>
+              <strong>{{commonSrvc.getTransformedDate(findCategory().contract_date)}}</strong>
+            </div>
+
+            <div class="p_full_box"
+              *ngIf="propertyDetails.eoi_buyer && propertyDetails.eoi_buyer.approved_by_seller == 1 && propertyDetails && findCategory() && (findCategory().agent_status == 'completed' && findCategory().buyer_status == 'completed' && findCategory().seller_status == 'completed')">
+              <div class="p_full_box_header">
+                <div class="p_full_left">
+                  <span class="datetimetext"></span>
+                </div>
+                <div class="p_full_right text-end">
+                  <span class="status_of_deal"
+                    [ngClass]="!propertyDetails.property_final_deposit ? 'pendingStatus' : propertyDetails.property_final_deposit.status == 1 ? 'underreviewStatus' : 'approvedStatus'">{{!propertyDetails.property_final_deposit
+                    ? 'Unpaid' : propertyDetails.property_final_deposit.status == 1 ? 'Under Review' : 'Paid'}}</span>
+                </div>
+              </div>
+              <div class="p_full_box_content">
+                <div class="p_full_left">
+                  <h3>Deposit</h3>
+                  <h5 *ngIf="!propertyDetails.property_final_deposit">Amount (AU$ {{propertyDetails.eoi_buyer.deposite ?
+                    (propertyDetails.eoi_buyer.deposite | currency:'AUD':'':'1.0-0') : 0}})</h5>
+                  <h5 *ngIf="propertyDetails.property_final_deposit">Amount (AU$
+                    {{propertyDetails.property_final_deposit.deposite ? (propertyDetails.property_final_deposit.deposite
+                    | currency:'AUD':'':'1.0-0') :
+                    0}})</h5>
+
+                </div>
+                <div class="p_full_right text-end">
+                </div>
+              </div><br>
+
+              <div class="duedates_data">
+                <label>Deposit due date</label>
+                <strong>{{commonSrvc.getTransformedDate(findCategory().deposit_date)}}</strong>
+              </div>
+
+              <div class="duedates_data">
+                <label>Settlement date</label>
+                <strong>{{commonSrvc.getTransformedDate(findCategory().contract_date)}}</strong>
+              </div>
+            </div>
+            <div class="p_full_box"
+              *ngIf="propertyDetails && findCategory() && (findCategory().agent_status == 'completed' && findCategory().buyer_status == 'completed' && findCategory().seller_status == 'completed')">
+              <div class="p_full_box_header">
+                <div class="p_full_left">
+                  <span class="datetimetext"
+                    *ngIf="propertyDetails.finances">{{commonSrvc.getTransformedDateTime(propertyDetails.finances.createdAt)}}</span>
+                </div>
+                <div class="p_full_right text-end">
+                  <span class="status_of_deal"
+                    [ngClass]="!propertyDetails.finances && timeline[2].status == 0 ? 'pendingStatus' : propertyDetails.finances && propertyDetails.finances.status == 0 ? 'pendingStatus' : (propertyDetails.finances && propertyDetails.finances.status == 1) || (!propertyDetails.finances && timeline[2].status == 2) ? 'approvedStatus' : propertyDetails.finances && propertyDetails.finances.status == 2 ? 'rejectedStatus':''">{{!propertyDetails.finances
+                    && timeline[2].status == 0
+                    ? 'Not Applied' : propertyDetails.finances && propertyDetails.finances.status == 0 ? 'Pending'
+                    : (propertyDetails.finances && propertyDetails.finances.status == 1) || (!propertyDetails.finances
+                    && timeline[2].status == 2) ? 'Approved' :
+                    propertyDetails.finances && propertyDetails.finances.status == 2 ? 'Rejected':''}}</span>
+                </div>
+              </div>
+              <div class="p_full_box_content">
+                <div class="p_full_left">
+                  <h3>Finance Status </h3>
+                </div>
+                <div class="p_full_right text-end">
+                </div>
+              </div>
+              <p *ngIf="propertyDetails && propertyDetails.finances"><a href="javascript:void(0);" class="viewLink"
+                  (click)="viewFinanceStatus(project_id,property_id,propertyDetails.finances.id)">View Details</a></p>
+              <div *ngIf="propertyDetails && propertyDetails.finances" class="userinfoRow"><label>Finance Application
+                  ID</label><strong>{{propertyDetails.finances.finance_unique_id}}</strong></div>
+              <ng-container *ngIf="propertyDetails && propertyDetails.property_final_extend_settlement_date">
+                <app-timer [expiryDate]="propertyDetails.property_final_extend_settlement_date.settlement_date">
+                </app-timer>
+              </ng-container>
+            </div>
+
+            <div class="p_full_box"
+              *ngIf="propertyDetails && !propertyDetails.eoi_buyer && propertyDetails.eoi_done == 1 && (!propertyDetails.finances || propertyDetails.finances && (propertyDetails.finances.lender_id != loginUserDetails.id))">
+              <div class="p_full_box_header">
+                <div class="p_full_left">
+                  <span class="datetimetext"></span>
+                </div>
+                <div class="p_full_right text-end">
+                  <span class="status_of_deal"></span>
+                </div>
+              </div>
+              <div class="p_full_box_content">
+                <div class="p_full_left">
+
+                </div>
+                <div class="p_full_right text-end">
+
+                </div>
+              </div>
+              <div class="infoBoxfull declinedBoxfull">Sorry you
+                missed this property if there is any update will keep you posted.</div>
+
+              <!-- <a href="javascript:void(0);" class="btn btn-primary btn-sm mt-3">View Other Relevant Properties</a> -->
+            </div>
+            <ngx-gallery *ngIf="propertyDetails && propertyDetails.property_media.length" [options]="galleryOptions"
+              [images]="galleryImages" class="ngx-gallery"></ngx-gallery>
+            <ngx-gallery *ngIf="propertyDetails && !propertyDetails.property_media.length" [options]="galleryOptions"
+              [images]="noGalleryImages" class="ngx-gallery"></ngx-gallery>
+
+            <div class="p_infos mb-4 mt-4 pb-3">
+              <h2 class="section-title mb-4">Description</h2>
+              <div class="descriptiondetail">
+                <p *ngIf="!isMore">{{propertyDetails.description.substr(0,200)}}</p>
+
+                <p *ngIf="isMore" class="less_content">
+                  {{propertyDetails.description.substr(0,propertyDetails.description.length)}}</p>
+                <div class="clearfix"></div>
+                <div *ngIf="!isMore && propertyDetails.description.length > 200" class="readmore_link mt-2"
+                  id="readmore" (click)="isMore = !isMore">Read more</div>
+                <div *ngIf="isMore" class="readmore_link mt-2 less" id="readless" (click)="isMore = !isMore">Read less
+                </div>
+              </div>
+
+              <div class="property_googlemap mt-5">
+                <div class="googlemap">
+                  <agm-map [zoom]="zoom" [usePanning]="true" [mapDraggable]="true" [mapTypeControl]='true'
+                  [latitude]="commonSrvc.getInNumber(propertyDetails.lat)" [longitude]="commonSrvc.getInNumber(propertyDetails.long)">
+                  <agm-marker [latitude]="propertyDetails.lat" [longitude]="propertyDetails.long">
+                  </agm-marker>
+                </agm-map>
+                  <!-- <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d2400906.064610391!2d135.86995677403684!3d-28.29884408432754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1672400443862!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" lat="propertyDetails.lat" lang="propertyDetails.long"></iframe> -->
+                </div>
+              </div>
+
+            </div>
+
+            <div class="p_infos mb-4 pb-2">
+              <h2 class="section-title mb-4">Sizes</h2>
+              <ul class="featuresShow">
+                <li><span>Internal size</span><strong>{{propertyDetails.internal_size | currency:'AUD':'':'1.0-0'}}
+                    {{propertyDetails.property_internal_size_unit.name}}
+                    <!-- m<sup>2</sup> -->
+                  </strong></li>
+                <li><span>External size</span><strong>{{propertyDetails.external_size | currency:'AUD':'':'1.0-0'}}
+                    {{propertyDetails.property_external_size_unit.name}}
+                    <!-- m<sup>2</sup> -->
+                  </strong></li>
+              </ul>
+            </div>
+
+            <div class="p_infos mb-4 pb-2">
+              <h2 class="section-title mb-4">Features & Details</h2>
+              <ul class="featuresShow">
+                <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 2">
+                  <span>Rooms / Cabin</span><strong>{{propertyDetails.property_feature.rooms_cabin ?
+                    propertyDetails.property_feature.rooms_cabin : 0}}</strong>
+                </li>
+                <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1">
+                  <span>Bedroom</span><strong>{{propertyDetails.property_feature.bedroom ?
+                    propertyDetails.property_feature.bedroom : 0}}</strong>
+                </li>
+                <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1">
+                  <span>Bathroom</span><strong>{{propertyDetails.property_feature.bathroom ?
+                    propertyDetails.property_feature.bathroom : 0}}</strong>
+                </li>
+                <li *ngIf="propertyDetails.property_feature"><span>Car
+                    Space</span><strong>{{propertyDetails.property_feature.car_space ?
+                    propertyDetails.property_feature.car_space : 0}}</strong></li>
+                <li *ngIf="propertyDetails.property_feature">
+                  <span>Toilets</span><strong>{{propertyDetails.property_feature.toilet ?
+                    propertyDetails.property_feature.toilet : 0}}</strong>
+                </li>
+                <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1"><span>Living
+                    areas</span><strong>{{propertyDetails.property_feature.living_area ?
+                    propertyDetails.property_feature.living_area : 0}}</strong></li>
+              </ul>
+
+
+              <h3 class="section-title mb-4 mt-4"
+                *ngIf="propertyDetails && propertyDetails.outdoor_features && propertyDetails.outdoor_features && propertyDetails.outdoor_features.feature_attr.length">
+                Outdoor features</h3>
+              <ul class="featuresShow" *ngIf="propertyDetails && propertyDetails.outdoor_features">
+                <li *ngFor="let outdoor of propertyDetails.outdoor_features.feature_attr"><span>{{outdoor.name}}</span>
+                </li>
+              </ul>
+
+              <h3 class="section-title mb-4 mt-4"
+                *ngIf="propertyDetails && propertyDetails.indoor_features && propertyDetails.indoor_features && propertyDetails.indoor_features.feature_attr.length">
+                Indoor features</h3>
+              <ul class="featuresShow" *ngIf="propertyDetails && propertyDetails.indoor_features">
+                <li *ngFor="let indoor of propertyDetails.indoor_features.feature_attr"><span>{{indoor.name}}</span>
+                </li>
+              </ul>
+
+              <h3 class="section-title mb-4 mt-4"
+                *ngIf="propertyDetails && propertyDetails.climate_control_features && propertyDetails.climate_control_features && propertyDetails.climate_control_features.feature_attr.length">
+                Climate control & energy</h3>
+              <ul class="featuresShow" *ngIf="propertyDetails && propertyDetails.climate_control_features">
+                <li *ngFor="let climate of propertyDetails.climate_control_features.feature_attr">
+                  <span>{{climate.name}}</span>
+                </li>
+              </ul>
+
+              <h3 class="section-title mb-4 mt-4"
+                *ngIf="(propertyDetails && propertyDetails.tenure_type || propertyDetails.tenure_type == null) && propertyDetails.property_category == 2">
+                Tenure type</h3>
+              <ul class="featuresShow"
+                *ngIf="(propertyDetails && propertyDetails.tenure_type || propertyDetails.tenure_type == null) && propertyDetails.property_category == 2">
+                <li>
+                  <span>{{propertyDetails.tenure_type == null ? 'Any' : propertyDetails.tenure_type}}</span>
+                </li>
+              </ul>
+
+              <h3 class="section-title mb-4 mt-4"
+                *ngIf="(propertyDetails && propertyDetails.nabers_energy_rating || propertyDetails.nabers_energy_rating == null) && propertyDetails.property_category == 2">
+                NABERS energy rating</h3>
+              <ul class="featuresShow"
+                *ngIf="(propertyDetails && propertyDetails.nabers_energy_rating || propertyDetails.nabers_energy_rating == null) && propertyDetails.property_category == 2">
+                <li>
+                  <span>{{propertyDetails.nabers_energy_rating == null ? 'Any' :
+                    propertyDetails.nabers_energy_rating}}</span>
+                </li>
+              </ul>
+
+            </div>
+
+
+
+            <div class="p_infos mb-4 pb-2"
+              *ngIf="propertyDetails.fp_external_link || propertyDetails.fp_floor_plan || propertyDetails.fp_3d_tour">
+              <h2 class="section-title mb-4">Floor plan and tours</h2>
+              <ul class="featuresShow_link">
+                <li *ngIf="propertyDetails.fp_external_link"><a [href]="propertyDetails.fp_external_link"
+                    target="_blank"><img src="./assets/images/external-link.svg" alt="icon" />&nbsp;&nbsp;External
+                    Link</a></li>
+                <li *ngIf="propertyDetails.fp_floor_plan"><a
+                    [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+propertyDetails.fp_floor_plan" target="_blank"
+                    id="floorplan"><img src="./assets/images/floor-plan.svg" alt="icon" />&nbsp;&nbsp;Floor plan</a>
+                </li>
+                <li *ngIf="propertyDetails.fp_3d_tour"><a
+                    [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+propertyDetails.fp_3d_tour" target="_blank"><img
+                      src="./assets/images/3dtour.svg" alt="icon" />&nbsp;&nbsp;3D Tour</a></li>
+              </ul>
+            </div>
+
+
+
+
+            <div class="p_infos mb-4 pb-2" *ngIf="propertyDetails && propertyDetails.fp_tour_video">
+              <h2 class="section-title mb-4">Property video</h2>
+              <div class="video_or_Plan videoCase">
+                <span class="vids_play_icon" (click)="isVideoOpen = !isVideoOpen"></span>
+                <img src="../assets/images/pd_1.jpg" alt="image" />
+              </div>
+              <div class="custom_modal" *ngIf="isVideoOpen">
+                <div class="close_custom_modal" (click)="isVideoOpen = false"></div>
+                <div class="videoModalBox">
+                  <video controls>
+                    <source [src]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+propertyDetails.fp_tour_video"
+                      type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="p_infos"
+              *ngIf="propertyDetails && propertyDetails.property_document && propertyDetails.property_document.length">
+              <h2 class="section-title mb-4">Property documents</h2>
+
+              <div class="property_uploaded_docs" *ngFor="let doc of propertyDetails.property_document">
+                <strong>{{doc.document_type_name}}</strong><a
+                  [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+doc.name" download="doc.name"
+                  target="_blank">{{doc.name}}</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-lg-12 col-xl-3">
+
+          <div class="assigned_box greyav_box">
+            <div class="d-flex w-100 align-items-center justify-content-between">
+              <h3 class="titleofassigned w-auto">Appraisal</h3>
+              <a *ngIf="propertyDetails && propertyDetails.property_appraisals"
+                [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+APPRAISAL_PATH+propertyDetails.property_appraisals.document"
+                target="_blank" class="statusValueBox viewformStatus m-0"
+                (click)="handleFileNotFound($event,'appraisal', propertyDetails.property_appraisals.document)"><img
+                  src="../assets/images/downloadForm.svg" alt="icon"> View</a>
+            </div>
+            <div class="proav_col" *ngIf="propertyDetails && propertyDetails.property_appraisals">
+              <div class="proav_icon"><img src="../assets/images/appraisalicon.svg" alt="icon"></div>
+              <div class="proav_cont">
+                <label>AU$ {{propertyDetails.property_appraisals.current_market_value |
+                  currency:'AUD':'':'1.0-0'}}</label>
+                <span>On {{commonSrvc.getTransformedDate(propertyDetails.property_appraisals.appraisal_date)}}</span>
+                <span class="mt-2">By {{propertyDetails.property_appraisals.user_name}}</span>
+              </div>
+            </div>
+            <ng-container *ngIf="propertyDetails && !propertyDetails.property_appraisals">
+              <a href="javascript:void(0);" class="btn btn-primary btn-sm"
+                (click)="uploadAppraisalValuation(propertyDetails.id,true)">Upload Appraisal</a>
+            </ng-container>
+            <div class="saperator_line"
+              *ngIf="propertyDetails && ((propertyDetails.property_valuations && propertyDetails.property_appraisals) || (!propertyDetails.property_valuations && !propertyDetails.property_appraisals) || (!propertyDetails.property_valuations && propertyDetails.property_appraisals) || (propertyDetails.property_valuations && !propertyDetails.property_appraisals))">
+            </div>
+
+            <div class="d-flex w-100 align-items-center justify-content-between">
+              <h3 class="titleofassigned w-auto">Valuation</h3>
+              <a *ngIf="propertyDetails && propertyDetails.property_valuations"
+                [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+VALUTION_PATH+propertyDetails.property_valuations.document"
+                target="_blank" class="statusValueBox viewformStatus m-0"
+                (click)="handleFileNotFound($event,'valution', propertyDetails.property_valuations.document)"><img
+                  src="../assets/images/downloadForm.svg" alt="icon"> View</a>
+            </div>
+            <div class="proav_col" *ngIf="propertyDetails && propertyDetails.property_valuations">
+              <div class="proav_icon"><img src="../assets/images/appraisalicon.svg" alt="icon"></div>
+              <div class="proav_cont">
+                <label>AU$ {{propertyDetails.property_valuations.current_market_value |
+                  currency:'AUD':'':'1.0-0'}}</label>
+                <span>On {{commonSrvc.getTransformedDate(propertyDetails.property_valuations.valuation_date)}}</span>
+                <span class="mt-2">By {{propertyDetails.property_valuations.user_name}}</span>
+              </div>
+            </div>
+            <ng-container *ngIf="propertyDetails && !propertyDetails.property_valuations">
+              <a href="javascript:void(0);" class="btn btn-primary btn-sm"
+                (click)="uploadAppraisalValuation(propertyDetails.id,false)">Upload Valuation</a>
+            </ng-container>
+          </div>
+
+          <div class="assigned_box" *ngIf="agents && agents.length;">
+            <h3 class="titleofassigned">Assigned Real Estate Agents</h3>
+            <div class="overflow_users">
+              <div class="d-block w-100 mb-3" *ngFor="let agent of agents; let i=index;">
+                <ng-container
+                  *ngIf="!propertyDetails.deals || (propertyDetails.deals && !propertyDetails.deals.agent_id)">
+                  <div class="assigned_user">
+                    <div class="assigned_user_img">
+                      <a href="javascript:void(0);"><img [src]="MEDIA_URL+USER_IMAGE_PATH+agent.profile_image"
+                          onerror="src='./assets/images/no-image.svg'" alt="image" /></a>
+                    </div>
+                    <div class="assigned_user_info">
+                      <strong><a href="javascript:void(0);">{{agent.first_name}}
+                          {{agent.last_name}}</a></strong>
+                      <div *ngIf="agent.is_review_rating_hide" class="ratingvalues">{{agent.rating}} <span>(agent.review_count reviews)</span></div>
+                      <div class="callvalue">{{agent.mobile_no}}</div>
+                      <div class="clearfix"></div>
+                      <div class="statusValueBox pendingStatus" *ngIf="!agent.agent_status">Form 6 pending</div>
+                      <div class="statusValueBox senttoStatus doubleLineBtn"
+                        *ngIf="agent.agent_status && (agent.agent_status == 'sent' && agent.admin_status == '')">Form 6
+                        sent
+                        to real estate agent</div>
+                      <div class="statusValueBox underReviewStatus"
+                        *ngIf="agent.agent_status && (agent.agent_status == 'completed' && agent.admin_status == '')">
+                        Form
+                        6
+                        under review</div>
+                    </div>
+                  </div>
+                </ng-container>
+                <ng-container
+                  *ngIf="propertyDetails.deals && propertyDetails.deals.agent_id && agent.agent_id == propertyDetails.deals.agent_id">
+                  <div class="assigned_user">
+                    <div class="assigned_user_img">
+                      <a href="javascript:void(0);"><img [src]="MEDIA_URL+USER_IMAGE_PATH+agent.profile_image"
+                          onerror="src='./assets/images/no-image.svg'" alt="image" /></a>
+                    </div>
+                    <div class="assigned_user_info">
+                      <strong><a href="javascript:void(0);">{{agent.first_name}}
+                          {{agent.last_name}}</a></strong>
+                      <div *ngIf="agent.is_review_rating_hide" class="ratingvalues">{{agent.rating}} <span>({{agent.review_count}} reviews)</span></div>
+                      <div class="callvalue">{{agent.mobile_no}}</div>
+                      <div class="chatAnchors">
+                        <span><a href="javascript:void(0);"><img src="../assets/images/chat-s-icon.svg"
+                              alt="icon"></a></span>
+                        <span (click)="call(1,agent.agent_id,agent.first_name,agent.last_name)"><a
+                            href="javascript:void(0);"><img src="../assets/images/call-s-icon.svg"
+                              alt="icon"></a></span>
+                        <span (click)="call(0,agent.agent_id,agent.first_name,agent.last_name)"><a
+                            href="javascript:void(0);"><img src="../assets/images/video-s-icon.svg"
+                              alt="icon"></a></span>
+                      </div>
+                      <div class="clearfix"></div>
+                      <div class="statusValueBox pendingStatus" *ngIf="!agent.agent_status">Form 6 pending</div>
+                      <div class="statusValueBox senttoStatus doubleLineBtn"
+                        *ngIf="agent.agent_status && (agent.agent_status == 'sent' && agent.admin_status == '')">Form 6
+                        sent
+                        to real estate agent</div>
+                      <div class="statusValueBox underReviewStatus"
+                        *ngIf="agent.agent_status && (agent.agent_status == 'completed' && agent.admin_status == '')">
+                        Form
+                        6
+                        under review</div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div class="assigned_box" *ngIf="lawyers && lawyers.length;">
+            <h3 class="titleofassigned">Assigned Lawyer(s)</h3>
+            <div class="overflow_users">
+              <div class="assigned_user" *ngFor="let lawyer of lawyers; let i=index;">
+                <div class="assigned_user_img">
+                  <a href="javascript:void(0);" (click)="navigateToLawyerDetail(lawyer.lawyer_id)"><img
+                      [src]="MEDIA_URL+USER_IMAGE_PATH+lawyer.profile_image"
+                      onerror="src='./assets/images/no-image.svg'" alt="image" /></a>
+                </div>
+                <div class="assigned_user_info">
+                  <strong><a href="javascript:void(0);"
+                      (click)="navigateToLawyerDetail(lawyer.lawyer_id)">{{lawyer.company_name}}
+                      <!-- {{lawyer.last_name}} -->
+                    </a></strong>
+                  <div *ngIf="lawyer.is_review_rating_hide" class="ratingvalues">{{lawyer.rating}} <span>({{lawyer.review_count}} reviews)</span></div>
+                  <div class="callvalue">{{lawyer.mobile_no}}</div>
+                  <div class="chatAnchors">
+                    <span><a href="javascript:void(0);"><img src="../assets/images/chat-s-icon.svg"
+                          alt="icon"></a></span>
+                    <!-- <span (click)="call(1,lawyer.lawyer_id,lawyer.first_name,lawyer.last_name)"><a
+                        href="javascript:void(0);"><img src="../assets/images/call-s-icon.svg" alt="icon"></a></span>
+                    <span (click)="call(0,lawyer.lawyer_id,lawyer.first_name,lawyer.last_name)"><a
+                        href="javascript:void(0);"><img src="../assets/images/video-s-icon.svg" alt="icon"></a></span> -->
+                        <span (click)="call(1,lawyer.lawyer_id,lawyer.company_name,'')"><a
+                          href="javascript:void(0);"><img src="../assets/images/call-s-icon.svg" alt="icon"></a></span>
+                      <span (click)="call(0,lawyer.lawyer_id,lawyer.company_name,'')"><a
+                          href="javascript:void(0);"><img src="../assets/images/video-s-icon.svg" alt="icon"></a></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="assigned_box" *ngIf="brokers && brokers.length;">
+            <h3 class="titleofassigned">Assigned Brokers</h3>
+            <div class="overflow_users">
+              <div class="assigned_user" *ngFor="let broker of brokers; let i=index;">
+                <div class="assigned_user_img">
+                  <a href="javascript:void(0);" (click)="navigateToBrokerDetail(broker.broker_id)"><img
+                      [src]="MEDIA_URL+USER_IMAGE_PATH+broker.profile_image"
+                      onerror="src='./assets/images/no-image.svg'" alt="image" /></a>
+                </div>
+                <div class="assigned_user_info">
+                  <strong><a href="javascript:void(0);"
+                      (click)="navigateToBrokerDetail(broker.broker_id)">{{broker.company_name}}
+                      <!-- {{broker.last_name}} -->
+                    </a></strong>
+                  <div *ngIf="broker.is_review_rating_hide" class="ratingvalues">{{broker.rating}} <span>({{broker.review_count}} reviews)</span></div>
+                  <div class="callvalue">{{broker.mobile_no}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="section_full greyBg regularUpdates">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-9">
+            <h2 class="section-title mb-4"
+              *ngIf="(regularUpdates && regularUpdates.length)">
+              Regular Updates</h2>
+            <div class="previous_added" *ngIf="regularUpdates && regularUpdates.length">
+  
+  
+              <div class="previous_added_list" *ngFor="let regular of regularUpdates; let i=index;">
+                <div class="listContents">
+                  <label class="listDate">{{commonSrvc.getTransformedDate(regular.createdAt)}}</label>
+                  <p>{{regular.description}}</p>
+                </div>
+                <div class="listImg">
+                  <span *ngFor="let images of regular.property_regular_update_images"
+                    (click)="openGallery(images.image)"><img [src]="MEDIA_URL+PROPERTY_REGULAR_UPDATE_PATH+images.image"
+                      onerror="src='./assets/images/no-image.svg'" alt="image" /></span>
+                </div>
+              </div>
+  
+              <div class="readmore_link mt-4" id="readmore"
+                *ngIf="(regularUpdateCount && regularUpdateCount > 1) && (regularUpdateCount != page)"
+                (click)="showMore()">Show more</div>
+  
+            </div>
+  
+          </div>
+  
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+  <div class="progressBarBox" *ngIf="timeline && timeline.length && propertyDetails.eoi_buyer">
+    <div class="container">
+      <h6>Progress so far...</h6>
+      <div class="pbSteps">
+        <div class="pbSteps_col completed_stage">
+          <div class="pbsNumber"><span>1</span></div>
+          <div class="pbstext">
+            <h5>EOI Approved</h5>
+            <p>{{commonSrvc.getTransformedDateTime(timeline[0].updatedAt)}}</p>
+          </div>
+        </div>
+        <div class="pbSteps_col"
+          [ngClass]="timeline[1] && timeline[1].status == 0 ? 'next_stage' : timeline[1].status == 1 ? 'inprogress_stage' : timeline[1].status == 2 ? 'completed_stage' : ''">
+          <div class="pbsNumber"><span>2</span></div>
+          <div class="pbstext">
+            <h5>Contract Executed</h5>
+            <p *ngIf="timeline[1]">{{commonSrvc.getTransformedDateTime(timeline[1].updatedAt)}}</p>
+          </div>
+        </div>
+        <!-- <div class="pbSteps_col inprogress_stage">
+        <div class="pbsNumber"><span>3</span></div>
+        <div class="pbstext">
+          <h5>Deposit Paid</h5>
+          <p>12 Jun, 2023 11:46 am</p>
+        </div>
+      </div> -->
+        <div class="pbSteps_col"
+          [ngClass]="timeline[1] && timeline[1].status != 2 ? 'paybalancestep' : timeline[1].status == 2 && timeline[2].status == 0 ? 'next_stage' : timeline[2].status == 1 ? 'inprogress_stage' : timeline[2].status == 2 ? 'completed_stage':''">
+          <div class="pbsNumber"><span>3</span></div>
+          <div class="pbstext">
+            <h5>Apply for Finance</h5>
+            <p *ngIf="timeline[2]">{{commonSrvc.getTransformedDateTime(timeline[2].updatedAt)}}</p>
+          </div>
+        </div>
+        <div class="pbSteps_col"
+          [ngClass]="timeline[2] && timeline[2].status != 2 ? 'paybalancestep' : timeline[2].status == 2 && timeline[4].status == 0 ? 'next_stage' : timeline[4].status == 2 ? 'completed_stage' : ''">
+          <div class="pbsNumber"><span>4</span></div>
+          <div class="pbstext">
+            <h5>Pay Balance ($)</h5>
+            <p *ngIf="findCategory()" [ngClass]="timeline[4].status == 0 ? 'duedatestext':''">Settlement date
+              {{timeline[4].status == 2 ? commonSrvc.getTransformedDate(timeline[4].updatedAt) :
+              commonSrvc.getTransformedDate(findCategory().contract_date)}}</p>
+          </div>
+        </div>
+
+        <div class="paybalanceimg"></div>
+      </div>
+    </div>
+  </div>
+  <app-landing-footer *ngIf="deviceType=='web'"></app-landing-footer>

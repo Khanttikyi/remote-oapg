@@ -1,0 +1,286 @@
+<app-header></app-header>
+
+<div class="fullPage">
+  <div class="breadcrumbs">
+    <div class="container">
+      <span class="backtooldPage"><a [routerLink]="['/builder/projects/'+' ']">Back</a></span>
+      <ul>
+        <li><a [routerLink]="['/builder']">Home</a></li>
+        <li><a [routerLink]="['/builder/projects/'+' ']">Manage Projects</a></li>
+        <li *ngIf="projectData && projectData.name">{{projectData.name}}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section_full">
+    <div class="container">
+
+
+      <div class="projectDetails" *ngIf="projectData && projectData.name">
+        <div class="projectBanner"><img [src]="MEDIA_URL+BANNER_PATH+projectData.banner"
+          onerror="src='./assets/images/no-image.svg'" alt="image" /></div>
+        <div class="projectInfo">
+          <div class="projectinfo_logo"><img [src]="MEDIA_URL+LOGO_PATH+projectData.logo"
+            onerror="src='./assets/images/no-image.svg'" alt="logo" /></div>
+          <div class="projectinfo_box">
+            <div class="projectinfo_top">
+              <div class="projectinfo_topLeft">
+                <h4 class="pTitle">{{projectData.name}}</h4>
+                <div class="showStatus">{{projectData.projectstatus.name}}</div>
+                <div class="neworest" *ngIf="projectData && projectData.project_category">{{projectData.project_category == 1 ? 'RESIDENTIAL' : 'COMMERCIAL'}}</div>
+                <div class="clearfix"></div>
+                <div class="flexjustify d-flex align-items-center justify-content-between">
+                  <h6 class="pType">{{projectData.project_type.name}}</h6>
+                </div>
+                <div class="pAddress mt-2">{{projectData.project_suburb.name}}</div>
+                <div class="pEntity mt-2">{{projectData.project_entity.name}}</div>
+              </div>
+              <div class="projectinfo_topRight">
+                <a class="btn btn-green btn-sm" (click)="findPropertiesForForm6(false)">Form 6</a>
+                <a href="javascript:void();" class="btn btn-green btn-sm" (click)="findPropertiesForForm6(true)"><img src="../assets/images/expiringicon.svg" alt="icon">&nbsp; Expiring Form 6</a>
+                <a href="javascript:void(0);" (click)="editProject('/builder/update-project/'+projectData.id+'/'+projectData.entity_id)" class="btn btn-default btn-sm">Edit</a>
+                <a *ngIf="!projectData.properties.results.length" (click)="confirmDelete(projectData.id, 'project')" class="btn btn-delete btn-sm">Delete</a>
+              </div>
+            </div>
+            <div class="projectDescc mt-3">{{projectData.description}}</div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="contractWith mt-5 mb-5" *ngIf="projectData && !projectData.contract_sales">
+        <div class="contractIcon"><img src="../assets/images/contracticon.svg" alt="icon"/></div>
+        <div class="contract_info">
+          <h3>Begin a new contract with OAPG</h3>
+          <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+        </div>
+        <a href="javascript:void(0);" class="btn btn-primary" (click)="contractNow()">Contract Now</a>
+      </div>
+
+      <div class="contractWith mt-5 mb-5" *ngIf="projectData && projectData.contract_sales && (projectData.contract_sales.seller_status == 'sent' && projectData.contract_sales.admin_status == '')">
+        <div class="contractIcon"><img src="../assets/images/contracticon.svg" alt="icon"/></div>
+        <div class="contract_info">
+          <h3>Begin a new contract with OAPG</h3>
+          <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+        </div>
+        <label class="contractsent" style="font-size: 15px; color: #1A5AD9; font-weight: 500; background: #E1EBFF; padding: 8px 12px; border-radius: 30px; display: inline-block; margin: 0; ">Contract sent to seller</label>
+      </div>
+
+      <div class="contractWith underReview mt-5 mb-5" *ngIf="projectData && projectData.contract_sales && (projectData.contract_sales.seller_status == 'completed' && projectData.contract_sales.admin_status == '')">
+        <div class="contractIcon"><img src="../assets/images/contracticon.svg" alt="icon"/></div>
+        <div class="contract_info">
+          <h3>Contract being reviewed with OAPG</h3>
+          <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+        </div>
+      </div>
+
+      <div class="contractWith contractDone mt-5 mb-5" *ngIf="projectData && projectData.contract_sales && (projectData.contract_sales.seller_status == 'completed' && projectData.contract_sales.admin_status == 'completed')">
+        <div class="contractIcon"><img src="../assets/images/contractDone.svg" alt="icon"/></div>
+        <div class="contract_info">
+          <h3>Contract Complete with OAPG</h3>
+          <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+        </div>
+        <a [href]="MEDIA_BUCKET_DOCUSIGN+DOCUSIGN_CONTRACT_SALES+projectData.contract_sales.completed_doc_file" target="_blank" class="btn btn-primary" (click)="handleFileNotFound($event,'sales')">View Contract</a>
+      </div>
+
+
+      <h2 class="section-title" id="propertiesList">Properties</h2>
+
+      <div class="filtersSec">
+        <div class="searchfilter">
+          <span class="searchfilterbtn" (click)="searchByText()"><img src="../assets/images/search.svg" alt="search"/></span>
+          <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+          (keyup.enter)="searchByText()"/>
+        </div>
+        <div class="filterClick" (click)="isFilterOpen=!isFilterOpen"><img src="../assets/images/filter.svg" alt="filter"/></div>
+        <div class="filtersSec_left" [ngClass]="isFilterOpen? 'd-block' : 'd-none' ">
+        <span class="closeFilter" (click)="isFilterOpen=false"></span>                
+          <!-- <div class="form-group">
+            <label class="form-label">Sort</label>
+            <select class="form-control form-select" id="status" [(ngModel)]="status"
+            (change)="onStatusChange($event)">
+            <option *ngFor="let status of statusMaster" [value]="status.id">{{status.name}}</option>
+            </select>
+          </div> -->
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select class="form-control form-select" id="type" [(ngModel)]="type" (change)="onTypeChange($event)">
+              <option *ngFor="let type of typeMaster" [value]="type.id">{{type.name}}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-control form-select" [(ngModel)]="category" (change)="onCategoryChange($event)">
+              <option value="">All</option>
+              <option value="1">New</option>
+              <option value="2">Existing</option>
+              <option value="3">Off-Plan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-control form-select" id="type" [(ngModel)]="status" (change)="onStatusChange($event)">
+              <option *ngFor="let st of propertyStatus" [value]="st.id">{{st.name}}</option>
+            </select>
+          </div>
+        </div>
+        <div class="filtersSec_right">
+          <a href="javascript:void(0);" class="btn btn-default" (click)="addProperty()">Add Property</a>
+        </div>
+      </div>
+
+
+      <ng-container
+        *ngIf="projectData && projectData.properties && projectData.properties.results && projectData.properties.results.length; else noData;">
+        <div class="row propertiesAll topPaddingInMobile">
+
+              <div class="col-xl-4 col-md-6" *ngFor="let property of projectData.properties.results; let i=index;">
+                <div class="property_item mt-4">
+                  <div class="propertieViews">{{property.views_count}}</div>
+                  <div class="property_itemGallery">
+                    <div *ngIf="property.propertyStatus" class="showStatus" [ngClass]="property.propertyStatus.name == 'Sold' ? 'sold' : ''">{{property.propertyStatus.name}}</div>
+                    <div class="propertieViews">{{property.views_count}}</div>
+
+                    <owl-carousel-o [options]="propertiesInnerConfig">
+                      <ng-container *ngIf="property.property_media.length">
+                      <ng-template carouselSlide *ngFor="let property_images of property.property_media;">
+                        <a href="javascript:void(0);" class="recentPropCaroImgs" (click)="viewProperty(property.id)"><img
+                            [src]="MEDIA_URL+PROPERTY_GALLERY_PATH+property_images.filename" onerror="src='./assets/images/no-image.svg'" class="d-block w-100" alt="property" /></a>
+                      </ng-template>
+                    </ng-container>
+                    <ng-container *ngIf="!property.property_media.length">
+                    <ng-template carouselSlide>
+                      <a href="javascript:void(0);" class="recentPropCaroImgs" (click)="viewProperty(property.id)"><img
+                          src="./assets/images/no-image.svg" class="d-block w-100" alt="property" /></a>
+                    </ng-template>
+                    </ng-container>
+                    </owl-carousel-o>
+                  </div>
+                  <div class="property_itemContent">
+                    <div class="p_itemTop" (click)="viewProperty(property.id)">
+                      <a href="javascript:void(0);" class="propertyLink"></a>
+                      <h4 class="pTitle">{{property.name}}</h4>
+                      <div class="flexjustify d-flex align-items-center justify-content-between">
+                        <h6 class="pType">{{property.property_type.name}}</h6>
+                        <h6 class="pType">{{property.enquiry_count}} Enquires</h6>
+                      </div>
+                      <div class="pAddress">{{property.address}}</div>
+                      <div class="pFeatures">
+                        <ul>
+                          <li *ngIf="property.property_feature && property.property_category == 1"><img src="../assets/images/bed.svg" alt="icon" /><span>{{property.property_feature.bedroom ? property.property_feature.bedroom : 0}}</span></li>
+                          <li *ngIf="property.property_feature && property.property_category == 2"><img src="../assets/images/bed.svg" alt="icon" /><span>{{property.property_feature.rooms_cabin ? property.property_feature.rooms_cabin : 0}}</span></li>
+                          <li  *ngIf="property.property_feature"><img src="../assets/images/bathroom.svg" alt="icon" /><span>{{property.property_feature.toilet ? property.property_feature.toilet : 0}}</span></li>
+                          <li  *ngIf="property.property_feature"><img src="../assets/images/car.svg" alt="icon" /><span>{{property.property_feature.car_space ? property.property_feature.car_space : 0}}</span></li>
+                          <li><img src="../assets/images/internal-icon.svg" alt="icon"/><span>{{property.internal_size | currency:'AUD':'':'1.0-0'}} {{property.property_internal_size_unit.name}} 
+                            <!-- m<sup>²</sup> -->
+                          </span></li>
+                          <li><img src="../assets/images/area.svg" alt="icon" /><span>{{property.external_size | currency:'AUD':'':'1.0-0'}} {{property.property_external_size_unit.name}}
+                            <!-- m<sup>²</sup> -->
+                          </span></li>
+                        </ul>
+                      </div>
+                      <div class="pPrice" *ngIf="property.fixed_price != ''">AU$ {{property.fixed_price | currency:'AUD':'':'1.0-0'}}</div>
+                      <div class="pPrice" *ngIf="property.fixed_price == ''">AU$ {{property.min_price | currency:'AUD':'':'1.0-0'}} - {{property.max_price | currency:'AUD':'':'1.0-0'}}</div>
+
+                    </div>
+                    <div class="p_itemBottom mt-4">
+
+                      <div class="pro_av mb-3" *ngIf="property && (property.property_appraisals || property.property_valuations)">
+                        <div class="proav_col" *ngIf="property && (property.property_appraisals)">
+                          <div class="proav_icon"><img src="../assets/images/appraisalicon.svg" alt="icon"/></div>
+                          <div class="proavr">
+                            <div class="proav_cont">
+                              <label>Appraisal</label>
+                              <span>AU$ {{property.property_appraisals.current_market_value | currency:'AUD':'':'1.0-0'}}</span>
+                            </div>
+                            <div class="proav_contRight">
+                              <!-- <div class="aboutinfoBtn"></div> -->
+                              <div class="valuePriceshows mb-1">On {{commonSrvc.getTransformedDate(property.property_appraisals.appraisal_date)}}</div>
+                              <a
+                              *ngIf="property && property.property_appraisals"
+                              [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+APPRAISAL_PATH+property.property_appraisals.document"
+                              target="_blank"
+                              class="statusValueBox viewformStatus m-0"
+                              (click)="handleFileNotFound($event,'appraisal', property.property_appraisals.document)"><img
+                                  src="../assets/images/downloadForm.svg" alt="icon">
+                              View</a>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="proav_col" *ngIf="property && (property.property_valuations)">
+                          <div class="proav_icon"><img src="../assets/images/valuationicon.svg" alt="icon"/></div>
+                          <div class="proavr">
+                            <div class="proav_cont">
+                              <label>Valuation</label>
+                              <span>AU$ {{property.property_valuations.current_market_value | currency:'AUD':'':'1.0-0'}}</span>
+                            </div>
+                            <div class="proav_contRight">
+                              <!-- <div class="aboutinfoBtn"><a href="javascript:void(0);"></a></div> -->
+                              <div class="valuePriceshows mb-1">On {{commonSrvc.getTransformedDate(property.property_valuations.valuation_date)}}</div>
+                              <a
+                              [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+VALUTION_PATH+property.property_valuations.document"
+                              target="_blank"
+                              class="statusValueBox viewformStatus m-0"
+                              (click)="handleFileNotFound($event,'valution', property.property_valuations.document)"><img
+                                  src="../assets/images/downloadForm.svg" alt="icon">
+                              View</a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <a href="javascript:void(0)" class="btn btn-primary btn-sm" *ngIf="projectData && projectData.contract_sales && (projectData.contract_sales.seller_status == 'completed' && projectData.contract_sales.admin_status == 'completed') && (property.property_form6_seller_mapping && property.property_form6_seller_mapping.form6_sellers && property.property_form6_seller_mapping.form6_sellers.seller_status) && (property.property_form6_seller_mapping.form6_sellers.seller_status == 'completed' && property.property_form6_seller_mapping.form6_sellers.admin_status == 'completed')" (click)="assignPropertyToAgent(property.id)">Assign</a>
+                      <a *ngIf="property.eoi_done != 1" href="javascript:void(0);" class="btn btn-default btn-sm" (click)="editProperty(property.id)">Edit</a>
+                      <a *ngIf="property.eoi_done != 1" (click)="confirmDelete(property.id, 'property')" class="btn btn-delete btn-sm">Delete</a>
+                      <div class="clearfix mb-2"></div>
+                      <div class="statusValueBox pendingStatus w-100" *ngIf="!property.property_form6_seller_mapping">Form 6 pending</div>
+                      <div class="statusValueBox senttoStatus w-100" *ngIf="(property.property_form6_seller_mapping && property.property_form6_seller_mapping.form6_sellers && property.property_form6_seller_mapping.form6_sellers.seller_status) && (property.property_form6_seller_mapping.form6_sellers.seller_status == 'sent' && property.property_form6_seller_mapping.form6_sellers.admin_status == '')">Form 6 sent to seller</div>
+                      <div class="statusValueBox underReviewStatus w-100" *ngIf="(property.property_form6_seller_mapping && property.property_form6_seller_mapping.form6_sellers && property.property_form6_seller_mapping.form6_sellers.seller_status) && (property.property_form6_seller_mapping.form6_sellers.seller_status == 'completed' && property.property_form6_seller_mapping.form6_sellers.admin_status == '')">Form 6 under review</div>
+                      <a (click)="handleFileNotFound($event,'form6', property.property_form6_seller_mapping.form6_sellers.contract_file)" [href]="MEDIA_BUCKET_DOCUSIGN+DOCUSIGN_FORM6_CONTRACT_SALES+property.property_form6_seller_mapping.form6_sellers.contract_file" target="_blank" class="statusValueBox viewformStatus w-100" *ngIf="(property.property_form6_seller_mapping && property.property_form6_seller_mapping.form6_sellers && property.property_form6_seller_mapping.form6_sellers.seller_status) && (property.property_form6_seller_mapping.form6_sellers.seller_status == 'completed' && property.property_form6_seller_mapping.form6_sellers.admin_status == 'completed')"><img src="../assets/images/downloadForm.svg" alt="icon"/> View Form 6</a>
+                      <div class="clearfix mt-2"></div>
+                      <div class="formexpiring" *ngIf="property.expiry_date && checkExpiry(property.expiry_date) != ''">{{checkExpiry(property.expiry_date)}}</div>
+                    </div>
+                    <!-- <div class="p_itemBottom mt-4">
+                      <div class="assignAgent">
+                        <label>Assigned Agent</label>
+                        <div class="assignagentInfo">
+                          <div class="aagentimg"><img src="../assets/images/agent_1.jpg" alt="icon" /></div>
+                          <div class="aasigninfo">
+                            <strong>David Smith</strong>
+                            <span>davidsmith@gmail.com</span>
+                            <span class="ifformPending">Form 6 review pending</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+              
+        </div>
+      </ng-container>
+      <ng-template #noData>
+        <div class="col-md-12">
+          <div class="nodataFount">
+            No Result Found
+          </div>
+        </div>
+      </ng-template>
+
+      <div class="pagination_box" *ngIf="totalItems > 0">
+        <div class="pagination_box">
+          <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="9" [collectionSize]="totalItems" [(page)]="page" [directionLinks]="true"
+            aria-label="Default pagination" (pageChange)="loadPage($event)">
+            <ng-template ngbPaginationPrevious>Prev</ng-template>
+            <ng-template ngbPaginationNext>Next</ng-template>
+          </ngb-pagination>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

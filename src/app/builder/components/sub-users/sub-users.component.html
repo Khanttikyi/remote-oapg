@@ -1,0 +1,84 @@
+<app-header></app-header>
+<div class="fullPage">
+
+
+    <div class="section_full">
+        <div class="container">
+
+            <h1 class="page-title text-center">Sub Users</h1>
+
+            <div class="filtersSec">
+                <div class="searchfilter" *ngIf="totalItems > 0 || (totalItems == 0 && fromFilter == 1)">
+                    <span class="searchfilterbtn" (click)="searchByText()"><img src="../assets/images/search.svg" alt="search"></span>
+                    <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search" (keyup.enter)="searchByText()">
+                </div>
+                <div _ngcontent-lyd-c206="" class="d-block text-end w-100 invitebtn ng-star-inserted" (click)="inviteSubUser()">
+                    <a _ngcontent-lyd-c206="" href="javascript:void(0);" data-bs-toggle="modal" style="margin-bottom:0 !important;"
+                        data-bs-target="#inviteNew" class="btn btn-default">Invite New Sub User</a></div>
+            </div>
+
+
+
+
+
+            <div class="pt-4 d-block w-100">
+
+                <div class="listoAssignedPerson">
+                    <div class="table-overlay">
+                        <table class="table table-customs" border="0">
+                            <thead>
+                                <tr>
+                                    <th>Users</th>
+                                    <th>Email</th>
+                                    <th>Date</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <ng-container *ngIf="subusers && subusers.length; else noUser;">
+                                <tr *ngFor="let user of subusers; let i= index;">
+                                    <td data-title="Users"><strong>{{user.sub_user_name}}</strong></td>
+                                    <td data-title="Email">{{user.email}}</td>
+                                    <td data-title="Date">{{commonSrvc.getTransformedDate(user.createdAt)}}</td>
+                                    <td class="text-center">
+                                        <div class="status_switch">
+                                            <input type="checkbox" id="switchStatus_{{user.id}}" [checked]="user.status" (change)="statusChange($event, user.id)">
+                                            <label for="switchStatus_{{user.id}}"></label>
+                                          </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                                <ng-template #noUser>
+                                    <tr>
+                                    <td colspan="10">
+                                        <div class="nodataFount mt-0 apply-finance-no-data">
+                                            No Result Found
+                                        </div>
+                                    </td>
+                                </tr>
+                                </ng-template>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+
+
+                <div class="pagination_box" *ngIf="totalItems > 0">
+                    <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="record_per_page" [collectionSize]="totalItems" [(page)]="page"
+                        [directionLinks]="true" (pageChange)="loadPage($event)">
+                        <ng-template ngbPaginationPrevious>Prev</ng-template>
+                        <ng-template ngbPaginationNext>Next</ng-template>
+                    </ngb-pagination>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

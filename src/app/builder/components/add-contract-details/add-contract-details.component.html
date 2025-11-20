@@ -1,0 +1,1009 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <span class="backtooldPage"><a href="javascript:void(0);" (click)="commonSrvc.back()">Back</a></span>
+            <ul>
+                <li><a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active">Home</a>
+                </li>
+                <li><a href="javascript:void(0);" (click)="commonSrvc.back()">View EOIs</a></li>
+                <li>Add Contract Details</li>
+            </ul>
+        </div>
+    </div>
+    <div class="section_full greyBg footerGap setMinHeight strongnormal">
+        <div class="container">
+
+            <h1 class="page-title text-center">Contract Details</h1>
+
+
+            <form [formGroup]="contractForm">
+
+                <div class="white_full_section">
+                    <h3>Property details</h3>
+
+                    <h5 class="mb-3 d-block w-100">Land</h5>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-control" formControlName="address" readonly />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['address'].hasError('whitespace')) && ( f['address'].touched || submitted)">
+                                    Please enter address &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['address'].hasError('maxlength') && ( f['address'].touched || submitted)">
+                                    Address should not be greater than 250 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Suburb</label>
+                                <input type="text" class="form-control" formControlName="suburb" readonly />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['suburb'].hasError('whitespace')) && ( f['suburb'].touched || submitted)">
+                                    Please enter suburb &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['suburb'].hasError('maxlength') && ( f['suburb'].touched || submitted)">
+                                    Suburb should not be greater than 50 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="form-group mb-4">
+                                <label class="form-label">State</label>
+                                <input type="text" class="form-control" formControlName="state" readonly />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['state'].hasError('whitespace')) && ( f['state'].touched || submitted)">
+                                    Please enter state &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['state'].hasError('maxlength') && ( f['state'].touched || submitted)">
+                                    State should not be greater than 50 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Postcode</label>
+                                <input type="text" class="form-control" formControlName="postcode" readonly />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['postcode'].hasError('whitespace')) && ( f['postcode'].touched || submitted)">
+                                    Please enter post code &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['postcode'].hasError('pattern') || f['postcode'].hasError('whitespace')) && ( f['postcode'].touched || submitted)">
+                                    Post code allow max 8 and minimum 4 characters and must have atleast 1 number &nbsp;
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="radio mb-3">
+                        <input type="radio" id="BuiltOn" value="1" formControlName="land_type">
+                        <label for="BuiltOn">Built On</label>
+                    </div>
+
+                    <div class="radio mb-3">
+                        <input type="radio" id="Vacant" value="2" formControlName="land_type">
+                        <label for="Vacant">Vacant</label>
+                    </div>
+
+
+                    <h5 class="mb-3 mt-3 d-block w-100">Description</h5>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Lot</label>
+                                <textarea class="form-control" formControlName="description_lot"></textarea>
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['description_lot'].hasError('whitespace')) && ( f['description_lot'].touched || submitted)">
+                                    Please enter lot &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['description_lot'].hasError('maxlength') && ( f['description_lot'].touched || submitted)">
+                                    Lot should not be greater than 500 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">On</label>
+                                <textarea class="form-control" formControlName="description_on"></textarea>
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['description_on'].hasError('whitespace')) && ( f['description_on'].touched || submitted)">
+                                    Please enter On &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['description_on'].hasError('maxlength') && ( f['description_on'].touched || submitted)">
+                                    On should not be greater than 500 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Title Reference</label>
+                                <input type="text" class="form-control" formControlName="title_reference" readonly />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['title_reference'].hasError('whitespace')) && ( f['title_reference'].touched || submitted)">
+                                    Please enter title reference &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['title_reference'].hasError('maxlength') && ( f['title_reference'].touched || submitted)">
+                                    Title reference should not be greater than 150 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Area</label>
+                                <input type="text" class="form-control" formControlName="area" readonly mask="separator.2" thousandSeparator="," />
+                                <span style="color: #8F8F8F;">more or less</span>
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['area'].hasError('whitespace'))&& ( f['area'].touched || submitted)">
+                                    Please enter area &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['area'].hasError('pattern'))&& ( f['area'].touched || submitted)">
+                                    Accept non-zero numbers 6 digits before decimal and 2 digits after decimal &nbsp;
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label class="form-label mb-3">Land sold as</label>
+
+
+                                <div class="radio mb-3">
+                                    <input type="radio" id="Freehold" value="1" formControlName="land_sold_as">
+                                    <label for="Freehold">Freehold</label>
+                                </div>
+
+                                <div class="radio mb-3">
+                                    <input type="radio" id="Leasehold" value="2" formControlName="land_sold_as">
+                                    <label for="Leasehold">Leasehold</label>
+                                </div>
+
+                                <div class="warningText">
+                                    If neither is selected, the land is treated as being Freehold
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Present Use</label>
+                                <input type="text" class="form-control" formControlName="present_use" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['present_use'].hasError('whitespace')) && ( f['present_use'].touched || submitted)">
+                                    Please enter present use &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['present_use'].hasError('maxlength') && ( f['present_use'].touched || submitted)">
+                                    Present use should not be greater than 100 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Local Government</label>
+                                <input type="text" class="form-control" formControlName="local_government" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['local_government'].hasError('whitespace')) && ( f['local_government'].touched || submitted)">
+                                    Please enter local government &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['local_government'].hasError('maxlength') && ( f['local_government'].touched || submitted)">
+                                    Local government should not be greater than 100 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Excluded Fixtures </label>
+                                <textarea class="form-control" formControlName="excluded_fixtures"></textarea>
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['excluded_fixtures'].hasError('whitespace')) && ( f['excluded_fixtures'].touched || submitted)">
+                                    Please enter excluded fixtures &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['excluded_fixtures'].hasError('maxlength') && ( f['excluded_fixtures'].touched || submitted)">
+                                    Excluded fixtures should not be greater than 500 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Included Chattels </label>
+                                <textarea class="form-control" formControlName="included_chattels"></textarea>
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['included_chattels'].hasError('whitespace')) && ( f['included_chattels'].touched || submitted)">
+                                    Please enter included chattels &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['included_chattels'].hasError('maxlength') && ( f['included_chattels'].touched || submitted)">
+                                    Included chattels should not be greater than 500 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+                <div class="white_full_section " *ngIf="f['property_category'].value == 2">
+                    <h3>Matters Affecting Property</h3>
+
+                    <h5 class="mb-3 d-block w-100 text-uppercase">Title Encumbrances:</h5>
+                    <label>Is the Property sold subject to any Encumbrances?</label>
+
+                    <div class="d-block mt-3">
+                        <div class="radio mb-3">
+                            <input type="radio" id="no" value="2" formControlName="title_encumbrances">
+                            <label for="no">No</label>
+                        </div>
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="yes" value="1" formControlName="title_encumbrances">
+                            <label for="yes">Yes, listed below:</label>
+                        </div>
+                    </div>
+
+                    <div class="warningText">
+                        <strong>WARNING TO SELLER:</strong> You are required to disclose all Title Encumbrances which
+                        will remain after settlement (for example, easements on your title in favour of other land and
+                        statutory easements for sewerage and drainage which may not appear on a title search). Failure
+                        to disclose these may entitle the Buyer to terminate the contract or to compensation. It is NOT
+                        sufficient to state "refer to title", "search will reveal", or similar.
+                    </div>
+
+
+                </div>
+
+                <div class="white_full_section " *ngIf="f['property_category'].value == 1">
+                    <h3>Matters Affecting Property</h3>
+
+                    <h5 class="mb-3 d-block w-100 text-uppercase">Title Encumbrances:</h5>
+                    <label>Is the Property sold subject to any Encumbrances?</label>
+
+                    <div class="d-block mt-3">
+                        <div class="radio mb-3">
+                            <input type="radio" id="no" value="2" formControlName="title_encumbrances">
+                            <label for="no">No</label>
+                        </div>
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="yes" value="1" formControlName="title_encumbrances">
+                            <label for="yes">Yes, listed below:</label>
+                        </div>
+                    </div>
+
+                    <div class="warningText">
+                        <strong>WARNING TO SELLER:</strong> You are required to disclose all Title Encumbrances which
+                        will remain after settlement (for example, easements on your title in favour of other land and
+                        statutory easements for sewerage and drainage which may not appear on a title search). Failure
+                        to disclose these may entitle the Buyer to terminate the contract or to compensation. It is NOT
+                        sufficient to state "refer to title", "search will reveal", or similar.
+                    </div>
+
+
+                    <h5 class="mb-3 mt-3 d-block w-100">Tenancies:</h5>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group mb-1">
+                                <label class="form-label">Tenants Name</label>
+                                <input type="text" class="form-control" formControlName="tenants_name" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['tenants_name'].hasError('whitespace')) && ( f['tenants_name'].touched || submitted)">
+                                    Please enter tenants name &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['tenants_name'].hasError('maxlength') && ( f['tenants_name'].touched || submitted)">
+                                    Tenants name should not be greater than 50 &nbsp;
+                                </div>
+                            </div>
+
+                            <div class="warningText mb-3">If the property is sold with vacant possession from
+                                settlement, insert 'Nil'. Otherwise complete details from Residential Tenancy Agreement.
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Terms and options</label>
+                                <input type="text" class="form-control" formControlName="tenants_terms_and_options" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['tenants_terms_and_options'].hasError('whitespace')) && ( f['tenants_terms_and_options'].touched || submitted)">
+                                    Please enter terms and options &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['tenants_terms_and_options'].hasError('maxlength') && ( f['tenants_terms_and_options'].touched || submitted)">
+                                    Terms and options should not be greater than 100 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Starting date of term</label>
+                                <input id="datePickerStart" type="date" [min]="minDate" role="button"
+                                    class="form-control" formControlName="tenants_starting_date_of_terms" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Ending date of term</label>
+                                <input id="datePickerEnd" [min]="f['tenants_starting_date_of_terms'].value" type="date"
+                                    class="form-control" formControlName="tenants_ending_date_of_terms"
+                                    [readonly]="!f['tenants_starting_date_of_terms'].value" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Rent</label>
+                                <div class="priceinp"><span>AU$</span>
+                                    <input type="text" class="form-control" formControlName="tenants_rent" mask="separator.2" thousandSeparator=",">
+                                    <div class="invalid-feedback"
+                                        *ngIf="(f['tenants_rent'].hasError('pattern'))&& ( f['tenants_rent'].touched || submitted)">
+                                        Accept only numbers 8 digits before decimal and 2 digits after decimal &nbsp;
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Bond</label>
+                                <div class="priceinp"><span>AU$</span>
+                                    <input type="text" class="form-control" formControlName="tenants_bond" mask="separator.2" thousandSeparator=",">
+                                    <div class="invalid-feedback"
+                                        *ngIf="(f['tenants_bond'].hasError('pattern'))&& ( f['tenants_bond'].touched || submitted)">
+                                        Accept only numbers 8 digits before decimal and 2 digits after decimal &nbsp;
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <h5 class="mb-3 mt-3 d-block w-100">Managing Agent:</h5>
+
+                    <div class="row">
+
+                        <div class="col-md-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label ">Agency Name</label>
+                                <input type="text" class="form-control" formControlName="agency_name" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['agency_name'].hasError('whitespace')) && ( f['agency_name'].touched || submitted)">
+                                    Please enter agency name &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['agency_name'].hasError('maxlength') && ( f['agency_name'].touched || submitted)">
+                                    Agency name should not be greater than 50 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Property Manager</label>
+                                <input type="text" class="form-control" formControlName="property_manager" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['property_manager'].hasError('whitespace')) && ( f['property_manager'].touched || submitted)">
+                                    Please enter property manager &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['property_manager'].hasError('maxlength') && ( f['property_manager'].touched || submitted)">
+                                    Property manager should not be greater than 50 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-lg-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Search Google Location</label>
+                                <div class="locationfield">
+                                    <span><img src="../assets/images/location-icon.svg" alt="icon"></span>
+                                    <input ngx-google-places-autocomplete [options]="options"
+                                        [ngModelOptions]="{standalone: true}" [(ngModel)]="searchedAddress"
+                                        (onAddressChange)="handleAddressChange($event)" class="form-control"
+                                        placeholder="Enter a location">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-control" formControlName="agent_address" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['agent_address'].hasError('whitespace')) && ( f['agent_address'].touched || submitted)">
+                                    Please enter address &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['agent_address'].hasError('maxlength') && ( f['agent_address'].touched || submitted)">
+                                    Address should not be greater than 250 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Suburb</label>
+                                <input type="text" class="form-control" formControlName="agent_suburb" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['agent_suburb'].hasError('whitespace')) && ( f['agent_suburb'].touched || submitted)">
+                                    Please enter suburb &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['agent_suburb'].hasError('maxlength') && ( f['agent_suburb'].touched || submitted)">
+                                    Suburb should not be greater than 50 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group mb-4">
+                                <label class="form-label ">State</label>
+                                <input type="text" class="form-control" formControlName="agent_state" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['agent_state'].hasError('whitespace')) && ( f['agent_state'].touched || submitted)">
+                                    Please enter state &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="f['agent_state'].hasError('maxlength') && ( f['agent_state'].touched || submitted)">
+                                    State should not be greater than 50 &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group mb-4">
+                                <label class="form-label ">Postcode</label>
+                                <input type="text" class="form-control" formControlName="agent_postcode" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['agent_postcode'].hasError('whitespace')) && ( f['agent_postcode'].touched || submitted)">
+                                    Please enter post code &nbsp;
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['agent_postcode'].hasError('pattern') || f['agent_postcode'].hasError('whitespace')) && ( f['agent_postcode'].touched || submitted)">
+                                    Post code allow max 8 and minimum 4 characters and must have atleast 1 number &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="col-md-3">
+                            <div class="form-group mb-4">
+                                <label class="form-label ">Phone</label>
+                                <input type="text" class="form-control" formControlName="agent_phone" />
+                                <div class="invalid-feedback"
+                                    *ngIf="f['agent_phone'].hasError('pattern') && ( f['agent_phone'].touched || submitted)">
+                                    Please enter valid phone number &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group mb-4">
+                                <label class="form-label ">Fax</label>
+                                <input type="text" class="form-control" formControlName="agent_fax" />
+                                <div class="invalid-feedback"
+                                    *ngIf="(f['agent_fax'].hasError('whitespace')) && ( f['agent_fax'].touched || submitted)">
+                                    Please enter fax &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Mobile</label>
+                                <input type="text" class="form-control" formControlName="agent_mobile" />
+                                <div class="invalid-feedback"
+                                    *ngIf="f['agent_mobile'].hasError('pattern') && ( f['agent_mobile'].touched || submitted)">
+                                    Please enter valid mobile number &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group mb-4">
+                                <label class="form-label ">Email</label>
+                                <input type="text" class="form-control" formControlName="agent_email" />
+                                <div class="invalid-feedback"
+                                    *ngIf="f['agent_email'].hasError('pattern') && ( f['agent_email'].touched || submitted)">
+                                    Please enter valid email &nbsp;
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="white_full_section " *ngIf="f['property_category'].value == 1">
+                    <h3>Pool Safety</h3>
+
+                    <strong>Q1. Is there a pool on the Land or on adjacent land used in association with the
+                        Land?</strong>
+                    <div class="d-block w-100 mt-2 mb-2">
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="yespool" value="1" formControlName="pool_safety_question1_answer">
+                            <label for="yespool">Yes</label>
+                        </div>
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="nopool" value="2" formControlName="pool_safety_question1_answer">
+                            <label for="nopool">No</label>
+                        </div>
+                    </div>
+
+
+                    <strong>Q2. If the answer to Q1 is Yes, is there a Pool Compliance Certificate for the pool at the
+                        time of contract?</strong>
+                    <div class="d-block w-100 mt-2">
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="yespool1" value="1" formControlName="pool_safety_question2_answer">
+                            <label for="yespool1">Yes</label>
+                        </div>
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="nopool1" value="2" formControlName="pool_safety_question2_answer">
+                            <label for="nopool1">No</label>
+                        </div>
+                    </div>
+
+
+                    <div class="warningText"><strong>WARNING TO SELLER:</strong> Under clause 5.3(1)(e) the Seller must
+                        provide a Pool Compliance Certificate at settlement. If there is no Pool Compliance Certificate
+                        at the Contract Date you must give a Notice of No Pool Safety Certificate to the Buyer prior to
+                        entering into this contract.</div>
+                </div>
+
+                <div class="white_full_section" *ngIf="f['property_category'].value == 1">
+                    <h3>Electrical Safety Switch and Smoke Alarm</h3>
+
+                    <small>This section must be completed unless the Land is vacant.</small>
+                    <br><br>
+                    <strong>The Seller gives notice to the Buyer that an Approved Safety Switch for the General Purpose
+                        Socket Outlets is: <br>(select whichever is applicable)</strong>
+                    <div class="d-block w-100 mt-2 mb-2">
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="electric_safty_yes" value="1"
+                                formControlName="electrical_safety_question1_answer">
+                            <label for="electric_safty_yes">Installed in the residence</label>
+                        </div>
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="electric_safty_no" value="2"
+                                formControlName="electrical_safety_question1_answer">
+                            <label for="electric_safty_no">Not installed in the residence</label>
+                        </div>
+                    </div>
+
+
+                    <div class="warningText mb-4"><strong>WARNING:</strong> By giving false or misleading information in
+                        this section, the Seller may incur a penalty. The Seller should seek expert and qualified advice
+                        about completing this section and not rely on the Seller's Agent to complete this section.</div>
+
+
+                    <strong>The Seller gives notice to the Buyer that smoke alarms complying with the Smoke Alarm
+                        Requirement Provision are: <br>(select whichever is applicable)</strong>
+                    <div class="d-block w-100 mt-2">
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="electric_safty1_yes" value="1"
+                                formControlName="electrical_safety_question2_answer">
+                            <label for="electric_safty1_yes">Installed in the residence</label>
+                        </div>
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="electric_safty1_no" value="2"
+                                formControlName="electrical_safety_question2_answer">
+                            <label for="electric_safty1_no">Not installed in the residence</label>
+                        </div>
+                    </div>
+
+
+                    <div class="warningText"><strong>WARNING:</strong> Under clause 7.8 the Seller must install smoke
+                        alarms complying with the Smoke Alarm Requirement Provision in any domestic dwelling on the
+                        Land. Failure to do so is an offence under the Fire and Emergency Services Act 1990.</div>
+                </div>
+
+                <div class="white_full_section ">
+                    <h3>NEIGHBOURHOOD DISPUTES (DIVIDING FENCES AND TREES) ACT 2011</h3>
+
+
+                    <strong>The Seller gives notice to the Buyer in accordance with Section 83 of the Neighbourhood
+                        Disputes (Dividing Fences and Trees) Act 2011 that the Land: <br>(select whichever is
+                        applicable)</strong>
+                    <div class="d-block w-100 mt-3 mb-1">
+
+                        <div class="checkbox mb-3">
+                            <input type="checkbox" id="neighbourhood_yes"
+                                formControlName="neighbourhood_disputes_question1_answer_option1">
+                            <label for="neighbourhood_yes">is not affected by any application to, or an order made by,
+                                the
+                                Queensland Civil and Administrative Tribunal (QCAT) in relation to a tree on the Land
+                                or</label>
+                        </div>
+
+                    </div>
+
+                    <div class="d-block w-100 mt-0 mb-2">
+
+
+                        <div class="checkbox mb-3">
+                            <input type="checkbox" id="neighbourhood_yes1"
+                                formControlName="neighbourhood_disputes_question1_answer_option2">
+                            <label for="neighbourhood_yes1">is affected by an application to, or an order made by, QCAT
+                                in relation
+                                to a tree on the Land, a copy of which has been given to the Buyer prior to the Buyer
+                                signing the contract.</label>
+                        </div>
+                    </div>
+
+
+                    <div class="warningText"><strong>WARNING:</strong> Failure to comply with s83 Neighbourhood Disputes
+                        (Dividing Fences and Trees Act) 2011 by giving a copy of an order or application to the Buyer
+                        (where applicable) prior to Buyer signing the contract will entitle the Buyer to terminate the
+                        contract prior to Settlement.</div>
+
+                </div>
+
+                <div class="white_full_section" *ngIf="f['property_category'].value == 1">
+                    <h3>GST WITHHOLDING OBLIGATIONS</h3>
+
+
+                    <strong>Is the Buyer registered for GST and acquiring the Land for a creditable purpose?<br>(select
+                        whichever is applicable)</strong>
+                    <div class="d-block w-100 mt-3 mb-1">
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="withholding_yes" value="1"
+                                formControlName="gst_withholding_question1_answer">
+                            <label for="withholding_yes">Yes</label>
+                        </div>
+
+                        <div class="radio mb-3">
+                            <input type="radio" id="withholding_no" value="2"
+                                formControlName="gst_withholding_question1_answer">
+                            <label for="withholding_no">No</label>
+                        </div>
+                    </div>
+
+
+                    <small>[Note: An example of an acquisition for a creditable purpose would be the purchase of the
+                        Land by a building contractor, who is registered for GST, for the purposes of building a house
+                        on the Land and selling it in the ordinary course of its business.]</small>
+
+
+                    <br><br>
+                    <strong>The Seller gives notice to the Buyer in accordance with section 14-255(1)(a) of the
+                        Withholding Law that:<br>(select whichever is applicable)</strong>
+                    <div class="d-block w-100 mt-3 mb-1">
+
+                        <div class="checkbox mb-3">
+                            <input type="checkbox" id="withholding_yes1"
+                                formControlName="gst_withholding_question2_answer_option1">
+                            <label for="withholding_yes1">the Buyer is not required to make a payment under section
+                                14-250 of the
+                                Withholding Law in relation to the supply of the Property</label>
+                        </div>
+
+                    </div>
+
+                    <div class="d-block w-100 mt-0 mb-2">
+
+
+                        <div class="checkbox mb-3">
+                            <input type="checkbox" id="withholding_yes2"
+                                formControlName="gst_withholding_question2_answer_option2">
+                            <label for="withholding_yes2">the Buyer is required to make a payment under section 14-250
+                                of the
+                                Withholding Law in relation to the supply of the Property. Under section 14-255(1) of
+                                the Withholding Law, the Seller is required to give further details prior to
+                                settlement.</label>
+                        </div>
+                    </div>
+
+
+
+                    <div class="warningText"><strong>WARNING:</strong> the Buyer warrants in clause 2.5(6) that this
+                        information is true and correct.</div>
+                    <div class="warningText mt-2"><strong>WARNING:</strong> All sellers of residential premises or
+                        potential residential land are required to complete this notice. Section 14-250 of the
+                        Withholding Law applies to the sale of ‘new residential premises’ or ‘potential residential
+                        land’ (subject to some exceptions) and requires an amount to be withheld from the Purchase Price
+                        and paid to the ATO. The Seller should seek legal advice if unsure about completing this
+                        section.</div>
+
+                </div>
+
+                <div class="white_full_section" *ngIf="f['property_category'].value == 2">
+                    <h3>LEASE SCHEDULE*</h3>
+
+                    <small>* Attach further Schedule if insufficient space.</small><br><br>
+
+                    <div class="warningText"><strong>WARNING:</strong> The Seller warrants in clauses 10.2 and 10.3 that
+                        the Lease Schedule is accurate at the Contract Date. Lease Incentives must include all
+                        incentives given to the Tenant, even if they have been received (see clause 10.3(6)).</div>
+
+                    <ng-container formArrayName="lease">
+                        <ng-container *ngFor="let le of leaseItems.controls; let i = index" [formGroupName]="i">
+                            <h5 class="mb-3 d-block w-100 text-uppercase mt-4">LEASE {{i+1}}</h5>
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">Name of Tenant</label>
+                                        <input type="text" class="form-control" formControlName="tenant_name">
+                                        <div class="invalid-feedback"
+                                            *ngIf="le.get('tenant_name')!.hasError('whitespace') && ( le.get('tenant_name')!.touched || submitted)">
+                                            Please enter name of tenant &nbsp;
+                                        </div>
+                                        <div class="invalid-feedback"
+                                            *ngIf="le.get('tenant_name')!.hasError('maxlength') && ( le.get('tenant_name')!.touched || submitted)">
+                                            Name of tenant should not be greater than 50 &nbsp;
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">Use</label>
+                                        <input type="text" class="form-control" formControlName="use">
+                                        <div class="invalid-feedback"
+                                            *ngIf="le.get('use')!.hasError('whitespace') && ( le.get('use')!.touched || submitted)">
+                                            Please enter use &nbsp;
+                                        </div>
+                                        <div class="invalid-feedback"
+                                            *ngIf="le.get('use')!.hasError('maxlength') && ( le.get('use')!.touched || submitted)">
+                                            Use should not be greater than 100 &nbsp;
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">Location/Tenancy No</label>
+                                        <input type="text" class="form-control" formControlName="location_tenancy_no">
+                                        <div class="invalid-feedback"
+                                            *ngIf="le.get('location_tenancy_no')!.hasError('whitespace') && ( le.get('location_tenancy_no')!.touched || submitted)">
+                                            Please enter location/tenancy number &nbsp;
+                                        </div>
+                                        <div class="invalid-feedback"
+                                            *ngIf="le.get('location_tenancy_no')!.hasError('maxlength') && ( le.get('location_tenancy_no')!.touched || submitted)">
+                                            Location/Tenancy number should not be greater than 50 &nbsp;
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">Area of Tenancy (m<sup>2</sup> approx.)</label>
+                                        <input type="text" class="form-control" formControlName="area_of_tenancy" mask="separator.2" thousandSeparator=",">
+                                        <div class="invalid-feedback"
+                                            *ngIf="(le.get('area_of_tenancy')!.hasError('whitespace'))&& ( le.get('area_of_tenancy')!.touched || submitted)">
+                                            Please enter area of tenancy &nbsp;
+                                        </div>
+                                        <div class="invalid-feedback"
+                                            *ngIf="(le.get('area_of_tenancy')!.hasError('pattern'))&& ( le.get('area_of_tenancy')!.touched || submitted)">
+                                            Accept non-zero numbers 6 digits before decimal and 2 digits after decimal
+                                            &nbsp;
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">Current Rent per Annum</label>
+                                        <div class="priceinp"><span>AU$</span><input type="text" class="form-control"
+                                                formControlName="current_rent_per_annum" mask="separator.2" thousandSeparator=",">
+                                            <div class="invalid-feedback"
+                                                *ngIf="(le.get('current_rent_per_annum')!.hasError('pattern')) && ( le.get('current_rent_per_annum')!.touched || submitted)">
+                                                Accept only numbers 8 digits before decimal and 2 digits after decimal
+                                                &nbsp;
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <div class="d-block w-100 mt-4 mb-2">
+
+                                            <div class="radio mb-3">
+                                                <input type="radio" id="{{'outgoings_type_yes_'+i}}" value="1"
+                                                    formControlName="outgoings_type">
+                                                <label for="{{'outgoings_type_yes_'+i}}">inclusive of outgoings</label>
+                                            </div>
+
+                                            <div class="radio mb-3">
+                                                <input type="radio" id="{{'outgoings_type_no_'+i}}" value="2"
+                                                    formControlName="outgoings_type">
+                                                <label for="{{'outgoings_type_no_'+i}}">exclusive of outgoings</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">Current Commencement Date:</label>
+                                        <input id="commencement_date" type="date" class="form-control"
+                                            formControlName="current_commencement_date" [min]="minDate">
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-12">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">Current Term</label>
+                                        <input type="text" class="form-control" formControlName="current_term">
+                                        <div class="invalid-feedback"
+                                            *ngIf="(le.get('current_term')!.hasError('whitespace'))&& ( le.get('current_term')!.touched || submitted)">
+                                            Please enter current term &nbsp;
+                                        </div>
+                                        <div class="invalid-feedback"
+                                            *ngIf="(le.get('current_term')!.hasError('maxlength'))&& ( le.get('current_term')!.touched || submitted)">
+                                            Current term should not be greater than 100 &nbsp;
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                            <strong class="d-block mb-3">Remaining Options:</strong>
+                            <ng-container formArrayName="options">
+                                <ng-container *ngFor="let option of find(le.get('options')); let j = index"
+                                    [formGroupName]="j">
+                                    <h6 class="d-block mb-3">Option {{j+1}}</h6>
+                                    <div class="row">
+                                        <div class="col-md-9">
+                                            <div class="form-group mb-4">
+                                                <label class="form-label">Terms</label>
+                                                <input type="text" class="form-control" formControlName="terms">
+                                                <div class="invalid-feedback"
+                                                    *ngIf="(option.get('terms')!.hasError('whitespace'))&& ( option.get('terms')!.touched || submitted)">
+                                                    Please enter terms &nbsp;
+                                                </div>
+                                                <div class="invalid-feedback"
+                                                    *ngIf="(option.get('terms')!.hasError('maxlength')) && ( option.get('terms')!.touched || submitted)">
+                                                    Terms should not be greater than 100 &nbsp;
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group mb-4">
+                                                <label class="form-label">Years</label>
+                                                <input type="text" class="form-control" formControlName="year">
+                                                <div class="invalid-feedback"
+                                                    *ngIf="option.get('year')!.hasError('pattern') && ( option.get('year')!.touched || submitted)">
+                                                    Years allow only numbers upto 2 digits &nbsp;
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </ng-container>
+                            <strong class="d-block mb-3 mt-2">Tenant Car Park:</strong>
+
+
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">No.</label>
+                                        <input type="text" class="form-control" formControlName="tenant_car_no">
+                                        <div class="invalid-feedback"
+                                            *ngIf="le.get('tenant_car_no')!.hasError('pattern') && ( le.get('tenant_car_no')!.touched || submitted)">
+                                            Please enter valid car number &nbsp;
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">Rate</label>
+                                        <div class="priceinp"><span>AU$</span>
+                                            <input type="text" class="form-control" formControlName="tenant_car_rate" mask="separator.2" thousandSeparator=",">
+                                            <div class="invalid-feedback"
+                                                *ngIf="(le.get('tenant_car_rate')!.hasError('pattern')) && ( le.get('tenant_car_rate')!.touched || submitted)">
+                                                Accept only numbers 8 digits before decimal and 2 digits after decimal
+                                                &nbsp;
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-8">
+                                    <div class="form-group mb-4">
+                                        <div class="d-block w-100 mt-4 mb-2">
+
+                                            <div class="radio mb-3">
+                                                <input type="radio" id="{{'tenant_car_duration_yes_'+i}}" value="1"
+                                                    formControlName="tenant_car_duration">
+                                                <label for="{{'tenant_car_duration_yes_'+i}}">Per annum</label>
+                                            </div>
+
+                                            <div class="radio mb-3">
+                                                <input type="radio" id="{{'tenant_car_duration_no_'+i}}" value="2"
+                                                    formControlName="tenant_car_duration">
+                                                <label for="{{'tenant_car_duration_no_'+i}}">Per month</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="form-group mb-4">
+                                        <label class="form-label">Lease Incentives</label>
+                                        <input type="text" class="form-control" formControlName="lease_incentives">
+                                        <div class="invalid-feedback"
+                                            *ngIf="(le.get('lease_incentives')!.hasError('whitespace'))&& ( le.get('lease_incentives')!.touched || submitted)">
+                                            Please enter lease incentives &nbsp;
+                                        </div>
+                                        <div class="invalid-feedback"
+                                            *ngIf="(le.get('lease_incentives')!.hasError('maxlength'))&& ( le.get('lease_incentives')!.touched || submitted)">
+                                            Lease incentives should not be greater than 100 &nbsp;
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <hr>
+
+                        </ng-container>
+                    </ng-container>
+                </div>
+
+                <div class="d-block mt-5 text-end">
+                    <!-- <button type="reset" class="btn btn-default">Clear</button> -->
+                    <button class="btn btn-primary" (click)="submit()">Submit</button>
+                </div>
+
+
+            </form>
+
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

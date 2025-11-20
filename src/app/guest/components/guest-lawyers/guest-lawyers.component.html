@@ -1,0 +1,83 @@
+<app-landing-header></app-landing-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+                <li>Find a Lawyer</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="searchWithOptions">
+        <div class="container">
+            <h1 class="page-title text-center">Find a Lawyer</h1>
+        </div>
+    </div>
+
+    <div class="section_full">
+        <div class="container">
+
+            <div class="searchreslut_Content">
+
+                <div class="row">
+                    <ng-container *ngIf="lawyers_copy && lawyers_copy.length; else noData;">
+                        <div class="col-md-4" *ngFor="let lawyer of lawyers_copy; let i= index;">
+                            <div role="button" class="listoAssignedPerson nList" (click)="navigateToLawyerDetail(lawyer.id)">
+                                <div class="aTopFull">
+                                    <div class="aLeft">
+                                        <div class="profileBimg"><img
+                                                [src]="MEDIA_URL+USER_IMAGE_PATH+lawyer.profile_image"
+                                                onerror="src='./assets/images/no-image.svg'" alt="image"></div>
+                                        <div class="profilealeft">
+                                            <h2>{{lawyer.company_name}}</h2>
+                                            <h6 class="user_designation mt-0">{{lawyer.city}}, {{lawyer.state}}</h6>
+                                            <div class="exp_review mt-1 mb-0 d-block w-100" *ngIf="lawyer.is_review_rating_hide">
+                                                <div class="ratingvalues">
+                                                    <!-- <strong><img src="../assets/images/star.svg" alt="rating"></strong> -->
+                                                    {{lawyer.rating}} <span>({{lawyer.review_count}} reviews)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-template #noData>
+                        <div class="col-md-12 pt-4">
+                            <div class="nodataFount mt-0">
+                                No Result Found
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+
+
+                <p class="d-block w-100 text-center mt-5" *ngIf="lawyers && lawyers.length > 9">View more like
+                    {{lawyers[9].company_name ? lawyers[9].company_name+',' : ''}} {{lawyers[10].company_name ?
+                    lawyers[10].company_name+',' : ''}} {{lawyers[11].company_name ? lawyers[11].company_name+',' : ''}}
+                    ...</p>
+                <h5 class="d-block text-center w-100 mt-5 viewwithlogin"><a href="javascript:void(0);"
+                        [routerLink]="['/auth']" routerLinkActive="router-link-active">Sign up</a> or <a
+                        href="javascript:void(0);" [routerLink]="['/auth']" routerLinkActive="router-link-active">Sign
+                        in</a> to your account to view more Lawyers.</h5>
+
+
+
+
+
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

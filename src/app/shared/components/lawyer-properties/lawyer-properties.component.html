@@ -1,0 +1,57 @@
+<div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel">{{project_name}}</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+</div>
+
+<div class="modal-body assignProperty_list">
+    <div class="d-flex w-100 align-items-center" style="position: sticky; top:0;background: #fff; z-index: 10;">
+        <div class="d-block p-3 pt-2 pb-2" style="flex-grow: 1;">
+            <div class="searchfilter"><span class="searchfilterbtn" (click)="searchByText()"><img
+                        src="../assets/images/search.svg" alt="search"></span><input type="text" placeholder="Search"
+                    class="form-control" [(ngModel)]="search" (keyup.enter)="searchByText()"></div>
+        </div>
+        <div class="d-block  text-end" *ngIf="properties && properties.length">
+            <div class="checkbox d-block w-100 p-3 pt-2 pb-2">
+                <input type="checkbox" [(ngModel)]="checkAll" [id]="'selectall'" (change)="checkUncheckAll($event)">
+                <label [for]="'selectall'">Select all</label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="properties && properties.length; else noProperties;">
+        <div class="property_detailList_box">
+            <div class="property_detailList" *ngFor="let property of properties; let propertyIndex=index;">
+                <input type="checkbox" [(ngModel)]="property.checked" value="{{property.id}}"
+                    [id]="'property_'+propertyIndex" (change)="isAllSelected($event)" />
+                <label [for]="'property_'+propertyIndex">
+                    <span class="pImgLeft"><img
+                            [src]="MEDIA_URL+PROPERTY_GALLERY_PATH+property.propertyHasMedia?.filename"
+                            onerror="src='./assets/images/no-image.svg'" alt="logo"></span>
+                    <strong class="pTitle">{{property.name}}</strong>
+                    <span class="pType">{{property.property_type.name}}</span>
+                    <span class="pAddress">{{property.address}}</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="pagination_box w-100 pt-3 pb-3" *ngIf="totalItems > 0"
+            style="border-top: solid 1px #DEDEDE; background: #fff;position: sticky; bottom:0;">
+            <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="record_per_page" [collectionSize]="totalItems" [(page)]="page"
+                [directionLinks]="true" (pageChange)="loadPage($event)">
+                <ng-template ngbPaginationPrevious>Prev</ng-template>
+                <ng-template ngbPaginationNext>Next</ng-template>
+            </ngb-pagination>
+        </div>
+
+    </ng-container>
+    <ng-template #noProperties>
+        <div class="col-md-12 pt-0 ps-4 pb-0 pe-4">
+            <div class="nodataFount mt-0 mb-2">
+                No Result Found
+            </div>
+        </div>
+    </ng-template>
+</div>
+<div class="modal-footer" *ngIf="properties && properties.length;">
+    <button type="button" class="btn btn-primary" (click)="assignToLawyer()">Assign Property</button>
+</div>

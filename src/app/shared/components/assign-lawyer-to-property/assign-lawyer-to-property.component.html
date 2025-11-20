@@ -1,0 +1,34 @@
+<!-- <div class="modal fade assignProperty_modal" id="assignProperty" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content"> -->
+        <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Assign Lawyer</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+          </div>
+          <div class="modal-body assignProperty_list realestateagentsList">
+  
+              <div class="property_detailList_box" *ngIf="lawyers && lawyers.length; else noLawyers">
+  
+                <div class="property_detailList" *ngFor="let lawyer of lawyers; let i=index;">
+                  <input type="radio" name="lawyer" [id]="'lawyer_'+i" [value]="lawyer.lawyer_id" [(ngModel)]="lawyerId">
+                  <label [for]="'lawyer_'+i">
+                    <span class="pImgLeft"><img [src]="MEDIA_URL+USER_IMAGE_PATH+lawyer.profile_image" onerror="src='./assets/images/no-image.svg'" alt="logo"></span>
+                    <strong class="pTitle">{{lawyer.company_name}} 
+                      <!-- {{lawyer.last_name}} -->
+                    </strong>
+                    <span class="pType">{{lawyer.designation}}</span>
+                  </label>
+                </div>
+              </div>
+              <ng-template #noLawyers>
+                  <div class="col-md-12 pt-0 pe-4 pb-4 ps-4">
+                    <div class="nodataFount mt-0">
+                      No Result Found
+                    </div>
+                  </div>
+                </ng-template>
+  
+          </div>
+          <div class="modal-footer" *ngIf="lawyers && lawyers.length">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="assignLawyer()">Assign</button>
+          </div>

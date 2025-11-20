@@ -1,0 +1,144 @@
+<app-header *ngIf="user"></app-header>
+<app-landing-header *ngIf="!user"></app-landing-header>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <style type="text/css">
+    html {
+      position: relative;
+      min-height: 100%;
+    }
+
+    body {
+      height: 100%;
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #000;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-box-sizing: border-box;
+    }
+
+    .errorPage {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .errorPage_container {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      padding: 30px;
+      padding-bottom: 60px;
+    }
+
+    .errorPage h2 {
+      margin-top: 0;
+      font-size: 120px;
+      margin-bottom: 20px
+    }
+
+    .errorPage h1 {
+      margin-top: 0;
+      font-size: 26px;
+      margin-bottom: 0
+    }
+
+    .errorPage p {
+      margin-top: 10px;
+      font-size: 15px;
+      margin-bottom: 5px
+    }
+
+    .errorPage .btn img {
+      width: 16px;
+      display: inline-block;
+      margin-right: 10px;
+      vertical-align: middle;
+      margin-bottom: 1px;
+    }
+
+
+    .d-logo {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .d-logo img {
+      max-width: 200px;
+    }
+
+    .btn {
+      padding: 10px 40px;
+      line-height: normal;
+      font-size: 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #fff;
+      margin-top: 30px;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #1A5AD9;
+      color: #fff;
+      border-color: #1A5AD9;
+    }
+
+    .btn-primary:hover {
+      background: #2B6CEC;
+      color: #fff;
+      border-color: #2B6CEC;
+    }
+  </style>
+</head>
+
+<body id="page-top">
+
+  <div class="errorPage">
+    <div class="errorPage_container">
+      <div class="d-logo">
+        <a href="index.html"><img src="../assets/images/logo.svg" alt="logo" /></a>
+      </div>
+      <div class="notfoundData d-block w-100 text-center">
+        <img src="../assets/images/searchFind.gif" alt="icon" height="150" />
+        <h2>404</h2>
+        <h1>Page Not Found</h1>
+        <p>Sorry, we can't find the page you're looking for.</p>
+      </div>
+      <a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active"
+        class="btn_back btn btn-primary">Back to home</a>
+    </div>
+  </div>
+</body>
+
+</html>
+<app-landing-footer></app-landing-footer>
+
+<!-- <div class="errorPage">
+    <div class="errorPage_container">
+      <div class="d-logo">
+        <a href="index.html"><img src="../assets/images/logo.svg" alt="logo" /></a>
+      </div>
+      <h2>404</h2>
+      <h1>Page Not Found</h1>
+      <p>Sorry, we can't find the page you're looking for.</p>
+      <a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active"  class="btn_back btn btn-primary">Back to home</a>
+    </div>
+  </div> -->

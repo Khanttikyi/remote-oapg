@@ -1,0 +1,627 @@
+<app-landing-header [headerClass]="'homepage'"></app-landing-header>
+<div class="fullPage">
+  <div id="homepageSlider" class="carousel homepageSlider slide" data-bs-ride="carousel">
+
+    <owl-carousel-o [options]="bannerSlider">
+      <ng-template carouselSlide>
+        <div class="home-banner">
+          <img src="../assets/images/home-banner.jpg" alt="OAPG banner" />
+          <div class="home-banner-content">
+            <div class="container">
+              <h1><span>THE BEST WAY TO</span>Find your Dream Home or Investment</h1>
+              <h4>Begin or Expand your property portfolio with <br>OAPG stock - fresh from Australian Sellers.</h4>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template carouselSlide>
+        <div class="home-banner">
+          <img src="../assets/images/slide_2.jpg" alt="OAPG banner" />
+          <div class="home-banner-content">
+            <div class="container">
+              <h1>Deal of the Week</h1>
+              <h4>See the CEO's top picks for this week - bang for buck!</h4>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template carouselSlide>
+        <div class="home-banner onlyImageCase">
+          <img src="../assets/images/slide_three.jpg" alt="OAPG banner" />
+        </div>
+      </ng-template>
+      <ng-template carouselSlide>
+        <div class="home-banner onlyImageCase">
+          <img src="../assets/images/slide_four.jpg" alt="OAPG banner" />
+        </div>
+      </ng-template>
+    </owl-carousel-o>
+
+  </div>
+
+
+
+  <div class="container">
+    <div class="home-search">
+      <form>
+        <div class="home-search-inner">
+          <div class="searchinput_box">
+            <span><img src="../assets/images/search-icon.svg" alt="icon" /></span>
+            <input type="text" class="seachinput" placeholder="Search suburb, property, state"
+              [ngModelOptions]="{standalone: true}" [(ngModel)]="search" (keyup.enter)="searchByText()">
+          </div>
+          <button class="filterbtn" type="button" id="filterbtn" (click)="openFilter()">Filters</button>
+          <button class="searchbtn" (click)="searchByText()">Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="section_full bg-grey">
+    <div class="container">
+      <h2 class="section-title pt-md-5">Recent Properties</h2>
+
+      <div class="recenthomepr homeRProperty recent-property" *ngIf="recent_properties && recent_properties.length; else noRecent;">
+        <owl-carousel-o [options]="recentProperty">
+
+          <ng-container *ngFor="let property of recent_properties; let i=index;">
+            <ng-template carouselSlide>
+
+              <div class="item">
+                <div class="property_item">
+                  <div class="propertieViews">{{property.views_count}}</div>
+                  <div class="property_itemGallery">
+
+                    <owl-carousel-o [options]="recentpropertyInnerSlider">
+                      <ng-container *ngIf="property.property_media.length">
+                        <ng-template carouselSlide *ngFor="let property_images of property.property_media;">
+                          <a href="javascript:void(0);" class="recentPropCaroImgs"
+                            (click)="viewProperty(property.id, property.project_id, property.property_category)"><img
+                              [src]="MEDIA_URL+PROPERTY_GALLERY_PATH+property_images.filename"
+                              onerror="src='./assets/images/no-image.svg'" class="d-block w-100" alt="property" /></a>
+                        </ng-template>
+                      </ng-container>
+                      <ng-container *ngIf="!property.property_media.length">
+                        <ng-template carouselSlide>
+                          <a href="javascript:void(0);" class="recentPropCaroImgs"
+                            (click)="viewProperty(property.id, property.project_id, property.property_category)"><img
+                              src="./assets/images/no-image.svg" class="d-block w-100" alt="property" /></a>
+                        </ng-template>
+                      </ng-container>
+                    </owl-carousel-o>
+                  </div>
+                  <div class="property_itemContent">
+                    <div class="p_itemTop">
+                      <a href="javascript:void(0);" class="propertyLink"
+                        (click)="viewProperty(property.id, property.project_id, property.property_category)"></a>
+                      <div class="favourite_property" (click)="addRemoveFavorite(i)"></div>
+                      <h4 class="pTitle">{{property.name}}</h4>
+                      <div class="flexjustify d-flex align-items-center justify-content-between">
+                        <h6 class="pType">{{property.property_type.name}}</h6>
+                        <h6 class="pType">{{property.enquiry_count}} Enquires</h6>
+                      </div>
+                      <div class="pAddress">{{property.address}}</div>
+                      <div class="pFeatures">
+                        <ul>
+                          <li *ngIf="property.property_feature && property.property_category == 1">
+                            <img src="../assets/images/bed.svg" alt="icon"><span>{{property.property_feature.bedroom ?
+                              property.property_feature.bedroom:0}}</span>
+                          </li>
+                          <li *ngIf="property.property_feature && property.property_category == 2">
+                            <img src="../assets/images/bed.svg" alt="icon"><span>{{property.property_feature.rooms_cabin
+                              ?
+                              property.property_feature.rooms_cabin:0}}</span>
+                          </li>
+                          <li *ngIf="property.property_feature"><img src="../assets/images/bathroom.svg"
+                              alt="icon"><span>{{property.property_feature.toilet ?
+                              property.property_feature.toilet : 0}}</span></li>
+                          <li *ngIf="property.property_feature"><img src="../assets/images/car.svg"
+                              alt="icon"><span>{{property.property_feature.car_space ?
+                              property.property_feature.car_space: 0}}</span></li>
+                          <li *ngIf="property.property_feature"><img src="../assets/images/internal-icon.svg"
+                              alt="icon" /><span>{{property.internal_size | currency:'AUD':'':'1.0-0'}}{{property.property_internal_size_unit.name}}</span>
+                          </li>
+                          <li *ngIf="property.property_feature"><img src="../assets/images/area.svg"
+                              alt="icon" /><span>{{property.external_size | currency:'AUD':'':'1.0-0'}}{{property.property_external_size_unit.name}}</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="pPrice" *ngIf="property.price_type== '1'">AU$
+                        {{property.fixed_price | currency:'AUD':'':'1.0-0'}}
+                      </div>
+                      <div class="pPrice" *ngIf="property.price_type == '2'">AU$
+                        {{property.min_price | currency:'AUD':'':'1.0-0'}} -
+                        {{property.max_price | currency:'AUD':'':'1.0-0'}}</div>
+                    </div>
+                    <div class="p_itemBottom">
+                      <div class="pro_av mb-3" *ngIf="property && (property.property_appraisals || property.property_valuations)">
+                        <div class="proav_col" *ngIf="property && (property.property_appraisals)">
+                          <div class="proav_icon"><img src="../assets/images/appraisalicon.svg" alt="icon"/></div>
+                          <div class="proavr">
+                            <div class="proav_cont">
+                              <label>Appraisal</label>
+                              <span>AU$ {{property.property_appraisals.current_market_value | currency:'AUD':'':'1.0-0'}}</span>
+                            </div>
+                            <div class="proav_contRight">
+                              <!-- <div class="aboutinfoBtn"><a href="javascript:void(0);"></a></div> -->
+                              <div class="valuePriceshows mb-1">On {{commonSrvc.getTransformedDate(property.property_appraisals.appraisal_date)}}</div>
+                              <a
+                              *ngIf="property && property.property_appraisals"
+                              [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+APPRAISAL_PATH+property.property_appraisals.document"
+                              target="_blank"
+                              class="statusValueBox viewformStatus m-0"
+                              (click)="handleFileNotFound($event,'appraisal', property.property_appraisals.document)"><img
+                                  src="../assets/images/downloadForm.svg" alt="icon">
+                              View</a>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="proav_col" *ngIf="property && (property.property_valuations)">
+                          <div class="proav_icon"><img src="../assets/images/valuationicon.svg" alt="icon"/></div>
+                          <div class="proavr">
+                            <div class="proav_cont">
+                              <label>Valuation</label>
+                              <span>AU$ {{property.property_valuations.current_market_value | currency:'AUD':'':'1.0-0'}}</span>
+                            </div>
+                            <div class="proav_contRight">
+                              <!-- <div class="aboutinfoBtn"><a href="javascript:void(0);"></a></div> -->
+                              <div class="valuePriceshows mb-1">On {{commonSrvc.getTransformedDate(property.property_valuations.valuation_date)}}</div>
+                              <a
+                              [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+VALUTION_PATH+property.property_valuations.document"
+                              target="_blank"
+                              class="statusValueBox viewformStatus m-0"
+                              (click)="handleFileNotFound($event,'valution', property.property_valuations.document)"><img
+                                  src="../assets/images/downloadForm.svg" alt="icon">
+                              View</a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="pAdded">Added {{commonSrvc.getTransformedDate(property.createdAt)}}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </ng-container>
+        </owl-carousel-o>
+      </div>
+      <ng-template #noRecent>
+        <div class="col-md-12 pt-4">
+            <div class="nodataFount mt-0">
+                There are no recent properties available.
+            </div>
+        </div>
+    </ng-template>
+    </div>
+  </div>
+
+  <div class="section_full">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <h2 class="section-title mb-2">Why Choose Us</h2>
+          <p class="title_undertext">A lot of the listings you find online are the ones nobody snatched up before it
+            reached the internet. At OAPG we have partnerships with the Sellers from Day 1 and therefore have some of
+            the most valuable stock on the internet fresh straight from the seller! Value for money is what we
+            specialise in. </p>
+
+          <div class="showCounts d-block w-100 pt-5" *ngIf="analytics">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="countsbox">
+                  <div><img src="./assets/images/available-stock.svg" alt="icon" /></div>
+                  <div><strong>{{analytics.propertyCountResult ? analytics.propertyCountResult : 0}} +</strong>
+                    <span>Available Stock</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="countsbox">
+                  <div><img src="./assets/images/real-estate-agent.svg" alt="icon" /></div>
+                  <div><strong>{{analytics.agentCountResult ? analytics.agentCountResult : 0}} +</strong>
+                    <span>Real Estate Agents / Associates</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="countsbox">
+                  <div><img src="./assets/images/sellerIcon.svg" alt="icon" /></div>
+                  <div><strong>{{analytics.sellerCountResult ? analytics.sellerCountResult : 0}} +</strong>
+                    <span>Sellers</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="countsbox">
+                  <div><img src="./assets/images/website-visits.svg" alt="icon" /></div>
+                  <div><strong>142,587 +</strong>
+                    <span>Website visits</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+        <div class="col-lg-6">
+          <div class="whychoose_box mt-5 d-block w-100 ps-lg-5">
+            <div class="row">
+              <div class="col-md-12" *ngIf="analytics">
+                <div class="whychooseInner">
+                  <div class="chooseIcon"><img src="./assets/images/choose_one.svg" alt="icon" /></div>
+                  <h4>Access to {{analytics.propertyCountResult ? analytics.propertyCountResult : 0}} + free <br>pool of
+                    stock </h4>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="whychooseInner">
+                  <div class="chooseIcon"><img src="../assets/images/choose_two.svg" alt="icon"></div>
+                  <h4>Talk directly with Brokers, <br>Apply for Finance, Request valuations </h4>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="whychooseInner">
+                  <div class="chooseIcon"><img src="../assets/images/choose_three.svg" alt="icon"></div>
+                  <h4>Talk directly with Lawyers and <br>Conveyors before you buy </h4>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="section_full bg-white pt-3">
+    <div class="container">
+      <div class="searchhouse_Section">
+        <div class="shS_right">
+          <img src="./assets/images/search_sec_img.jpg" alt="image" />
+        </div>
+        <div class="shS_left">
+          <h2 class="section-title mb-2">Search your Dream House</h2>
+          <p class="searchsecondline">Brand New, Off market stock available! Thousands of packages available now for
+            whether your shopping for your first home or expanding your porpeprty portfolio or you’re searching for a
+            lucrative investment in commercial sites we packages that have never been listed before. </p>
+          <form class="sydhbox mt-4">
+            <div class="searchtextbx">
+              <span><img src="./assets/images/search-icon.svg" alt="icon" /></span>
+              <input type="text" class="" placeholder="Search by suburb, property, state"
+                [ngModelOptions]="{ standalone: true }" [(ngModel)]="search" (keyup.enter)="searchByText()">
+            </div>
+            <button class="btn btn-primary" (click)="searchByText()">Search</button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <div class="section_full pb-5 pt-5">
+    <div class="container">
+      <h2 class="section-title">Partnerships with Sellers</h2>
+      <ng-container *ngIf="sellers && sellers.length; else noSeller">
+      <owl-carousel-o [options]="customOptions">
+        <ng-container *ngFor="let seller of sellers; let i=index;">
+          <ng-template carouselSlide>
+            <div class="item">
+              <div class="profileViewBox">
+                <div class="userProfileimgg"><img [src]="MEDIA_URL+USER_IMAGE_PATH+seller.profile_image"
+                    onerror="src='./assets/images/no-image.svg'" alt="image" /></div>
+                <h4 class="userprofilename mt-2">{{seller.user_name}}</h4>
+                <h6 class="userspecialise mt-2">{{seller.projectsCount}} projects</h6>
+                <h6 class="userspecialise mt-1">{{seller.propertiesCount}} properties</h6>
+              </div>
+            </div>
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+    </ng-container>
+    <ng-template #noSeller>
+      <div class="col-md-12 pt-4">
+          <div class="nodataFount mt-0">
+              Platform not have any seller yet.
+          </div>
+      </div>
+  </ng-template>
+    </div>
+  </div>
+
+
+
+
+
+  <div class="section_full pt-0">
+    <div class="container">
+      <h2 class="section-title">Satisfied Clients</h2>
+      <ng-container *ngIf="clients && clients.length; else noClient">
+      <owl-carousel-o [options]="customOptions">
+        <ng-container *ngFor="let client of clients; let i=index;">
+          <ng-template carouselSlide>
+            <div class="item">
+              <div class="profileViewBox">
+                <div class="userProfileimgg"><img [src]="MEDIA_URL+USER_IMAGE_PATH+client.profile_image"
+                    onerror="src='./assets/images/no-image.svg'" alt="image" /></div>
+                <h4 class="userprofilename mt-2">{{client.user_name}}</h4>
+                <h6 class="userspecialise mt-2">Bought {{client.boughtPropertyCount}} property</h6>
+              </div>
+            </div>
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+    </ng-container>
+      <ng-template #noClient>
+        <div class="col-md-12 pt-4">
+            <div class="nodataFount mt-0">
+                Platform not have any client yet.
+            </div>
+        </div>
+    </ng-template>
+    </div>
+  </div>
+
+
+  <div class="section_full bg-grey">
+    <div class="container">
+      <h2 class="section-title">What Our Clients Says</h2>
+      <div class="testimonials">
+        <owl-carousel-o [options]="propertyNews">
+          <ng-template carouselSlide>
+            <div class="item">
+              <div class="testimonailBlock">
+                <div class="userImageblcok"><img src="../assets/images/user_1.jpg" alt="user"></div>
+                <div class="usernames">
+                  <strong>Natasha Yen</strong>
+                  <span>Customer</span>
+                </div>
+                <div class="testimContent">
+                  <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since the 1500s Lorem Ipsum has been the industry's standard
+                    dummy
+                    text ever since the 1500s</p>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+          <ng-template carouselSlide>
+            <div class="item">
+              <div class="testimonailBlock">
+                <div class="userImageblcok"><img src="../assets/images/user_2.jpg" alt="user"></div>
+                <div class="usernames">
+                  <strong>Natasha Yen</strong>
+                  <span>Customer</span>
+                </div>
+                <div class="testimContent">
+                  <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since the 1500s Lorem Ipsum has been the industry's standard
+                    dummy
+                    text ever since the 1500s Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                    Lorem Ipsum has been the industry's standard dummy text ever since the 1500s Lorem Ipsum has been
+                    the
+                    industry's standard dummy text ever since the 1500s</p>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+          <ng-template carouselSlide>
+            <div class="item">
+              <div class="testimonailBlock">
+                <div class="userImageblcok"><img src="../assets/images/user_3.jpg" alt="user"></div>
+                <div class="usernames">
+                  <strong>Natasha Yen</strong>
+                  <span>Customer</span>
+                </div>
+                <div class="testimContent">
+                  <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since the 1500s Lorem Ipsum has been the industry's standard
+                    dummy
+                    text ever since the 1500s</p>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+          <ng-template carouselSlide>
+            <div class="item">
+              <div class="testimonailBlock">
+                <div class="userImageblcok"><img src="../assets/images/user_4.jpg" alt="user"></div>
+                <div class="usernames">
+                  <strong>Natasha Yen</strong>
+                  <span>Customer</span>
+                </div>
+                <div class="testimContent">
+                  <p>Lorem Ipsum has been the industry's standard dummy text ever since the 1500s Lorem Ipsum has been
+                    the
+                    industry's standard dummy text ever since the 1500s</p>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+          <ng-template carouselSlide>
+            <div class="item">
+              <div class="testimonailBlock">
+                <div class="userImageblcok"><img src="../assets/images/user_5.jpg" alt="user"></div>
+                <div class="usernames">
+                  <strong>Natasha Yen</strong>
+                  <span>Customer</span>
+                </div>
+                <div class="testimContent">
+                  <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+
+        </owl-carousel-o>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="section_full bg-white">
+    <div class="container">
+      <h2 class="section-title">Latest property news</h2>
+      <owl-carousel-o [options]="propertyNews">
+        <ng-template carouselSlide>
+          <div class="item">
+            <div class="news_box">
+              <a href="javascript:void(0);" class="newsanchor"></a>
+              <div class="news_image"><img src="./assets/images/news_1.jpg" alt="image" /></div>
+              <div class="news_content">
+                <h3>Homebuyers spoilt for choice in most cities – except this one, where content</h3>
+                <p>It is a long established fact that a reader will be distracted by the readable
+                  content of a page when looking at its layout and some more content.</p>
+                <div class="news_timedate">
+                  <span>4 mins read</span>
+                  <strong>10 Nov, 2022</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template carouselSlide>
+          <div class="item">
+            <div class="news_box">
+              <a href="javascript:void(0);" class="newsanchor"></a>
+              <div class="news_image"><img src="./assets/images/news_2.jpg" alt="image" /></div>
+              <div class="news_content">
+                <h3>Record $27m for Noosa holiday home bought by Jalna Dairy Foods founder</h3>
+                <p>It is a long established fact that a reader will be distracted by the readable
+                  content of a page when looking at its layout and some more content.</p>
+                <div class="news_timedate">
+                  <span>4 mins read</span>
+                  <strong>10 Nov, 2022</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template carouselSlide>
+          <div class="item">
+            <div class="news_box">
+              <a href="javascript:void(0);" class="newsanchor"></a>
+              <div class="news_image"><img src="./assets/images/news_3.jpg" alt="image" /></div>
+              <div class="news_content">
+                <h3>Queensland rental crisis: ‘Virtually nowhere to go’ for many tenants</h3>
+                <p>It is a long established fact that a reader will be distracted by the readable
+                  content of a page when looking at its layout and some more content.</p>
+                <div class="news_timedate">
+                  <span>4 mins read</span>
+                  <strong>10 Nov, 2022</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template carouselSlide>
+          <div class="item">
+            <div class="news_box">
+              <a href="javascript:void(0);" class="newsanchor"></a>
+              <div class="news_image"><img src="./assets/images/news_2.jpg" alt="image" /></div>
+              <div class="news_content">
+                <h3>Homebuyers spoilt for choice in most cities – except this one, where content</h3>
+                <p>It is a long established fact that a reader will be distracted by the readable
+                  content of a page when looking at its layout and some more content.</p>
+                <div class="news_timedate">
+                  <span>4 mins read</span>
+                  <strong>10 Nov, 2022</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+
+      </owl-carousel-o>
+    </div>
+  </div>
+
+
+
+
+  <div class="section_full pb-5 pt-0">
+    <div class="container">
+      <h2 class="section-title">Law Firms</h2>
+      <ng-container *ngIf="lawyers && lawyers.length; else noLawyer">
+      <owl-carousel-o [options]="propertyNews">
+        <ng-container *ngFor="let lawyer of lawyers; let i=index">
+          <ng-template carouselSlide>
+            <div class="profileViewBox lawfirms">
+              <div class="userProfileimgg"><img [src]="MEDIA_URL+USER_IMAGE_PATH+lawyer.profile_image"
+                  onerror="src='./assets/images/no-image.svg'" alt="image" /></div>
+              <h4 class="userprofilename mt-2"><a href="javascript:void(0);">{{lawyer.company_name}}</a> <span
+                  *ngIf="lawyer.is_trusted" class="trustedby">Trusted by
+                  OAPG</span></h4>
+              <h6 class="userspecialise mt-1">{{lawyer.city}}, {{lawyer.state}}</h6>
+            </div>
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+    </ng-container>
+      <ng-template #noLawyer>
+        <div class="col-md-12 pt-4">
+            <div class="nodataFount mt-0">
+                Platform not have any law firms yet.
+            </div>
+        </div>
+    </ng-template>
+      <!-- <div class="row">
+        <div class="col-md-12 col-lg-4">
+          <div class="profileViewBox lawfirms">
+            <div class="userProfileimgg"><img src="../assets/images/lawyer.jpg" alt="image" /></div>
+            <h4 class="userprofilename mt-2"><a href="#">Stockley Pagano</a> <span class="trustedby">Trusted by
+                OAPG</span></h4>
+            <h6 class="userspecialise mt-1">Brisbane, Nationally</h6>
+          </div>
+        </div>
+
+      </div> -->
+
+    </div>
+  </div>
+
+
+
+
+
+  <div class="section_full pt-4">
+    <div class="container">
+      <h2 class="section-title">Real Estate Agents / Associates</h2>
+      <ng-container *ngIf="agents && agents.length; else noAgent">
+      <owl-carousel-o [options]="customOptions">
+        <ng-container *ngFor="let agent of agents; let i=index;">
+          <ng-template carouselSlide>
+            <div class="item">
+              <div class="profileViewBox">
+                <div class="userProfileimgg"><img [src]="MEDIA_URL+USER_IMAGE_PATH+agent.profile_image"
+                    onerror="src='./assets/images/no-image.svg'" alt="image" /></div>
+                <h4 class="userprofilename mt-2">{{agent.user_name}}</h4>
+                <h6 class="userspecialise mt-1">{{agent.speciality}}</h6>
+                <div *ngIf="agent.is_review_rating_hide" class="ratingvalues mt-3 mb-3">{{agent.rating}} <span>({{agent.review_count}} reviews)</span></div>
+                <span class="useraboutValue">Sold {{agent.soldPropertyCount}} properties</span>
+              </div>
+            </div>
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+    </ng-container>
+      <ng-template #noAgent>
+        <div class="col-md-12 pt-4">
+            <div class="nodataFount mt-0">
+                Platform not have any agent yet.
+            </div>
+        </div>
+    </ng-template>
+    </div>
+  </div>
+
+</div>
+
+<app-landing-footer></app-landing-footer>

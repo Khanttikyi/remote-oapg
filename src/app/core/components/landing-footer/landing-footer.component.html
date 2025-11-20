@@ -1,0 +1,196 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer_top">
+
+          <div class="row">
+
+            <div class="col-xl-2 col-lg-3 col-sm-4 mb-3 m-devide">
+              <h5 class="d-block mb-3"><strong>About us</strong></h5>
+              <nav class="footerlinks">
+                <ul>
+                  <li><a [routerLink]="['/about-us']" routerLinkActive="active">About OAPG</a></li>
+                    <li><a href="javascript:void(0);">News</a></li>
+                    <li><a [routerLink]="['/contact-us']" routerLinkActive="active">Contact us</a></li>
+                    <li><a href="javascript:void(0);">Sitemap</a></li>
+                    <li><a [href]="FRONT_SITE_URL+'privacy-policy'" target="_blank">Privacy Policy</a></li>
+                    <li><a [href]="FRONT_SITE_URL+'disclaimer'" target="_blank">Disclaimer</a></li>
+                </ul>
+              </nav>
+            </div>
+            
+            <div class="col-xl-2 col-lg-3 col-sm-4 mb-3 m-devide" *ngIf="!user || (user && user.role_id != 1 && user.role_id != 11 && user.role_id != 2 && user.role_id != 4 && user.role_id != 5)">
+              <h5 class="d-block mb-3"><strong>Quick Links</strong></h5>
+              <nav class="footerlinks">
+                <ul>
+                  <li><a href="javascript:void(0);" (click)="navigateToSearch(1)">Residential</a></li>
+                    <li><a href="javascript:void(0);" (click)="navigateToSearch(2)">Commercial</a></li>
+                    <!-- <li><a href="javascript:void(0);" (click)="navigateToSellers()">Find a Seller</a></li> -->
+                    <li><a href="javascript:void(0);" (click)="navigateToLawyers()">Find a Lawyer</a></li>
+                    <li><a href="javascript:void(0);" (click)="navigateToBrokers()">Find a Broker</a></li>
+                    <li><a [routerLink]="['/guest/agents']" routerLinkActive="active">Find a Real Estate Agent</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="col-xl-2 col-lg-3 col-sm-4 mb-3" *ngIf="!user || (user && user.role_id != 1 && user.role_id != 11 && user.role_id != 2 && user.role_id != 4 && user.role_id != 5)">
+              <h5 class="d-block mb-3"><strong>Apply For a Loan</strong></h5>
+              <nav class="footerlinks">
+                <ul>
+                  <li><a href="javascript:void(0);" (click)="navigateToBrokers()">Home Loans</a></li>
+                    <li><a href="javascript:void(0);" (click)="navigateToBrokers()">Commercial Loan</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="col-xl-3 col-lg-3 col-md-12 mb-3">
+              <div class="downloadappsection">
+                <h5 class="d-block mb-3"><strong>Download Our App</strong></h5>
+
+                <div class="appdownloadcol appstorebutton">
+                  <div class="appbarcodescal"><img src="../assets/images/qrcodeimg.png" alt="barcode"/></div>
+                  <a href="#" class="storebutton"><img src="../assets/images/appstore-button.svg" alt="playstore"/></a>
+                </div>
+                <div class="appdownloadcol playstorebutton">
+                  <div class="appbarcodescal"><img src="../assets/images/qrcodeimg.png" alt="barcode"/></div>
+                  <a href="#" class="storebutton"><img src="../assets/images/playstore-button.svg" alt="playstore"/></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-12">
+              <div class="footrerconnect">
+                <h5 class="d-block mb-3"><strong>Connect with us</strong></h5>
+
+                <div class="classus">                  
+                  <div class="callaction mb-3"><a style="cursor: text;" href="javascript:void(0);"><img src="../assets/images/call-blue.svg" alt="logo"/> <span>13 OAPG (13 6274) </span></a></div>
+                  <div class="callaction mb-4"><a href="mailto:info@oapg.com.au"><img src="../assets/images/email-blue.svg" alt="logo"/> <span>info@oapg.com.au </span></a></div>
+                </div>
+
+                <div class="socaillinks mb-4">
+                  <ul>
+                    <li><a href="#"><img src="../assets/images/instagram.svg" alt="logo"/></a></li>
+                    <li><a href="#"><img src="../assets/images/facebook.svg" alt="logo"/></a></li>
+                    <li><a href="#"><img src="../assets/images/linkedin.svg" alt="logo"/></a></li>
+                  </ul>
+                </div>
+
+                <div class="copyright">&copy; Copyright {{previousYear}}-{{currentYear}} OAPG Ltd. | All Rights Reserved.</div>
+
+              </div>
+            </div>
+
+          </div>
+      
+    </div>
+  </div>
+</footer>
+
+
+
+
+<!-- <footer class="footer">
+    <div class="container">
+      <div class="footer_top">
+
+
+
+
+        <div class="row">
+          <div class="col-xl-9 col-lg-12">
+            <div class="row">
+              <div class="col-md-3 col-sm-6 mb-3">
+                <h5 class="d-block mb-3"><strong>About us</strong></h5>
+                <nav class="footerlinks">
+                  <ul>
+                    <li><a [routerLink]="['/about-us']" routerLinkActive="active">About OAPG</a></li>
+                    <li><a href="javascript:void(0);">News</a></li>
+                    <li><a [routerLink]="['/contact-us']" routerLinkActive="active">Contact us</a></li>
+                    <li><a href="javascript:void(0);">Sitemap</a></li>
+                  </ul>
+                </nav>
+              </div>
+              
+              <div class="col-md-3 col-sm-6 mb-3" *ngIf="!user || (user && user.role_id != 1 && user.role_id != 2 && user.role_id != 4 && user.role_id != 5)">
+                <h5 class="d-block mb-3"><strong>Quick Links</strong></h5>
+                <nav class="footerlinks">
+                  <ul>
+                    <li><a href="javascript:void(0);" (click)="navigateToSearch(1)">Residential</a></li>
+                    <li><a href="javascript:void(0);" (click)="navigateToSearch(2)">Commercial</a></li>
+                    <li><a href="javascript:void(0);" (click)="navigateToLawyers()">Find a Lawyer</a></li>
+                    <li><a href="javascript:void(0);" (click)="navigateToBrokers()">Find a Broker</a></li>
+                    <li><a [routerLink]="['/guest/agents']" routerLinkActive="active">Find a Real Estate Agent</a></li>
+                    
+                  </ul>
+                </nav>
+              </div>
+
+              <div class="col-md-3 col-sm-6 mb-3" *ngIf="!user || (user && user.role_id != 1 && user.role_id != 2 && user.role_id != 4 && user.role_id != 5)">
+                <h5 class="d-block mb-3"><strong>Apply For a Loan</strong></h5>
+                <nav class="footerlinks">
+                  <ul>
+                    <li><a href="javascript:void(0);" (click)="navigateToBrokers()">Home Loans</a></li>
+                    <li><a href="javascript:void(0);" (click)="navigateToBrokers()">Commercial Loan</a></li>
+                  </ul>
+                </nav>
+              </div>
+
+              <div class="col-md-3 col-sm-6 mb-3">
+                <h5 class="d-block mb-3"><strong>Legal</strong></h5>
+                <nav class="footerlinks">
+                  <ul>
+                    <li><a [href]="FRONT_SITE_URL+'privacy-policy'" target="_blank">Privacy Policy</a></li>
+                    <li><a [href]="FRONT_SITE_URL+'disclaimer'" target="_blank">Disclaimer</a></li>
+                  </ul>
+                </nav>
+              </div>
+
+              
+
+            </div>
+
+          </div>
+          <div class="col-xl-3 col-lg-12 text-xl-end">
+            <div class="footrerconnect text-start">
+              <div class="mb-4 d-block connectwithus">
+                <h5 class="d-block mb-3"><strong>Connect with us</strong></h5>
+                <div class="socaillinks">
+                  <ul>
+                    <li><a href="javascript:void(0);"><img src="../assets/images/instagram.svg" alt="logo"/></a></li>
+                    <li><a href="javascript:void(0);"><img src="../assets/images/facebook.svg" alt="logo"/></a></li>
+                    <li><a href="javascript:void(0);"><img src="../assets/images/linkedin.svg" alt="logo"/></a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="classus">                  
+                <div class="callaction"><a href="javascript:void(0);"><img src="../assets/images/call_dark.svg" alt="logo"/> <span>13 OAPG (13 6274) </span></a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 downloadappsection">
+          <h5 class="d-block mb-3"><strong>Download Our App</strong></h5>
+
+          <div class="appdownloadcol appstorebutton">
+            <div class="appbarcodescal"><img src="../assets/images/qrcodeimg.png" alt="barcode"></div>
+            <a href="#" class="storebutton"><img src="../assets/images/appstore-button.svg" alt="playstore"></a>
+          </div>
+          <div class="appdownloadcol playstorebutton">
+            <div class="appbarcodescal"><img src="../assets/images/qrcodeimg.png" alt="barcode"></div>
+            <a href="#" class="storebutton"><img src="../assets/images/playstore-button.svg" alt="playstore"></a>
+          </div>
+          
+        </div>
+
+        
+        
+        
+        
+
+      </div>
+      <div class="footer_bottom">
+        <div class="copyright">&copy; Copyright {{currentYear}} OAPG Ltd. | All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer> -->

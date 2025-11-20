@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14.679" height="14.679" viewBox="0 0 14.679 14.679">
+  <g id="internal-icon" transform="translate(0 0)">
+    <g id="Rectangle_164" data-name="Rectangle 164" transform="translate(0 0)" fill="rgba(255,255,255,0)" stroke="#434955" stroke-width="1">
+      <rect width="14.679" height="14.679" stroke="none"/>
+      <rect x="0.5" y="0.5" width="13.679" height="13.679" fill="none"/>
+    </g>
+    <g id="Rectangle_10301" data-name="Rectangle 10301" transform="translate(4.082 3)" fill="#fff" stroke="#434955" stroke-width="1">
+      <rect width="7" height="7" stroke="none"/>
+      <rect x="0.5" y="0.5" width="6" height="6" fill="none"/>
+    </g>
+    <line id="Line_96" data-name="Line 96" x2="9" transform="translate(3.082 3.5)" fill="none" stroke="#434955" stroke-width="1"/>
+    <line id="Line_97" data-name="Line 97" x2="9" transform="translate(3.082 9.5)" fill="none" stroke="#434955" stroke-width="1"/>
+    <line id="Line_98" data-name="Line 98" x2="9" transform="translate(4.582 11) rotate(-90)" fill="none" stroke="#434955" stroke-width="1"/>
+    <line id="Line_99" data-name="Line 99" x2="9" transform="translate(10.582 11) rotate(-90)" fill="none" stroke="#434955" stroke-width="1"/>
+  </g>
+</svg>

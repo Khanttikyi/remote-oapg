@@ -1,0 +1,27 @@
+<app-header></app-header>
+<div class="fullPage vFlex">
+    <div class="container">
+      <div class="checkemail_box commonBox" *ngIf="!deed_status || (deed_status && deed_status.agent_status == 'sent' && deed_status.admin_status == '')">
+        <div class="checkmailIcon"><img src="../assets/images/email-check.svg" alt="logo"/></div>
+        <div class="checkmail_content">
+          <h1 class="page-title mb-4">Check your email</h1>
+          <p>We have sent you a Deed of Engagement via email to sign.</p>
+          <p>If it doesn't arrive soon, check your spam folder.</p>
+          <p>For any support call admin on <a href="javascript:void(0);">13 OAPG (13 6274)</a> or email at <a href="mailto:info@oapg.com.au" >info@oapg.com.au</a></p>           
+        </div>
+      </div>
+
+
+      <div *ngIf="deed_status && deed_status.admin_status == '' && deed_status.agent_status == 'completed'" class="contractWith underReview mt-5 mb-5" style=" width:auto; max-width: 730px; margin-left: auto; margin-right: auto;">
+        <div class="contractIcon"><img src="../assets/images/contracticon.svg" alt="icon"></div>
+        <div class="contract_info">
+          <h3>Deed of Engagement is under review with OAPG</h3>
+          <p style="max-width: 100%;">You will be notified once reviewed.</p>
+        </div>
+      </div>
+
+
+    </div>
+
+  </div>
+<app-landing-footer></app-landing-footer>

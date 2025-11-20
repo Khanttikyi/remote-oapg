@@ -1,0 +1,26 @@
+.custom_modal {
+  display: block;
+}
+.regularImage {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 160px;
+  height: 100px;
+  a {
+    margin-right: 5px;
+    cursor: pointer;
+    img{
+        border-radius: 10px;
+    }
+  }
+}
+
+.statusValueBox.doubleLineBtn {
+  line-height: 14px;
+  padding: 3px 5px;
+  height: auto;
+}
+.assBuyerHeading { font-weight: 600; font-size: 16px; }
+.associatedBuyerDetails span { color: #434955; font-weight: 400; }
+.associatedBuyerDetails strong { color: #434955; font-weight: 600; }

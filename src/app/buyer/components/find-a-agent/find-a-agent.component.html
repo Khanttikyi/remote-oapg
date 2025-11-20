@@ -1,0 +1,85 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+                <li>Find real estate agents</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="searchWithOptions">
+        <div class="container">
+            <h1 class="page-title text-center">Find Real Estate Agents</h1>
+            <div class="searchWithOptions_inner">
+
+                <div class="filtersSec">
+                    <div class="searchfilter">
+                      <input type="search" class="form-control" placeholder="Search by name">
+                      <button type="button" class="searchfilterbtn"><img src="../assets/images/search.svg" alt="search"></button>
+                    </div>
+                </div>
+              </div>
+        </div>
+    </div>
+
+    <div class="section_full">
+        <div class="container">
+
+            <div class="searchreslut_Content">
+
+                <div class="row">
+                    <ng-container *ngIf="agents && agents.length; else noData;">
+                        <div class="col-md-4" *ngFor="let agent of agents; let i= index;">
+                            <div class="listoAssignedPerson nList" role="button" (click)="navigateToAgentProperties(agent.id)">
+                                <div class="aTopFull">
+                                    <div class="aLeft">
+                                        <div class="profileBimg"><img
+                                                [src]="MEDIA_URL+USER_IMAGE_PATH+agent.profile_image"
+                                                onerror="src='./assets/images/no-image.svg'" alt="image"></div>
+                                        <div class="profilealeft">
+                                            <h2>{{agent.user_name}}</h2>
+                                            <h6 class="user_designation mt-0">{{agent.speciality}}</h6>
+                                            <div class="exp_review mt-1 mb-0 d-block w-100" *ngIf="agent.is_review_rating_hide">
+                                                <div class="ratingvalues">
+                                                    <!-- <strong><img src="../assets/images/star.svg" alt="rating"></strong> -->
+                                                    {{agent.rating}} <span>({{agent.review_count}} reviews)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-template #noData>
+                        <div class="col-md-12 pt-4">
+                            <div class="nodataFount mt-0">
+                                No Result Found
+                            </div>
+                        </div>
+                    </ng-template>
+                    <div class="pagination_box" *ngIf="totalItems > 0">
+                        <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="record_per_page" [collectionSize]="totalItems" [(page)]="page"
+                            [directionLinks]="true" (pageChange)="loadPage($event)">
+                            <ng-template ngbPaginationPrevious>Prev</ng-template>
+                            <ng-template ngbPaginationNext>Next</ng-template>
+                        </ngb-pagination>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

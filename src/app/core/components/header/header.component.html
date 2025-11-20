@@ -1,0 +1,179 @@
+<header class="header">
+  <div class="container w-100">
+    <div class="logo"><a href="javascript:void(0);" (click)="navigateUser()"><img src="../assets/images/logo-yellow.svg"
+          alt="logo" /></a></div>
+    <div class="deviceMenuClick" (click)="menutoggle=!menutoggle"></div>
+    <div class="deviceMenuClose" (click)="menutoggle=false" [ngClass]="menutoggle ? 'd-block' : ''"></div>
+    <nav class="topmenu" [ngClass]="menutoggle ? 'd-block' : ''">
+      <ul *ngIf="user && user.first_name && (user.role_id == 1 || user.role_id == 11)">
+        <li><a [routerLink]="['/builder/dashboard']" routerLinkActive="active"
+            [ngClass]="url.includes('/dashboard') ? 'active' : ''">Dashboard</a></li>
+        <li><a [routerLink]="['/builder/companies']" routerLinkActive="active"
+            [ngClass]="url.includes('/companies') || url.includes('/create-company') ? 'active' : ''">My Entites</a>
+        </li>
+        <li><a [routerLink]="['/builder/projects/'+' ']" routerLinkActive="active"
+            [ngClass]="url.includes('/projects') || url.includes('/view-project') || url.includes('/create-project') || url.includes('/add-property') ? 'active' : ''">Manage
+            Projects</a></li>
+        <li *ngIf="user.role_id == 1"><a [routerLink]="['/builder/sub-users']" routerLinkActive="active"
+            [ngClass]="url.includes('/sub-users') ? 'active' : ''">Sub Users</a></li>
+        <li><a [routerLink]="['/builder/agents']" routerLinkActive="active"
+            [ngClass]="url.includes('/agents') ? 'active' : ''">Real Estate Agents</a></li>
+        <li><a [routerLink]="['/builder/lawyers']" routerLinkActive="active"
+            [ngClass]="url.includes('/builder/request-to-contact-lawyer') ? 'active':''">Lawyers</a></li>
+        <li><a [routerLink]="['/builder/brokers']" routerLinkActive="active"
+            [ngClass]="url.includes('/builder/request-to-contact-broker') ? 'active':''">Brokers</a></li>
+        <li><a [routerLink]="['/builder/clients']" routerLinkActive="active"
+            [ngClass]="url.includes('/builder/clients') ? 'active':''">Clients</a></li>
+        <!-- <li><a href="javascript:void(0);">Enquiries</a></li>
+          <li><a href="javascript:void(0);">Reports</a></li>
+          <li><a href="javascript:void(0);">Chat</a></li> -->
+        <li><a [routerLink]="['/builder/calendar']" routerLinkActive="active"
+            [ngClass]="url.includes('/calendar') ? 'active' : ''">Calendar</a></li>
+      </ul>
+      <ul
+        *ngIf="(user && user.role_id == 2) && (user.first_name) && (user.deed_status && user.deed_status.admin_status == 'completed' && user.deed_status.agent_status == 'completed')">
+        <li><a [routerLink]="['/agent/dashboard']" routerLinkActive="active"
+            [ngClass]="url.includes('/dashboard') ? 'active' : ''">Dashboard</a></li>
+        <li (click)="navigateToSearchResult(1)"><a href="javascript:void(0);"
+            [ngClass]="url == '/agent/search-result?property_category=1' ? 'active':''">Residential</a>
+        </li>
+        <li (click)="navigateToSearchResult(2)"><a href="javascript:void(0);"
+            [ngClass]="url == '/agent/search-result?property_category=2' ? 'active':''">Commercial</a></li>
+        <!-- <li><a href="javascript:void(0);" [ngClass]="url.includes('/agent/search-result') ? 'active' : ''"
+            (click)="navigateToSearchResult(1)">Search Property</a></li> -->
+        <li><a href="javascript:void(0);">Update Status of Deal</a></li>
+        <li><a href="javascript:void(0);">Manage Ratings & Reviews</a></li>
+        <li><a href="javascript:void(0);">Clients</a></li>
+        <li><a [routerLink]="['/agent/leads']" routerLinkActive="active">Enquiries</a></li>
+        <!-- <li><a href="javascript:void(0);">Reports</a></li> -->
+        <!-- <li><a [routerLink]="['/call']" routerLinkActive="active">Call</a></li> -->
+        <li><a [routerLink]="['/agent/calendar']" routerLinkActive="active"
+            [ngClass]="url.includes('/calendar') ? 'active' : ''">Calendar</a></li>
+        <li><a [routerLink]="['/agent/follow-ups']" routerLinkActive="active"
+            [ngClass]="url.includes('/follow-ups') ? 'active' : ''">Follow ups</a></li>
+      </ul>
+      <ul *ngIf="user && user.first_name && user.role_id == 3">
+        <li><a [routerLink]="['/buyer/dashboard']" routerLinkActive="active"
+            [ngClass]="url.includes('/dashboard') ? 'active' : ''">Dashboard</a></li>
+        <!-- <li class="submenus buymenu"><a href="javascript:void(0);">Purchase</a> -->
+        <!-- <ul> -->
+        <li (click)="navigateToSearchResult(1)"><a href="javascript:void(0);"
+            [ngClass]="url == '/buyer/search-result?property_category=1' ? 'active':''">Residential</a>
+          <!-- <ul>
+                <li><a href="javascript:void(0);">New Homes</a></li>
+              </ul> -->
+        </li>
+        <li (click)="navigateToSearchResult(2)"><a href="javascript:void(0);"
+            [ngClass]="url == '/buyer/search-result?property_category=2' ? 'active':''">Commercial</a></li>
+        <!-- </ul> -->
+        <!-- </li> -->
+        <li><a [routerLink]="['/buyer/lawyers']" routerLinkActive="active"
+            [ngClass]="url.includes('/buyer/request-to-contact') ? 'active':''">Find a Lawyer</a></li>
+        <li><a [routerLink]="['/buyer/agents']" routerLinkActive="active"
+            [ngClass]="url== '/buyer/agents' ? 'active':''">Find a Real Estate Agent</a></li>
+        <!-- <li class="submenus buymenu"><a href="javascript:void(0);">Apply For a Loan</a>
+          <ul> -->
+        <!-- <li><a href="javascript:void(0);">Home Loans</a></li>
+            <li><a href="javascript:void(0);">Commercial Loans</a></li> -->
+        <li><a href="javascript:void(0);" [routerLink]="['/buyer/brokers']" routerLinkActive="active">Find a Broker</a>
+          <!-- <ul>
+                <li *ngIf="user && user.role_id == 3 && user.first_name"><a class="dropdown-item"
+                    href="javascript:void(0);" [routerLink]="['/buyer/applied-finances']"
+                    routerLinkActive="router-link-active">Finance Applied</a></li>
+              </ul> -->
+        </li>
+        <li *ngIf="user && user.role_id == 3 && user.first_name"><a href="javascript:void(0);"
+            [ngClass]="url == '/buyer/applied-finances' ? 'active':''" [routerLink]="['/buyer/applied-finances']"
+            routerLinkActive="router-link-active">Finance Applied</a></li>
+        <li><a [routerLink]="['/buyer/calendar']" routerLinkActive="active"
+            [ngClass]="url.includes('/calendar') ? 'active' : ''">Calendar</a></li>
+        <!-- </ul>
+        </li> -->
+        <!-- <li class="submenus"><a href="javascript:void(0);">OAPG</a>
+          <ul>
+            <li><a href="javascript:void(0);">About us</a></li>
+            <li><a href="javascript:void(0);">News</a></li>
+            <li><a [routerLink]="['/contact-us']" routerLinkActive="active">Contact us</a></li>
+          </ul>
+        </li> -->
+        <!-- <li><a [routerLink]="['/call']" routerLinkActive="active">Call</a></li> -->
+      </ul>
+      <ul *ngIf="user && user.first_name && user.role_id == 4">
+        <li><a [routerLink]="['/lawyer/dashboard']" routerLinkActive="active"
+            [ngClass]="url.includes('/dashboard') ? 'active' : ''">Dashboard</a></li>
+        <!-- <li><a [routerLink]="['/lawyer/projects']" routerLinkActive="router-link-active"
+            [ngClass]="url.includes('/projects') ? 'active' : ''">Projects</a></li> -->
+        <li *ngIf="user && user.role_id == 4 && user.first_name"><a [routerLink]="['/lawyer/my-buyers']"
+            routerLinkActive="active" [ngClass]="url.includes('/my-buyers') ? 'active' : ''">My Buyers</a></li>
+        <li *ngIf="user && user.role_id == 4 && user.first_name"><a [routerLink]="['/lawyer/my-builders']"
+            routerLinkActive="active" [ngClass]="url.includes('/my-builders') ? 'active' : ''">My Sellers</a></li>
+        <!-- <li><a href="javascript:void(0);">Reports</a></li> -->
+        <li><a [routerLink]="['/lawyer/calendar']" routerLinkActive="active"
+            [ngClass]="url.includes('/calendar') ? 'active' : ''">Calendar</a></li>
+      </ul>
+      <ul *ngIf="user && user.first_name && user.role_id == 5">
+        <li><a [routerLink]="['/broker/finance-applications']" routerLinkActive="active"
+            [ngClass]="url.includes('/broker/finance-applications') ? 'active':''">Dashboard</a></li>
+        <li><a [routerLink]="['/broker/dashboard']" routerLinkActive="router-link-active"
+            [ngClass]="url.includes('/broker/dashboard') ? 'active':''">Approved Applications</a></li>
+        <!-- <li><a [routerLink]="['/broker/projects']" routerLinkActive="router-link-active"
+            [ngClass]="url.includes('/projects') ? 'active' : ''">Projects</a></li> -->
+        <li *ngIf="user && user.role_id == 5 && user.first_name"><a [routerLink]="['/broker/my-builders']"
+            routerLinkActive="active">My Sellers</a></li>
+        <li *ngIf="user && user.role_id == 5 && user.first_name"><a [routerLink]="['/broker/my-buyers']"
+            routerLinkActive="active">My Buyers</a></li>
+        <li><a [routerLink]="['/broker/calendar']" routerLinkActive="active"
+            [ngClass]="url.includes('/calendar') ? 'active' : ''">Calendar</a></li>
+      </ul>
+    </nav>
+    <div class="headerRight">
+      <!-- <a *ngIf="user.role_id==3" href="javascript:void(0);" class="search_iconBtn"
+        (click)="navigateToSearchResult(1)"><img src="../assets/images/searchIcon.svg" alt="search" /></a> -->
+      <div class="notifications" [routerLink]="['/buyer/favourites']" routerLinkActive="router-link-active">
+        <div class="noti_click"><img src="../assets/images/favourite-properties.svg" alt="logo" /></div>
+      </div>
+      <div class="notifications" [routerLink]="['/notification']" routerLinkActive="router-link-active">
+        <div class="noti_click"><img src="../assets/images/notification.svg" alt="logo" /><span>{{count}}</span></div>
+      </div>
+      <div class="userHeader dropdown">
+        <div ngbDropdown class="d-inline-block">
+          <button type="button" class="userH" id="dropdownBasic1" ngbDropdownToggle>
+            <img [src]="MEDIA_URL+USER_IMAGE_PATH+user.profile_image" onerror="src='./assets/images/user.svg'"
+              alt="user" />
+          </button>
+          <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+            <li class="userprofiledetailss" *ngIf="user && user.first_name">
+              <strong class="d-block w-100 mb-1">{{user.first_name}} {{user.last_name}}</strong>
+              <span>{{user.email}}</span>
+            </li>
+            <li *ngIf="user && user.role_id != 11"><a class="dropdown-item" href="javascript:void(0);"
+                [routerLink]="['/my-profile/'+ user.role_id]" routerLinkActive="router-link-active"><i
+                  class="fa-solid fa-user"></i> &nbsp;&nbsp;My Profile</a></li>
+            <li
+              *ngIf="(user && user.role_id == 2) && (user.first_name) && (user.deed_status && user.deed_status.admin_status == 'completed' && user.deed_status.agent_status == 'completed')">
+              <a class="dropdown-item" href="javascript:void(0);" [routerLink]="['/agent/my-builders']"
+                routerLinkActive="router-link-active"><img src="../assets/images/builder.svg" alt="icon" />
+                &nbsp;&nbsp;My Sellers</a>
+            </li>
+            <li *ngIf="user && user.role_id == 2 && user.first_name"><a class="dropdown-item" href="javascript:void(0);"
+                [routerLink]="['/agent/applied-finances']" routerLinkActive="router-link-active"><img
+                  src="../assets/images/finance-icon.svg" alt="icon" /> &nbsp;&nbsp;Finance Applied</a></li>
+            <!-- <li *ngIf="user && user.role_id == 3 && user.first_name"><a class="dropdown-item" href="javascript:void(0);" [routerLink]="['/buyer/applied-finances']" routerLinkActive="router-link-active"><img src="../assets/images/finance-icon.svg" alt="icon"/> &nbsp;&nbsp;Finance Applied</a></li> -->
+            <!-- <li *ngIf="user && user.role_id == 4 && user.first_name"><a class="dropdown-item" href="javascript:void(0);" [routerLink]="['/lawyer/my-buyers']" routerLinkActive="router-link-active"><img src="../assets/images/buyer.svg" alt="icon"/> &nbsp;&nbsp;My Buyers</a></li>
+                      <li *ngIf="user && user.role_id == 4 && user.first_name"><a class="dropdown-item" href="javascript:void(0);" [routerLink]="['/lawyer/my-builders']" routerLinkActive="router-link-active"><img src="../assets/images/builder.svg" alt="icon"/> &nbsp;&nbsp;My Sellers</a></li> -->
+            <!-- <li *ngIf="user && user.role_id == 5 && user.first_name"><a class="dropdown-item" href="javascript:void(0);" [routerLink]="['/broker/my-builders']" routerLinkActive="router-link-active"><img src="../assets/images/builder.svg" alt="icon"/> &nbsp;&nbsp;My Sellers</a></li>
+                      <li *ngIf="user && user.role_id == 5 && user.first_name"><a class="dropdown-item" href="javascript:void(0);" [routerLink]="['/broker/my-buyers']" routerLinkActive="router-link-active"><img src="../assets/images/buyer.svg" alt="icon"/> &nbsp;&nbsp;My Buyers</a></li> -->
+            <li *ngIf="user && user.role_id != 11"><a class="dropdown-item" href="javascript:void(0);"
+                [routerLink]="['/change-password']" routerLinkActive="router-link-active"><i
+                  class="fa-solid fa-lock"></i> &nbsp;&nbsp;Change Password</a></li>
+            <li (click)="logout()"><a class="dropdown-item" href="javascript:void(0);"><i
+                  class="fa-solid fa-right-from-bracket"></i> &nbsp;&nbsp;Logout</a></li>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+</header>

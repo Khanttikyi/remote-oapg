@@ -1,0 +1,153 @@
+<app-header></app-header>
+
+<div class="fullPage">
+  <div class="breadcrumbs">
+    <div class="container">
+      <ul>
+        <li><a [routerLink]="['/builder']">Home</a></li>
+        <li>{{totalItems == 0 && fromFilter == 0 ? 'Projects' : 'Manage Projects'}}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section_full">
+    <div class="container">
+
+      <h1 class="page-title text-center">{{totalItems == 0 && fromFilter == 0 ? 'Projects' : 'Manage Projects'}}</h1>
+      <div class="propertyTypeby mb-5">
+        <div class="radio_p">
+          <input type="radio" name="selectProject" id="residential" value="1" [(ngModel)]="project_category"
+            (change)="onCategoryChange($event)" />
+          <label for="residential">RESIDENTIAL</label>
+        </div>
+
+        <div class="radio_p">
+          <input type="radio" name="selectProject" id="commercial" value="2" [(ngModel)]="project_category"
+            (change)="onCategoryChange($event)" />
+          <label for="commercial">COMMERCIAL</label>
+        </div>
+      </div>
+
+      <div class="filtersSec" *ngIf="totalItems > 0 || (totalItems == 0 && fromFilter == 1)">
+        <div class="searchfilter">
+          <span class="searchfilterbtn" (click)="searchByText()"><img src="../assets/images/search.svg"
+              alt="search" /></span>
+          <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+            (keyup.enter)="searchByText()" />
+        </div>
+        <div class="filterClick" (click)="isFilterOpen=!isFilterOpen"><img src="../assets/images/filter.svg"
+            alt="filter" /></div>
+        <div class="filtersSec_left" [ngClass]="isFilterOpen? 'd-block' : 'd-none' ">
+          <span class="closeFilter" (click)="isFilterOpen=false"></span>
+          <div class="form-group">
+            <label class="form-label">Entity</label>
+            <select class="form-control form-select" [(ngModel)]="entity_id" (change)="onEntityChange($event)">
+              <option *ngFor="let entity of entityMaster" [value]="entity.id">{{entity.name}}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-control form-select" id="status" [(ngModel)]="status" (change)="onStatusChange($event)">
+              <option *ngFor="let status of statusMaster" [value]="status.id">{{status.name}}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select class="form-control form-select" id="type" [(ngModel)]="type" (change)="onTypeChange($event)">
+              <option *ngFor="let type of typeMaster" [value]="type.id">{{type.name}}</option>
+            </select>
+          </div>
+        </div>
+        <div class="filtersSec_right">
+          <a href="javascript:void(0);" class="btn btn-default"
+            (click)="addEditProject('/builder/create-project/0/0')">Create Project</a>
+        </div>
+      </div>
+
+
+      <div class="row" *ngIf="totalItems > 0 || (totalItems == 0 && fromFilter == 1)">
+        <ng-container *ngIf="projects && projects.length; else noData;">
+          <div class="col-xl-4 col-md-6" *ngFor="let project of projects; let i=index;">
+            <div class="property_item projectList mt-4">
+              <div class="property_itemGallery">
+                <div class="showStatus">{{project.projectstatus.name}}</div>
+                <a href="javascript:void(0);" (click)="viewProject('/builder/view-project/'+project.id)">
+
+                  <span class="maskimg"></span>
+                  <img [src]="MEDIA_URL+BANNER_PATH+project.banner" onerror="src='./assets/images/no-image.svg'"
+                    alt="image" />
+                </a>
+              </div>
+              <div class="property_itemContent">
+                <div class="p_itemTop">
+                  <a href="javascript:void(0);" class="propertyLink"
+                    (click)="viewProject('/builder/view-project/'+project.id)"></a>
+                  <div class="projectlogo_withtext">
+                    <div class="prLogo">
+                      <a href="javascript:void(0);" (click)="viewProject('/builder/view-project/'+project.id)"><img
+                          [src]="MEDIA_URL+LOGO_PATH+project.logo" onerror="src='./assets/images/no-image.svg'"
+                          alt="logo" /></a>
+                    </div>
+                    <div class="prLInfo">
+                      <h4 role="button" class="pTitle" (click)="viewProject('/builder/view-project/'+project.id)">
+                        {{project.name}}</h4>
+                      <div class="flexjustify d-flex align-items-center justify-content-between">
+                        <h6 class="pType">{{project.project_type.name}}</h6>
+                      </div>
+                      <div class="pAddress mt-2">{{project.project_suburb.name}}</div>
+                      <div class="pEntity mt-2">{{project.project_entity.name}}</div>
+                    </div>
+                  </div>
+                  <div class="projectDescc mt-3">{{project.description}}</div>
+                  <div class="formexpiring" *ngIf="project.expiredPropertyCount > 0">Form 6 Expiring ({{project.expiredPropertyCount}})</div>
+                </div>
+                <div class="p_itemBottom mt-4">
+                  <a class="btn btn-green btn-sm" *ngIf="project.propertyCount == 0" href="javascript:void(0);"
+                    (click)="addProperty(project.id, project.name)">Add Property</a>
+                  <div *ngIf="project.propertyCount == 0" class="warningText businesscreates mt-2 mb-2">
+                    <strong>Great!</strong> Project added now add a listing to that project.</div>
+                  <a href="javascript:void(0);" (click)="viewProject('/builder/view-project/'+project.id)"
+                    class="btn btn-primary btn-sm" *ngIf="project.propertyCount > 0">View Properties</a>
+                  <a class="btn btn-default btn-sm" href="javascript:void(0);"
+                    (click)="addEditProject('/builder/update-project/'+project.id+'/'+project.entity_id)">Edit</a>
+                  <a *ngIf="project.propertyCount == 0" (click)="confirmDelete(project.id)"
+                    class="btn btn-delete btn-sm">Delete</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-template #noData>
+          <div class="col-md-12">
+            <div class="nodataFount">
+              No Result Found
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="pagination_box" *ngIf="totalItems > 0">
+        <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="6" [collectionSize]="totalItems"
+          [(page)]="page" [directionLinks]="true" (pageChange)="loadPage($event)">
+          <ng-template ngbPaginationPrevious>Prev</ng-template>
+          <ng-template ngbPaginationNext>Next</ng-template>
+        </ngb-pagination>
+      </div>
+
+
+      <div class="createFirstProject" *ngIf="totalItems == 0 && fromFilter == 0">
+        <h3>Create your first project</h3>
+        <p class="mt-3">Start listing on the platform. Fill in as much detail as possible to help us sell your land,
+          house, apartments, development sites, factories, offices, shopping centers  or packages.</p>
+        <div class="text-center"><a [routerLink]="['/builder/create-project/0/0']" class="btn btn-green mt-3">Create
+            Project</a></div>
+        <div class="ortext mt-4 mb-4">OR</div>
+        <div class="sendtext">Send your listing on <a href="javascript:void(0);">newlistings@oapg.com.au</a></div>
+      </div>
+
+    </div>
+  </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

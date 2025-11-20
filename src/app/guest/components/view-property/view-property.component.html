@@ -1,0 +1,300 @@
+<app-landing-header></app-landing-header>
+<div class="fullPage">
+  <div class="breadcrumbs">
+    <div class="container">
+      <span class="backtooldPage"><a (click)="commonSrvc.back()" style="cursor: pointer;">Back</a></span>
+      <ul>
+        <li><a [routerLink]="['/']">Home</a></li>
+        <li><a (click)="commonSrvc.back()"
+            href="javascript:void(0);">Search result</a></li>
+        <li *ngIf="propertyDetails">{{propertyDetails.name}}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section_full propertyDetailPage">
+    <div class="container" *ngIf="propertyDetails">
+
+      <div class="projectinfo_top mb-4">
+        <div class="projectinfo_topLeft">
+          <h4 class="pTitle">{{propertyDetails.name}}</h4>
+          <div class="clearfix"></div>
+          <div class="flexjustify d-flex align-items-center justify-content-between">
+            <h6 class="pType">{{propertyDetails.property_type.name}}</h6>
+          </div>
+          <div class="pAddress mt-2">{{propertyDetails.address}}</div>
+
+          <div class="pFeatures mt-4">
+            <ul>
+              <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1"><img
+                  src="../assets/images/bed.svg" alt="icon" /><span>{{propertyDetails.property_feature.bedroom ?
+                  propertyDetails.property_feature.bedroom : 0}}</span></li>
+              <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 2"><img
+                  src="../assets/images/bed.svg" alt="icon" /><span>{{propertyDetails.property_feature.rooms_cabin ?
+                  propertyDetails.property_feature.rooms_cabin : 0}}</span></li>
+              <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/bathroom.svg"
+                  alt="icon" /><span>{{propertyDetails.property_feature.toilet ? propertyDetails.property_feature.toilet
+                  : 0}}</span></li>
+              <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/car.svg"
+                  alt="icon" /><span>{{propertyDetails.property_feature.car_space ?
+                  propertyDetails.property_feature.car_space : 0}}</span></li>
+              <li><img src="../assets/images/internal-icon.svg" alt="icon" /><span>{{propertyDetails.internal_size | currency:'AUD':'':'1.0-0'}}
+                  {{propertyDetails.property_internal_size_unit.name}}
+                  <!-- m<sup>²</sup> -->
+                </span></li>
+              <li><img src="../assets/images/area.svg" alt="icon" /><span>{{propertyDetails.external_size | currency:'AUD':'':'1.0-0'}}
+                  {{propertyDetails.property_external_size_unit.name}}
+                  <!-- m<sup>²</sup> -->
+                </span></li>
+
+                <li class="viewsList">{{propertyDetails.views_count}} views</li>
+                <li>{{propertyDetails.enquiry_count}} Enquires</li>
+              <li><span class="neworest">{{propertyDetails.new_or_established == 1 ? 'New' :
+                  propertyDetails.new_or_established == 2 ? 'Existing' : propertyDetails.new_or_established == 3 ?
+                  'Off-Plan' : ''}}</span></li>
+              <li><span class="neworest">{{propertyDetails.property_category == 1 ? 'RESIDENTIAL' :
+                  'COMMERCIAL'}}</span></li>
+            </ul>
+          </div>
+
+
+        </div>
+        <div class="projectinfo_topRight">
+          <span class="projectPrice me-2" *ngIf="propertyDetails.fixed_price != ''">AU$
+            {{propertyDetails.fixed_price | currency:'AUD':'':'1.0-0'}}</span>
+          <span class="projectPrice me-2" *ngIf="propertyDetails.fixed_price == ''">AU$ {{propertyDetails.min_price | currency:'AUD':'':'1.0-0'}} -
+            {{propertyDetails.max_price | currency:'AUD':'':'1.0-0'}}</span>
+          <div class="clearfix"></div>
+        </div>
+
+      </div>
+
+
+      <div class="row setOrders">
+        <div class="col-lg-12 col-xl-9">
+          <div class="p_full_box">
+            <div class="p_full_box_content">
+              <div class="p_full_left">
+                <h3>Submit an Enquiry</h3>
+                <p>Make your email enquiry.</p>
+              </div>
+              <div class="p_full_right text-end">
+                <a href="javascript:void(0);" class="btn btn-primary" (click)="moveToEnquiryForm()">Send Enquiry</a>
+              </div>
+            </div>
+          </div>
+
+          <ngx-gallery *ngIf="propertyDetails && propertyDetails.property_media.length" [options]="galleryOptions"
+            [images]="galleryImages" class="ngx-gallery"></ngx-gallery>
+          <ngx-gallery *ngIf="propertyDetails && !propertyDetails.property_media.length" [options]="galleryOptions"
+            [images]="noGalleryImages" class="ngx-gallery"></ngx-gallery>
+
+          <div class="p_infos mb-4 mt-4 pb-3">
+            <h2 class="section-title mb-4">Description</h2>
+            <div class="descriptiondetail">
+              <p *ngIf="!isMore">{{propertyDetails.description.substr(0,200)}}</p>
+
+              <p *ngIf="isMore" class="less_content">
+                {{propertyDetails.description.substr(0,propertyDetails.description.length)}}</p>
+              <div class="clearfix"></div>
+              <div *ngIf="!isMore && propertyDetails.description.length > 200" class="readmore_link mt-2" id="readmore"
+                (click)="isMore = !isMore">Read more</div>
+              <div *ngIf="isMore" class="readmore_link mt-2 less" id="readless" (click)="isMore = !isMore">Read less
+              </div>
+            </div>
+
+            <div class="property_googlemap mt-5">
+              <div class="googlemap">
+                <agm-map [zoom]="zoom" [usePanning]="true" [mapDraggable]="true" [mapTypeControl]='true'
+                  [latitude]="commonSrvc.getInNumber(propertyDetails.lat)" [longitude]="commonSrvc.getInNumber(propertyDetails.long)">
+                  <agm-marker [latitude]="propertyDetails.lat" [longitude]="propertyDetails.long">
+                  </agm-marker>
+                </agm-map>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="p_infos mb-4 pb-2">
+            <h2 class="section-title mb-4">Sizes</h2>
+            <ul class="featuresShow">
+              <li><span>Internal size</span><strong>{{propertyDetails.internal_size | currency:'AUD':'':'1.0-0'}}
+                  {{propertyDetails.property_internal_size_unit.name}}
+                  <!-- m<sup>2</sup> -->
+                </strong></li>
+              <li><span>External size</span><strong>{{propertyDetails.external_size | currency:'AUD':'':'1.0-0'}}
+                  {{propertyDetails.property_external_size_unit.name}}
+                  <!-- m<sup>2</sup> -->
+                </strong></li>
+            </ul>
+          </div>
+
+          <div class="p_infos mb-4 pb-2">
+            <h2 class="section-title mb-4">Features & Details</h2>
+            <ul class="featuresShow">
+              <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 2">
+                <span>Rooms / Cabin</span><strong>{{propertyDetails.property_feature.rooms_cabin ?
+                  propertyDetails.property_feature.rooms_cabin : 0}}</strong>
+              </li>
+              <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1">
+                <span>Bedroom</span><strong>{{propertyDetails.property_feature.bedroom ?
+                  propertyDetails.property_feature.bedroom : 0}}</strong>
+              </li>
+              <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1">
+                <span>Bathroom</span><strong>{{propertyDetails.property_feature.bathroom ?
+                  propertyDetails.property_feature.bathroom : 0}}</strong>
+              </li>
+              <li *ngIf="propertyDetails.property_feature"><span>Car
+                  Space</span><strong>{{propertyDetails.property_feature.car_space ?
+                  propertyDetails.property_feature.car_space : 0}}</strong></li>
+              <li *ngIf="propertyDetails.property_feature">
+                <span>Toilets</span><strong>{{propertyDetails.property_feature.toilet ?
+                  propertyDetails.property_feature.toilet : 0}}</strong>
+              </li>
+              <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1"><span>Living
+                  areas</span><strong>{{propertyDetails.property_feature.living_area ?
+                  propertyDetails.property_feature.living_area : 0}}</strong></li>
+            </ul>
+
+
+            <h3 class="section-title mb-4 mt-4"
+              *ngIf="propertyDetails && propertyDetails.outdoor_features && propertyDetails.outdoor_features && propertyDetails.outdoor_features.feature_attr.length">
+              Outdoor features</h3>
+            <ul class="featuresShow" *ngIf="propertyDetails && propertyDetails.outdoor_features">
+              <li *ngFor="let outdoor of propertyDetails.outdoor_features.feature_attr"><span>{{outdoor.name}}</span>
+              </li>
+            </ul>
+
+            <h3 class="section-title mb-4 mt-4"
+              *ngIf="propertyDetails && propertyDetails.indoor_features && propertyDetails.indoor_features && propertyDetails.indoor_features.feature_attr.length">
+              Indoor features</h3>
+            <ul class="featuresShow" *ngIf="propertyDetails && propertyDetails.indoor_features">
+              <li *ngFor="let indoor of propertyDetails.indoor_features.feature_attr"><span>{{indoor.name}}</span></li>
+            </ul>
+
+            <h3 class="section-title mb-4 mt-4"
+              *ngIf="propertyDetails && propertyDetails.climate_control_features && propertyDetails.climate_control_features && propertyDetails.climate_control_features.feature_attr.length">
+              Climate control & energy</h3>
+            <ul class="featuresShow" *ngIf="propertyDetails && propertyDetails.climate_control_features">
+              <li *ngFor="let climate of propertyDetails.climate_control_features.feature_attr">
+                <span>{{climate.name}}</span>
+              </li>
+            </ul>
+
+            <h3 class="section-title mb-4 mt-4"
+              *ngIf="(propertyDetails && propertyDetails.tenure_type || propertyDetails.tenure_type == null) && propertyDetails.property_category == 2">
+              Tenure type</h3>
+            <ul class="featuresShow"
+              *ngIf="(propertyDetails && propertyDetails.tenure_type || propertyDetails.tenure_type == null) && propertyDetails.property_category == 2">
+              <li>
+                <span>{{propertyDetails.tenure_type == null ? 'Any' : propertyDetails.tenure_type}}</span>
+              </li>
+            </ul>
+
+            <h3 class="section-title mb-4 mt-4"
+              *ngIf="(propertyDetails && propertyDetails.nabers_energy_rating || propertyDetails.nabers_energy_rating == null) && propertyDetails.property_category == 2">
+              NABERS energy rating</h3>
+            <ul class="featuresShow"
+              *ngIf="(propertyDetails && propertyDetails.nabers_energy_rating || propertyDetails.nabers_energy_rating == null) && propertyDetails.property_category == 2">
+              <li>
+                <span>{{propertyDetails.nabers_energy_rating == null ? 'Any' :
+                  propertyDetails.nabers_energy_rating}}</span>
+              </li>
+            </ul>
+
+          </div>
+
+
+
+          <div class="p_infos mb-4 pb-2"
+            *ngIf="propertyDetails.fp_external_link || propertyDetails.fp_floor_plan || propertyDetails.fp_3d_tour">
+            <h2 class="section-title mb-4">Floor plan and tours</h2>
+            <ul class="featuresShow_link">
+              <li *ngIf="propertyDetails.fp_external_link"><a [href]="propertyDetails.fp_external_link"
+                  target="_blank"><img src="./assets/images/external-link.svg" alt="icon" />&nbsp;&nbsp;External
+                  Link</a></li>
+              <li *ngIf="propertyDetails.fp_floor_plan"><a
+                  [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+propertyDetails.fp_floor_plan" target="_blank"
+                  id="floorplan"><img src="./assets/images/floor-plan.svg" alt="icon" />&nbsp;&nbsp;Floor plan</a></li>
+              <li *ngIf="propertyDetails.fp_3d_tour"><a
+                  [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+propertyDetails.fp_3d_tour" target="_blank"><img
+                    src="./assets/images/3dtour.svg" alt="icon" />&nbsp;&nbsp;3D Tour</a></li>
+            </ul>
+          </div>
+
+
+
+
+          <div class="p_infos mb-4 pb-2" *ngIf="propertyDetails && propertyDetails.fp_tour_video">
+            <h2 class="section-title mb-4">Property video</h2>
+            <div class="video_or_Plan videoCase">
+              <span class="vids_play_icon" (click)="isVideoOpen = !isVideoOpen"></span>
+              <img src="../assets/images/pd_1.jpg" alt="image" />
+            </div>
+            <div class="custom_modal" *ngIf="isVideoOpen">
+              <div class="close_custom_modal" (click)="isVideoOpen = false"></div>
+              <div class="videoModalBox">
+                <video controls>
+                  <source [src]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+propertyDetails.fp_tour_video"
+                    type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="p_infos"
+            *ngIf="propertyDetails && propertyDetails.property_document && propertyDetails.property_document.length">
+            <h2 class="section-title mb-4">Property documents</h2>
+
+            <div class="property_uploaded_docs" *ngFor="let doc of propertyDetails.property_document">
+              <strong>{{doc.document_type_name}}</strong><a [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+doc.name"
+                download="doc.name" target="_blank">{{doc.name}}</a>
+            </div>
+          </div>
+          <div class="col-lg-12 col-xl-3">
+            <div class="assigned_box greyav_box" *ngIf="propertyDetails && (propertyDetails.property_appraisals || propertyDetails.property_valuations)">
+              <ng-container *ngIf="propertyDetails && propertyDetails.property_appraisals">
+              <div class="d-flex w-100 align-items-center justify-content-between">
+                <h3 class="titleofassigned w-auto">Appraisal</h3>
+                <a [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+APPRAISAL_PATH+propertyDetails.property_appraisals.document"
+                target="_blank" class="statusValueBox viewformStatus m-0" (click)="handleFileNotFound($event,'appraisal', propertyDetails.property_appraisals.document)"><img src="../assets/images/downloadForm.svg" alt="icon"> View</a>
+              </div>
+              <div class="proav_col">
+                <div class="proav_icon"><img src="../assets/images/appraisalicon.svg" alt="icon"></div>
+                <div class="proav_cont">
+                  <label>AU$ {{propertyDetails.property_appraisals.current_market_value | currency:'AUD':'':'1.0-0'}}</label>
+                  <span>On {{commonSrvc.getTransformedDate(propertyDetails.property_appraisals.appraisal_date)}}</span>
+                </div>
+              </div>
+  
+              <div class="saperator_line"></div>
+            </ng-container>
+            <ng-container *ngIf="propertyDetails && propertyDetails.property_valuations">
+              <div class="d-flex w-100 align-items-center justify-content-between">
+                <h3 class="titleofassigned w-auto">Valuation</h3>
+                <a [href]="MEDIA_URL_DOCUMENT+PROPERTY_DOCUMENT_PATH+VALUTION_PATH+propertyDetails.property_valuations.document"
+                target="_blank" class="statusValueBox viewformStatus m-0" (click)="handleFileNotFound($event,'valution', propertyDetails.property_valuations.document)"><img src="../assets/images/downloadForm.svg" alt="icon"> View</a>
+              </div>
+              <div class="proav_col">
+                <div class="proav_icon"><img src="../assets/images/appraisalicon.svg" alt="icon"></div>
+                <div class="proav_cont">
+                  <label>AU$ {{propertyDetails.property_valuations.current_market_value | currency:'AUD':'':'1.0-0'}}</label>
+                  <span>On {{commonSrvc.getTransformedDate(propertyDetails.property_valuations.valuation_date)}}</span>
+                </div>
+              </div>
+            </ng-container>
+            </div>
+  
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <h5 class="d-block text-center w-100 mt-5 viewwithlogin rounded-0"><a href="javascript:void(0);"
+    [routerLink]="['/auth']" routerLinkActive="router-link-active">Sign up</a> or <a
+    href="javascript:void(0);" [routerLink]="['/auth']" routerLinkActive="router-link-active">Sign
+    in</a> to your account to view more Detail.</h5>
+</div>
+<app-landing-footer></app-landing-footer>

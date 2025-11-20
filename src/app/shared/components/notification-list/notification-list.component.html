@@ -1,0 +1,39 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <span class="backtooldPage"><a (click)="commonSrvc.back()" style="cursor: pointer;">Back</a></span>
+            <ul>
+                <li><a href="javascript:void(0);" [routerLink]="['/']" routerLinkActive="router-link-active" >Home</a></li>
+                <li>Notifications</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section_full">
+        <div class="container">
+            <h1 class="page-title text-center">Notifications</h1>
+
+            <ng-container *ngIf="notificationList && notificationList.length; else noNotification;">
+                <div class="notificationOuter">
+                    <div class="notificationList" [ngClass]="notification.is_read == 0 ? 'newmsg':''"
+                        *ngFor="let notification of notificationList; let i= index;">
+                            <p (click)="read(notification.id, notification.is_read)"><strong>{{notification.title}}</strong> {{notification.message}}</p>
+                            <span (click)="read(notification.id, notification.is_read)">{{commonSrvc.getTransformedDate(notification.createdAt)}}</span>
+                    </div>
+                    <div class="loadmoreData" *ngIf="notificationList && (totalItems != notificationList.length)"
+                        (click)="loadMore()">
+                        <i class="fa-solid fa-rotate-right"></i> <span>Load more</span>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-template #noNotification>
+                <div class="nodataFount mt-0">
+                    No Result Found
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>
+
+<app-landing-footer></app-landing-footer>

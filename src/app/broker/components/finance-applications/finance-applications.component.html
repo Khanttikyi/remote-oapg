@@ -1,0 +1,170 @@
+<app-header></app-header>
+
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+                <li>Dashboard</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="section_full">
+        <div class="container">
+
+            <h1 class="page-title text-center">Dashboard</h1>
+
+            <div class="filtersSec">
+                <div class="searchfilter">
+                    <span class="searchfilterbtn"><img src="../assets/images/search.svg" alt="search"></span>
+                    <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+                        (keyup.enter)="searchByText()">
+                </div>
+                <div class="filterClick" (click)="showFilter = !showFilter"><img src="../assets/images/filter.svg" alt="filter"></div>
+                <div class="filtersSec_left" [ngClass]="showFilter ? 'd-block' : 'd-none'">
+                    <span class="closeFilter" (click)="showFilter = !showFilter"></span>
+
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-control form-select" [(ngModel)]="status" (change)="onStatusChange()">
+                            <option value="">All</option>
+                            <option value="0">Pending</option>
+                            <option value="1">Approved</option>
+                            <option value="2">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Project</label>
+                        <select class="form-control form-select" id="project" [(ngModel)]="project_id"
+                        (change)="onProjectChange($event)">
+                        <option *ngFor="let project of filterProjects" [value]="project.id">{{project.name}}</option>
+                      </select>
+                      </div>
+
+                </div>
+            </div>
+
+
+
+
+
+            <div class="pt-4 d-block w-100">
+
+                <div class="listoAssignedPerson">
+                    <div class="table-overlay">
+                        <table class="table table-customs" border="0">
+                            <thead>
+                                <tr>
+                                    <th>Application ID</th>
+                                    <th>Seller</th>
+                                    <th>Property</th>
+                                    <th>Customer</th>
+                                    <th>Agent</th>
+                                    <th>Applied Date</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <ng-container *ngIf="financeApplications && financeApplications.length; else noData;">
+                                    <tr *ngFor="let application of financeApplications; let i=index;">
+                                        <td data-title="Application ID" class="spaceNowrap">
+                                            <strong>{{application.finance_unique_id}}</strong>
+                                        </td>
+                                        <td class="topTitleTd" data-title="Seller">
+                                            <div class="userwithName">
+                                                <div class="uImg"><a href="javascript:void(0);"><img
+                                                            [src]="MEDIA_URL+USER_IMAGE_PATH+application.seller_profile_image"
+                                                            onerror="src='./assets/images/no-image.svg'" alt="user"></a>
+                                                </div>
+                                                <div class="uText">
+                                                    <span><a
+                                                            href="javascript:void(0);">{{application.seller_name}}</a></span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="propertyInfoBox">
+                                                <div class="pib_img"><a href="javascript:void(0);"><img
+                                                            [src]="MEDIA_URL+PROPERTY_GALLERY_PATH+application.property_image"
+                                                            onerror="src='./assets/images/no-image.svg'" alt="user"></a>
+                                                </div>
+                                                <div class="pib_text">
+                                                    <a href="javascript:void(0);" class="anchorOverlay"></a>
+                                                    <small>{{application.property_type}}</small>
+                                                    <strong>{{application.property_name}}</strong>
+                                                    <div class="pAddress">{{application.property_address}}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="topTitleTd" data-title="Customer">
+                                            <div class="userwithName">
+                                                <div class="uImg"><a href="javascript:void(0);"><img
+                                                            [src]="MEDIA_URL+USER_IMAGE_PATH+application.buyer_profile_image"
+                                                            onerror="src='./assets/images/no-image.svg'" alt="user"></a>
+                                                </div>
+                                                <div class="uText">
+                                                    <span><a
+                                                            href="javascript:void(0);">{{application.buyer_name}}</a></span>
+                                                    <p>{{application.buyer_email}}</p>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td class="topTitleTd" data-title="Real Estate Agent">
+                                            <div class="userwithName">
+                                                <div class="uImg"><a href="javascript:void(0);"><img
+                                                            [src]="MEDIA_URL+USER_IMAGE_PATH+application.agent_profile_image"
+                                                            onerror="src='./assets/images/no-image.svg'" alt="user"></a>
+                                                </div>
+                                                <div class="uText">
+                                                    <span><a
+                                                            href="javascript:void(0);">{{application.agent_name}}</a></span>
+                                                    <p>{{application.agent_designation}}</p>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td data-title="Applied Date" class="eoidate spaceNowrap">
+                                            {{commonSrvc.getTransformedDate(application.createdAt)}}</td>
+                                        <td class="withStatustext">
+                                            <div class="textStatus mb-2"
+                                                [ngClass]="application.finance_status == 0 ? 'approvalpedings': application.finance_status == 1 ? 'approveds':'rejecteds'">
+                                                {{application.finance_status == 0 ? 'Approval Pending' :
+                                                application.finance_status == 1 ? 'Approved':'Rejected'}}</div><br>
+                                            <a href="javascript:void(0);" class="btn btn-primary btn-sm" (click)="viewFinanceStatus(application.project_id,application.property_id,application.id,application.property_category)">View Status</a>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                                <ng-template #noData>
+                                    <div class="col-md-12 pt-4">
+                                        <div class="nodataFount mt-0">
+                                            No Result Found
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+
+
+                <div class="pagination_box" *ngIf="totalItems > 0">
+                    <ngb-pagination [pageSize]="10" [collectionSize]="totalItems" [(page)]="page"
+                        [directionLinks]="true" (pageChange)="loadPage($event)">
+                        <ng-template ngbPaginationPrevious>Prev</ng-template>
+                        <ng-template ngbPaginationNext>Next</ng-template>
+                    </ngb-pagination>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+<app-landing-footer></app-landing-footer>

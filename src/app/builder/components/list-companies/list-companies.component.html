@@ -1,0 +1,75 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a href="javascript:void(0);" [routerLink]="['/builder']"
+                        routerLinkActive="router-link-active">Home</a></li>
+                <li>My Entities</li>
+            </ul>
+        </div>
+    </div>
+    <div class="section_full">
+        <div class="container">
+            <h1 class="page-title text-center">My Entities</h1>
+
+            <div class="warningText businesscreates mt-0 mb-4"><strong>Note:</strong> You will need to add your entity before a
+                contract can take place your entity details will comprise the contract details. No Bank details are
+                required at this stage. Your lawyer will take care of that during settlement and call you to confirm
+                details. OAPG will not ask Sellers for bank details unless called first.</div>
+
+            <div class="filtersSec searchFull">
+                <div class="searchfilter">
+                    <span class="searchfilterbtn" (click)="searchByText()"><img src="../assets/images/search.svg" alt="search" /></span>
+                    <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+                    (keyup.enter)="searchByText()"/>
+                </div>
+                <div class="filtersSec_right">
+                    <a href="javascript:void(0);" class="btn btn-default" [routerLink]="['/builder/create-company/0']" routerLinkActive="router-link-active" >Create Entity</a>
+                </div>
+            </div>
+            <div class="row entitiesAll">
+                <ng-container *ngIf="companies && companies.length; else noData;">
+                <div class="col-xxl-6 col-xl-12 col-md-12" *ngFor="let company of companies; let i=index;">
+                    <div class="entity_self_box property_item mt-4">
+                        <div class="entity_logo"><a [routerLink]="['/builder/projects/'+company.id]" routerLinkActive="router-link-active" ><img
+                                    [src]="MEDIA_URL+LOGO_PATH+company.logo" onerror="src='./assets/images/entity-default-logo.svg'" alt="search" /></a></div>
+                        <div class="entity_infoBox">
+                            <div class="p_itemTop">
+                                <h4 class="pTitle"><a [routerLink]="['/builder/projects/'+company.id]" routerLinkActive="router-link-active">{{company.name}} </a>
+                                    <div class="ifAbnVerified">Verified</div>
+                                </h4>
+                                <div class="pAddress mb-3">{{company.address}}</div>
+                                <div class="infotextss">ABN {{company.abn_no}}</div>
+                                <div class="infotextss mt-2 pb-2">{{company.projectCount > 0 ? company.projectCount : ''}} {{company.projectCount > 0 ? 'Project(s)' : 'No Project(s)'}}</div>
+                            </div>
+                            <div class="mt-4">
+                                <a href="javascript:void(0);" class="btn btn-green btn-sm" [routerLink]="['/builder/create-project/0/'+company.id]" routerLinkActive="router-link-active" >Add Project</a>
+                                <a href="javascript:void(0);" class="btn btn-default btn-sm" [routerLink]="['/builder/create-company/'+company.id]" routerLinkActive="router-link-active" >Edit</a>
+                                <div class="ceratedDatelabel mt-4">Created on {{commonSrvc.getTransformedDate(company.createdAt)}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-template #noData>
+                <div class="col-md-12">
+                  <div class="nodataFount">
+                    No Result Found
+                  </div>
+                </div>
+              </ng-template>
+            </div>
+            <div class="pagination_box" *ngIf="totalItems > 0">
+                <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="6" [collectionSize]="totalItems" [(page)]="page" [directionLinks]="true"
+                  (pageChange)="loadPage($event)">
+                  <ng-template ngbPaginationPrevious>Prev</ng-template>
+                  <ng-template ngbPaginationNext>Next</ng-template>
+                </ngb-pagination>
+              </div>
+        </div>
+    </div>
+</div>
+
+
+<app-landing-footer></app-landing-footer>

@@ -1,0 +1,64 @@
+<div class="fullPage">
+  <div class="breadcrumbs">
+    <div class="container">
+      <ul>
+        <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+        <li>Call</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section_full d-flex justify-content-center mb-5">
+    <div class="container justify-content-center mt-5">
+      <div class="main-content">
+        <!-- Main content goes here -->
+        <div class="image-container">
+          <div class="image">
+            <!-- <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240208132102/man.png"> -->
+            <!– Streams –>
+              <div class="row video-group">
+                <div class="col">
+                  <div class="player-parent">
+                    <div id="local-player" class="player">
+                      <img class="local-img" src="./assets/images/user.svg" alt="User Image">
+                    </div>
+                  </div>
+                </div>
+                <!-- <div class="col" *ngIf="(rtc.localVideoTrack && !rtc.localVideoTrack.isPlaying) || (!rtc.localVideoTrack)">
+                  <div class="player-parent">
+                    <div id="local-player" class="player">
+                      <img class="local-img" src="./assets/images/user.svg" alt="User Image">
+                    </div>
+                  </div>
+                </div> -->
+                <ng-container *ngFor="let i of remoteUsers">
+                  <div class="col">
+                    <div class="ui centered medium image">
+                      <img class="remove-user-image" src="./assets/images/user.svg" alt="User Image"
+                        style="width: 840px; height: 480px;">
+                    </div>
+                  </div>
+                  <!-- <div class="col">
+                    <div *ngIf="i.hasVideo == true" id="{{ 'remote-playerlist' + i.uid}}"
+                      class="ui centered medium image" style="  width: 840px;
+              height: 480px;"></div>
+                    <div *ngIf="i.hasVideo == false" class="ui centered medium image">
+                      <img class="remove-user-image" src="./assets/images/user.svg" alt="User Image" style="width: 840px; height: 480px;">
+                    </div>
+                  </div> -->
+                </ng-container>
+              </div>
+          </div>
+        </div>
+        <div class="icons main-icons">
+          <img *ngIf="inCall" src="https://media.geeksforgeeks.org/wp-content/uploads/20240206151954/temp4.png"
+            height="10" alt="Icon 5">
+          <img *ngIf="inCall" src="https://media.geeksforgeeks.org/wp-content/uploads/20240130162531/call.png"
+            height="10" class="call-icon" alt="Icon 3" (click)="logout()">
+          <img *ngIf="inCall" (click)="muteAndMuted()"
+            [src]="isMuted ? './assets/images/muted.svg' : 'https://media.geeksforgeeks.org/wp-content/uploads/20240206151954/temp5.png'"
+            height="10" alt="Icon 6">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17">
+  <g id="close-white" transform="translate(-579 -1403)">
+    <circle id="Ellipse_4" data-name="Ellipse 4" cx="8.5" cy="8.5" r="8.5" transform="translate(579 1403)" fill="#fff"/>
+    <path id="Icon_ionic-ios-close" data-name="Icon ionic-ios-close" d="M15.068,14.346l2.184-2.184a.512.512,0,0,0-.724-.724l-2.184,2.184L12.16,11.438a.512.512,0,1,0-.724.724l2.184,2.184L11.436,16.53a.512.512,0,0,0,.724.724l2.184-2.184,2.184,2.184a.512.512,0,1,0,.724-.724Z" transform="translate(573.024 1397.154)"/>
+  </g>
+</svg>

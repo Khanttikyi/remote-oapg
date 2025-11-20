@@ -1,0 +1,55 @@
+<div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel">Assign Property</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+</div>
+<div class="modal-body assignProperty_list">
+    <div class="d-block w-100" style="position: sticky; top:0;background: #fff; z-index: 10;">
+        <div class="propertyTypeby mb-1">
+            <div class="radio_p">
+                <input type="radio" name="selectProject" id="residential" value="1" [(ngModel)]="project_category"
+                    (change)="onCategoryChange($event)" />
+                <label for="residential">RESIDENTIAL</label>
+            </div>
+
+            <div class="radio_p">
+                <input type="radio" name="selectProject" id="commercial" value="2" [(ngModel)]="project_category"
+                    (change)="onCategoryChange($event)" />
+                <label for="commercial">COMMERCIAL</label>
+            </div>
+        </div>
+        <div class="d-block w-100 p-3 pt-2 pb-2">
+            <div class="searchfilter"><span class="searchfilterbtn" (click)="searchByText()"><img src="../assets/images/search.svg"
+                        alt="search"></span><input type="text" placeholder="Search" class="form-control"
+                    [(ngModel)]="search" (keyup.enter)="searchByText()"></div>
+        </div>
+    </div>
+    <div class="assignProperty_modal" id="accordionExample">
+        <ng-container *ngIf="projects && projects.length; else noProjects;">
+            <div [id]="'projectListIndex-'+projectIndex" class="w-100"
+                *ngFor="let project of projects; let projectIndex=index">
+                <button class="accordion-button collapsed" type="button"
+                    (click)="getProperties(project.id, project.name)">
+                    <div class="projectLogos"><img [src]="MEDIA_URL+LOGO_PATH+project.logo"
+                            onerror="src='./assets/images/no-image.svg'" alt="logo">
+                    </div> {{project.name}}
+                </button>
+            </div>
+        </ng-container>
+        <ng-template #noProjects>
+            <div class="col-md-12 pt-0 pe-4 pb-4 ps-4">
+                <div class="nodataFount mt-0 mb-2">
+                    No Result Found
+                </div>
+            </div>
+        </ng-template>
+    </div>
+    <div class="pagination_box w-100 pt-3 pb-3" *ngIf="totalItems > 0"
+        style="border-top: solid 1px #DEDEDE; background: #fff;position: sticky; bottom:0;">
+        <ngb-pagination [maxSize]="3" [rotate]="true" [ellipses]="true" [pageSize]="record_per_page" [collectionSize]="totalItems" [(page)]="page"
+            [directionLinks]="true" (pageChange)="loadPage($event)">
+            <ng-template ngbPaginationPrevious>Prev</ng-template>
+            <ng-template ngbPaginationNext>Next</ng-template>
+        </ngb-pagination>
+    </div>
+
+</div>

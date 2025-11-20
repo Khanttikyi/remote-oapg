@@ -1,0 +1,52 @@
+<!-- <div class="modal fade" id="inviteNew" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+    data-bs-backdrop="static"> -->
+    <!-- <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content"> -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Invite New Real Estate Agent</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="dismiss()"></button>
+            </div>
+            <div class="modal-body">
+
+                <form [formGroup]="inviteAgentForm">
+                    <div class="form-group mb-4">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" placeholder="Enter name" formControlName="name">
+                        <div class="invalid-feedback"
+                        *ngIf="(f['name'].hasError('required') ||  f['name'].hasError('whitespace'))&& ( f['name'].touched || submitted)">
+                        Please enter name &nbsp;
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="f['name'].hasError('maxlength') && ( f['name'].touched || submitted)">
+                        Name should not be greater than 20 &nbsp;
+                      </div>
+                    </div>
+
+                    <div class="radio mb-3">
+                        <input type="radio" name="chooseOption" id="emailOption" checked="">
+                        <label for="emailOption">Email address</label>
+                    </div>
+                    <div class="radio mb-3">
+                        <input type="radio" name="chooseOption" id="phoneOption" disabled>
+                        <label for="phoneOption">Phone number</label>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <input type="text" class="form-control" placeholder="Email address" formControlName="email">
+                        <div class="invalid-feedback"
+                        *ngIf="f['email'].hasError('required') && ( f['email'].touched || submitted)">
+                        Please enter email &nbsp;
+                      </div>
+                      <div class="invalid-feedback"
+                        *ngIf="f['email'].hasError('pattern') && ( f['email'].touched || submitted)">
+                        Please enter valid email &nbsp;
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-3" (click)="inviteAgent()">Invite</button>
+                </form>
+
+            </div>
+
+        <!-- </div>
+    </div> -->
+<!-- </div> -->

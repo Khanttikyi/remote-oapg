@@ -1,0 +1,252 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <span class="backtooldPage"><a href="javascript:void(0);" (click)="commonSrvc.back()">Back</a></span>
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+                <li *ngIf="propertyDetails && propertyDetails.name"><a
+                        href="javascript:void(0);">{{propertyDetails.name}}</a>
+                </li>
+                <li>Finance Status</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="section_full">
+        <div class="container">
+
+            <h1 class="page-title text-center">Finance Status</h1>
+
+            <div class="projectinfo_top mb-4" *ngIf="propertyDetails">
+                <div class="projectinfo_topLeft">
+                    <h4 class="pTitle">{{propertyDetails.name}}</h4>
+
+                    <div class="clearfix"></div>
+                    <div class="flexjustify d-flex align-items-center justify-content-between">
+                        <h6 class="pType">{{propertyDetails.property_type.name}}</h6>
+                    </div>
+                    <div class="pAddress mt-2">{{propertyDetails.address}}</div>
+
+                    <div class="pFeatures mt-4">
+                        <ul>
+                            <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 1"><img
+                                    src="../assets/images/bed.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.bedroom ?
+                                    propertyDetails.property_feature.bedroom : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature && propertyDetails.property_category == 2"><img
+                                    src="../assets/images/bed.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.rooms_cabin ?
+                                    propertyDetails.property_feature.rooms_cabin : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/bathroom.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.toilet ?
+                                    propertyDetails.property_feature.toilet
+                                    : 0}}</span></li>
+                            <li *ngIf="propertyDetails.property_feature"><img src="../assets/images/car.svg"
+                                    alt="icon" /><span>{{propertyDetails.property_feature.car_space ?
+                                    propertyDetails.property_feature.car_space : 0}}</span></li>
+                            <li><img src="../assets/images/internal-icon.svg"
+                                    alt="icon" /><span>{{propertyDetails.internal_size | currency:'AUD':'':'1.0-0'}}
+                                    {{propertyDetails.property_internal_size_unit.name}}
+                                    <!-- m<sup>²</sup> -->
+                                </span></li>
+                            <li><img src="../assets/images/area.svg"
+                                    alt="icon" /><span>{{propertyDetails.external_size | currency:'AUD':'':'1.0-0'}}
+                                    {{propertyDetails.property_external_size_unit.name}}
+                                    <!-- m<sup>²</sup> -->
+                                </span></li>
+                            <li><span class="neworest">{{propertyDetails.new_or_established == 1 ? 'New' :
+                                    propertyDetails.new_or_established == 2 ? 'Existing' :
+                                    propertyDetails.new_or_established == 3 ?
+                                    'Off-Plan' : ''}}</span></li>
+                        </ul>
+                    </div>
+
+
+                </div>
+                <div class="projectinfo_topRight">
+                    <span class="projectPrice me-2" *ngIf="propertyDetails.price_type == 1">AU$
+                        {{propertyDetails.fixed_price | currency:'AUD':'':'1.0-0'}}</span>
+                    <span class="projectPrice me-2" *ngIf="propertyDetails.price_type == 2">AU$
+                        {{propertyDetails.min_price | currency:'AUD':'':'1.0-0'}} - {{propertyDetails.max_price | currency:'AUD':'':'1.0-0'}}</span>
+                </div>
+            </div>
+
+
+
+            <div class="p_infos mb-4 pb-2 pt-5">
+
+                <div class="financeUserInfo listoAssignedPerson mb-5" *ngIf="documents && documents.buyer_detail">
+                    <div class="aTopFull align-items-center">
+                        <div class="aLeft align-items-center">
+                            <div class="profileBimg"><a href="javascript:void(0);"><img
+                                        [src]="MEDIA_URL+USER_IMAGE_PATH+documents.buyer_detail.profile_image"
+                                        onerror="src='./assets/images/no-image.svg'" alt="user"></a></div>
+                            <div class="profilealeft">
+                                <h2>{{documents.buyer_detail.first_name}} {{documents.buyer_detail.last_name}}</h2>
+                                <h6 class="user_designation mt-0">{{documents.buyer_detail.email}}</h6>
+                                <div class="depositValue mt-2" style="font-size:14px;">Deposit amount
+                                    <strong>(${{documents.buyer_detail.deposite_amount | currency:'AUD':'':'1.0-0'}})</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="aRight text-start">
+                            <span class="invitedDate">Finance Status :</span>
+                            <div class="actionBtnsBox">
+                                <a href="javascript:void(0);" class="accept"
+                                    (click)="acceptReject('finance',documents.id,1)"
+                                    *ngIf="documents.finance_status == false || documents.finance_status == 0">Approve</a>
+                                <a href="javascript:void(0);" class="reject"
+                                    (click)="acceptReject('finance',documents.id,2)"
+                                    *ngIf="documents.finance_status == false || documents.finance_status == 0">Reject</a>
+                                <span
+                                    *ngIf="(documents.finance_status == 1 || documents.finance_status == 2) && documents.finance_status != 0"
+                                    class="textStatus"
+                                    [ngClass]="documents.finance_status == 1 ? 'approveds' : documents.finance_status == 2 ? 'rejecteds' : ''">{{documents.finance_status
+                                    == true
+                                    || documents.document_status == 1 ? 'Approved' :
+                                    documents.document_status == 2 ? 'Rejected':''}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="sTitlename mt-4" *ngIf="documents && documents.finance_documents">Uploaded documents
+                    ({{documents.finance_documents.length}})</h3>
+
+
+                <div class="uploadedDocs"
+                    *ngIf="documents && documents.finance_documents && documents.finance_documents.length">
+
+                    <ul ngbNav #nav="ngbNav" class="nav-tabs" [(activeId)]="active" (navChange)="navChange($event)">
+                        <li class="nav-item" *ngFor="let document of documents.finance_documents; let i=index;"
+                            [ngbNavItem]="i+1">
+                            <a ngbNavLink>
+                                <h3>{{document.finance_document_name}}</h3>
+                                <span class="docuploadclick">
+                                    <a href="javascript:void(0);" (click)="view($event, document.filename)">View</a>
+                                    <span class="actionBtnsBox"
+                                        *ngIf="document.document_status && document.document_status == 1">
+                                        <a href="javascript:void(0);" class="accept"
+                                            (click)="acceptReject('document',document.id,2)">Approve</a>
+                                        <a href="javascript:void(0);" class="reject"
+                                            (click)="acceptReject('document',document.id,3)">Reject</a>
+                                    </span>
+                                    <span
+                                        *ngIf="(document.document_status == 2 || document.document_status == 3) && document.document_status != 1"
+                                        class="textStatus"
+                                        [ngClass]="document.document_status == true || document.document_status == 1 ? 'approvalpedings' : document.document_status == 2 ? 'approveds' : document.document_status == 3 ? 'rejecteds' : ''">{{document.document_status
+                                        == true
+                                        || document.document_status == 1 ? 'Approval Pending' :
+                                        document.document_status == 2 ? 'Approved' :
+                                        document.document_status == 3 ? 'Rejected':''}}</span>
+                                    <p
+                                        *ngIf="document && document.finance_document_comments && document.finance_document_comments.length">
+                                        Last message by
+                                        <strong>{{document.finance_document_comments[document.finance_document_comments.length-1]?.comment_by_user_first_name}}
+                                            {{document.finance_document_comments[document.finance_document_comments.length-1]?.comment_by_user_last_name}}</strong>
+                                        {{commonSrvc.getTransformedTime(document.finance_document_comments[document.finance_document_comments.length-1]?.createdAt)}}
+                                    </p>
+                                </span>
+                            </a>
+
+                            <ng-template ngbNavContent>
+                                <div class="commentFullPanel">
+                                    <div class="commTop">
+                                        <label class="form-label mb-4">Comments</label>
+                                        <div class="commentsListBox" id="commentsList">
+                                            <ng-container
+                                                *ngIf="document.finance_document_comments && document.finance_document_comments.length; else noComments;">
+                                                <div class="d-block w-100"
+                                                    *ngFor="let comment of document.finance_document_comments; trackBy: trackByDocumentId; let commentIndex=index">
+                                                    <div class="userComment">
+                                                        <div class="userComment_img"><img
+                                                                [src]="MEDIA_URL+USER_IMAGE_PATH+comment.profile_image"
+                                                                onerror="src='./assets/images/no-image.svg'" alt="user">
+                                                        </div>
+                                                        <div class="userComment_content">
+                                                            <strong>{{comment.comment_by_user_first_name}}
+                                                                {{comment.comment_by_user_last_name}}</strong>
+                                                            <span>{{commonSrvc.getTransformedTime(comment.createdAt)}}</span>
+                                                            <p>{{comment.comment}}</p>
+                                                        </div>
+                                                    </div>
+                                                    <ng-container
+                                                        *ngIf="comment.finance_document_comment_replies && comment.finance_document_comment_replies.length">
+                                                        <div class="threadComments"
+                                                            *ngFor="let reply of comment.finance_document_comment_replies; let replyIndex=index">
+                                                            <div class="userComment">
+                                                                <div class="userComment_img"><img
+                                                                        [src]="MEDIA_URL+USER_IMAGE_PATH+reply.profile_image"
+                                                                        onerror="src='./assets/images/no-image.svg'"
+                                                                        alt="user">
+                                                                </div>
+                                                                <div class="userComment_content">
+                                                                    <strong>{{reply.reply_by_user_first_name}}
+                                                                        {{reply.reply_by_user_last_name}}</strong>
+                                                                    <span>{{commonSrvc.getTransformedTime(reply.createdAt)}}</span>
+                                                                    <p>{{reply.reply_comment}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </ng-container>
+                                                    <form [formGroup]="commentReplyForm">
+                                                        <div class="addcommentInput replycommentInput">
+                                                            <textarea
+                                                                (input)="autoResizeReplyBox('reply_area_'+commentIndex)"
+                                                                [id]="'reply_area_'+commentIndex"
+                                                                placeholder="Add a reply..." rows="1"
+                                                                class="form-control"
+                                                                [formControlName]="'comment_reply_'+commentIndex"
+                                                                [readonly]="document.document_status == 3 || documents.finance_status == 2"></textarea>
+                                                            <button class="sendBtn"
+                                                                (click)="replyOnComment('comment_reply_'+commentIndex, comment.finance_document_id, comment.id)"
+                                                                [disabled]="document.document_status == 3 || documents.finance_status == 2"></button>
+                                                        </div>
+                                                    </form>
+                                                    <!-- <a href="javascript:void(0);" class="replyBtn">Reply</a> -->
+                                                </div>
+                                            </ng-container>
+                                            <div style="min-height: 50px;">
+
+                                            </div>
+                                            <ng-template #noComments>
+                                                <div class="col-md-12 pt-4">
+                                                    <div class="nodataFount mt-0">
+                                                        Your participation and comments are welcome on this document.
+                                                    </div>
+                                                </div>
+                                            </ng-template>
+                                        </div>
+                                    </div>
+                                    <form [formGroup]="commentForm">
+                                        <div class="addcommentInput">
+                                            <textarea placeholder="Type your message..." id="myTextArea"
+                                                class="form-control" formControlName="comment"
+                                                (input)="autoResizeCommentBox()"
+                                                [readonly]="document.document_status == 3 || documents.finance_status == 2"></textarea>
+                                            <button type="submit" class="sendBtn" (click)="commentOnDoc(document.id, i)"
+                                                [disabled]="document.document_status == 3 || documents.finance_status == 2"></button>
+                                        </div>
+                                    </form>
+
+                                </div>
+                            </ng-template>
+                        </li>
+                    </ul>
+                    <div [ngbNavOutlet]="nav"></div>
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

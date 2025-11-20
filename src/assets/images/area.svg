@@ -1,0 +1,16 @@
+<svg id="area" xmlns="http://www.w3.org/2000/svg" width="14.805" height="14.804" viewBox="0 0 14.805 14.804">
+  <g id="Rectangle_164" data-name="Rectangle 164" transform="translate(4.213 4.213)" fill="rgba(255,255,255,0)" stroke="#434955" stroke-width="1">
+    <rect width="10.467" height="10.467" stroke="none"/>
+    <rect x="0.5" y="0.5" width="9.467" height="9.467" fill="none"/>
+  </g>
+  <g id="Group_15707" data-name="Group 15707" transform="translate(4.6)">
+    <line id="Line_32" data-name="Line 32" x2="9.706" transform="translate(0 1.506)" fill="none" stroke="#434955" stroke-width="1"/>
+    <line id="Line_33" data-name="Line 33" y2="3.011" transform="translate(9.706)" fill="none" stroke="#434955" stroke-width="1"/>
+    <line id="Line_34" data-name="Line 34" y2="3.011" fill="none" stroke="#434955" stroke-width="1"/>
+  </g>
+  <g id="Group_15708" data-name="Group 15708" transform="translate(0 14.304) rotate(-90)">
+    <line id="Line_32-2" data-name="Line 32" x2="9.604" transform="translate(0 1.506)" fill="none" stroke="#434955" stroke-width="1"/>
+    <line id="Line_33-2" data-name="Line 33" y2="3.011" transform="translate(9.604 0)" fill="none" stroke="#434955" stroke-width="1"/>
+    <line id="Line_34-2" data-name="Line 34" y2="3.011" transform="translate(0 0)" fill="none" stroke="#434955" stroke-width="1"/>
+  </g>
+</svg>

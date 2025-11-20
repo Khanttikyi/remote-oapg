@@ -1,0 +1,32 @@
+<header class="header homepage beforeLogin">
+  <div class="container">
+    <div class="logo"><a [routerLink]="['/']" [ngClass]="(url == '/' || url.includes('search-result')) ? 'active':''"><img class="homePageLogo" src="./assets/images/logo.svg" alt="logo"/></a></div>
+    <div class="deviceMenuClick" (click)="menutoggle=!menutoggle"></div>
+    <div class="deviceMenuClose" (click)="menutoggle=false" [ngClass]="menutoggle ? 'd-block' : ''"></div>
+    <nav class="topmenu" [ngClass]="menutoggle ? 'd-block' : ''">
+      <ul>
+        <li><a [routerLink]="['/']" [ngClass]="(url == '/' || url.includes('search-result')) ? 'active':''">Home Page</a></li>
+        <!-- <li class="submenus buymenu"><a href="javascript:void(0);">Buy</a>
+          <ul> -->
+            <li><a href="javascript:void(0);" routerLinkActive="active" (click)="navigateToSearch(1)" [ngClass]="url == '/guest/search?category=1' ? 'active':''">Residential</a></li>
+            <li><a href="javascript:void(0);" routerLinkActive="active" (click)="navigateToSearch(2)" [ngClass]="url == '/guest/search?category=2' ? 'active':''">Commercial</a></li>
+          <!-- </ul>
+        </li> -->
+        <li><a [routerLink]="['/guest/sellers']" routerLinkActive="active" [ngClass]="url.includes('/guest/sellers') ? 'active':''">Find a Seller</a></li>
+        <li><a [routerLink]="['/guest/lawyers']" routerLinkActive="active" [ngClass]="url.includes('/guest/lawyers') ? 'active':''">Find a Lawyer</a></li>
+        <li><a [routerLink]="['/guest/agents']" routerLinkActive="active" [ngClass]="url.includes('/guest/agents') ? 'active':''">Find Real Estate Agents</a></li>
+        <li><a [routerLink]="['/guest/brokers']" routerLinkActive="active" [ngClass]="url.includes('/guest/brokers') ? 'active':''">Home Loans</a></li>
+        <!-- <li class="submenus"><a href="javascript:void(0);">Company</a>
+          <ul>
+            <li><a [routerLink]="['/about-us']" routerLinkActive="active">About us</a></li>
+            <li><a href="javascript:void(0);">News</a></li>
+            <li><a [routerLink]="['/contact-us']" routerLinkActive="active">Contact us</a></li>
+          </ul>
+        </li> -->
+      </ul>
+    </nav>
+    <div class="headerRight">
+      <a [routerLink]="['/auth']" class="user_links loginlink">Login / Signup</a>
+    </div>
+  </div>
+</header>

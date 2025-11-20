@@ -1,0 +1,113 @@
+<app-header></app-header>
+<div class="fullPage">
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul>
+                <li><a [routerLink]="['/']" routerLinkActive="router-link-active">Home</a></li>
+                <li>Enquiries</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="section_full">
+        <div class="container">
+
+            <h1 class="page-title text-center">Enquiries</h1>
+
+            <div class="filtersSec">
+                <div class="searchfilter">
+                    <span class="searchfilterbtn"><img src="../assets/images/search.svg" alt="search"></span>
+                    <input type="text" class="form-control" placeholder="Search" [(ngModel)]="search"
+                    (keyup.enter)="searchByText()">
+                </div>
+                <div class="filterClick" (click)="showFilter = !showFilter"><img src="../assets/images/filter.svg" alt="filter"></div>
+                <div class="filtersSec_left" [ngClass]="showFilter ? 'd-block' : 'd-none'">
+                    <span class="closeFilter" (click)="showFilter = !showFilter"></span>
+                    <div class="form-group">
+                        <label class="form-label">Project</label>
+                        <select class="form-control form-select" (change)="changeProject($event)"
+                            [(ngModel)]="project_id">
+                            <option *ngFor="let project of projects;" [value]="project.project_id">
+                                {{project.project_name}}</option>
+                        </select>
+                    </div>
+                    <!-- <div class="form-group">
+                        <label class="form-label">Sort</label>
+                        <select class="form-control form-select">
+                            <option>All</option>
+                            <option>New enquiry</option>
+                        </select>
+                    </div> -->
+
+                </div>
+            </div>
+
+
+            <div class="pt-4 d-block w-100">
+                <div class="propertyTypeby mb-5">
+                    <div class="radio_p">
+                      <input type="radio" name="selectProject" id="residential" value="1" [(ngModel)]="property_category" (change)="onCategoryChange($event)"/>
+                      <label for="residential">RESIDENTIAL</label>
+                    </div>
+            
+                    <div class="radio_p">
+                      <input type="radio" name="selectProject" id="commercial" value="2" [(ngModel)]="property_category" (change)="onCategoryChange($event)" />
+                      <label for="commercial">COMMERCIAL</label>
+                    </div>
+                  </div>
+                <ng-container *ngIf="leads && leads.length; else noData;">
+                    <div class="listoAssignedPerson leadBox" *ngFor="let lead of leads; let i=index;">
+                        <div class="lead-status new-lead">New enquiry</div>
+                        <h4 class="d-block w-100">{{lead.scheduling_inspection && lead.scheduling_inspection ==
+                            1?'Scheduling an inspection, ':''}}{{lead.price_info && lead.price_info == 1? 'Price
+                            information, ':''}}{{lead.rate_fee && lead.rate_fee == 1?'Rates &
+                            Fees, ':''}}{{lead.similiar_property && lead.similiar_property == 1?'Similar properties':''}}
+                        </h4>
+                        <p class="color_darkgrey">{{lead.message}}</p>
+                        <div class="userwithName">
+                            <div class="uImg"><a href="javascript:void(0);"><img
+                                        [src]="MEDIA_URL+USER_IMAGE_PATH+lead.profile_image"
+                                        onerror="src='./assets/images/no-image.svg'" alt="user" /></a></div>
+                            <div class="uText">
+                                <span><a href="javascript:void(0);">{{lead.name}}</a></span>
+                                <p>{{commonSrvc.getTransformedDate(lead.createdAt)}} at
+                                    {{commonSrvc.getTransformedTime(lead.createdAt)}}</p>
+                            </div>
+                        </div>
+                        <div class="propertyInfoBox" (click)="viewProperty(lead.property_id, lead.project_id)">
+                            <div class="pib_img"><a href="javascript:void(0);"><img
+                                        [src]="MEDIA_URL+PROPERTY_GALLERY_PATH+lead.filename"
+                                        onerror="src='./assets/images/no-image.svg'" alt="user" /></a>
+                            </div>
+                            <div class="pib_text">
+                                <a href="javascript:void(0);" class="anchorOverlay"></a>
+                                <small>{{lead.property_type}}</small>
+                                <strong>{{lead.property_name}}</strong>
+                                <div class="pAddress">{{lead.address}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+                <ng-template #noData>
+                    <div class="col-md-12 pt-4" *ngIf="totalItems == 0">
+                        <div class="nodataFount mt-0">
+                            No Result Found
+                        </div>
+                    </div>
+                </ng-template>
+                <div class="pagination_box" *ngIf="totalItems > 0">
+                    <ngb-pagination [pageSize]="10" [collectionSize]="totalItems" [(page)]="page"
+                        [directionLinks]="true" (pageChange)="loadPage($event)">
+                        <ng-template ngbPaginationPrevious>Prev</ng-template>
+                        <ng-template ngbPaginationNext>Next</ng-template>
+                    </ngb-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<app-landing-footer></app-landing-footer>

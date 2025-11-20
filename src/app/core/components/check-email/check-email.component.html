@@ -1,0 +1,19 @@
+<app-landing-header [headerClass]="'homepage'" *ngIf="deviceType == 'web'"></app-landing-header>
+
+<div class="fullPage vFlex">
+    <div class="container">
+        <div class="checkemail_box commonBox">
+            <div class="checkmailIcon" *ngIf="deviceType == 'web'"><img src="../assets/images/email-check.svg" alt="logo" /></div>
+            <div class="checkmail_content">
+                <h1 class="page-title mb-4">Check your email</h1>
+                <p>We have sent you a verification link via email to create password</p>
+                <p>If it doesn't arrive soon, check your spam folder or <a href="javascript:void(0);" (click)="sendEmailAgain()">send the email again</a>.</p>
+                <p *ngIf="deviceType == 'web'">Need help? <a [routerLink]="['/contact-us']" routerLinkActive="active" >Contact support</a>.</p>
+                <p *ngIf="deviceType == 'web'">Back to <a [routerLink]="['/auth']" routerLinkActive="active" ><strong>Login</strong></a></p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<app-landing-footer *ngIf="deviceType == 'web'"></app-landing-footer>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70">
+  <g id="contracticon" transform="translate(-333 -654)">
+    <circle id="Ellipse_401" data-name="Ellipse 401" cx="35" cy="35" r="35" transform="translate(333 654)" fill="#fff"/>
+    <g id="contract-svgrepo-com_1_" data-name="contract-svgrepo-com (1)" transform="translate(321.035 672.565)">
+      <path id="Path_4311" data-name="Path 4311" d="M54.535,0H36.153A2.712,2.712,0,0,0,33.5,2.672V31.21a2.592,2.592,0,0,0,2.653,2.558h20.92A2.527,2.527,0,0,0,59.65,31.21V5.217Zm2.538,31.949H36.153a.786.786,0,0,1-.834-.739V2.672a.88.88,0,0,1,.834-.853H53.169V6.481h4.662V31.21A.72.72,0,0,1,57.073,31.949Z"/>
+      <rect id="Rectangle_220" data-name="Rectangle 220" width="8.659" height="2.361" transform="translate(37.529 5.47)"/>
+      <rect id="Rectangle_221" data-name="Rectangle 221" width="18.105" height="2.361" transform="translate(37.529 9.406)"/>
+      <path id="Path_4312" data-name="Path 4312" d="M97.555,116.4a6.078,6.078,0,0,1-6.57,2.768c0,7.7-.211,8.571,1.575,10.335a47.329,47.329,0,0,0,4.995,3.793,47.339,47.339,0,0,0,5-3.793c1.787-1.763,1.575-2.636,1.575-10.335A6.078,6.078,0,0,1,97.555,116.4Zm3.5,11.743a28.542,28.542,0,0,1-3.008,2.339l-.5.341-.023-.006v-5.935h-4.51c-.017-.682-.014-1.575-.011-2.654l0-1.019.809-.042a4.964,4.964,0,0,0,3.16-1.254l.548-.506v5.475H102.1a11.292,11.292,0,0,1-.123,1.612A2.663,2.663,0,0,1,101.051,128.143Z" transform="translate(-50.942 -103.166)"/>
+    </g>
+  </g>
+</svg>
